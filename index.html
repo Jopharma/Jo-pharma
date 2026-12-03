@@ -910,60 +910,25 @@ footer{opacity:.85}
 .cbar{display:block;height:5px;margin-top:8px;border-radius:99px;background:var(--soft);overflow:hidden;width:100%}
 .cbar::after{content:"";display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--pri));animation:cgrow 1.1s var(--ease) .2s backwards}
 @keyframes cgrow{from{width:0}}
-</style>
 
-<style id="v2-css">
-/* ===== v2: روابط التصنيف/المادة، البدائل، شريط الرجوع، شريط سفلي ثابت ===== */
-.catlink,.pm-link{appearance:none;-webkit-appearance:none;font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--soft);color:var(--pri);font-weight:700;font-size:13px;line-height:1.5;border-radius:999px;padding:3px 12px;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,background .2s,transform .12s;text-align:start}
-.catlink::after,.pm-link::after{content:'‹';opacity:.6;font-weight:800}
-html[dir=ltr] .catlink::after,html[dir=ltr] .pm-link::after{content:'›'}
-.catlink:hover,.pm-link:hover{border-color:var(--acc);color:var(--acc)}
-.catlink:active,.pm-link:active{transform:scale(.96)}
-.pm-hero button.pm-cat{margin:0 0 6px;font-size:12.5px}
-.pm-hero button.pm-act{margin:2px 0 8px;font-size:14px;max-width:100%;white-space:normal;direction:ltr;text-align:start}
-.pm-facts dd .pm-link{font-size:14px;padding:2px 10px}
-#med .pm-back{display:none}
-
-.pm-quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
-.pm-quick .fav{width:46px;height:46px;border-radius:14px;font-size:22px}
-.pm-secbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 6px}
-.pm-secbar .chip{font-size:12.5px;padding:4px 12px}
-
-.pm-alts{margin-top:18px}
-.pm-alts h2 small{background:var(--ib,var(--soft));color:var(--it,var(--pri));border-radius:999px;padding:1px 10px;font-size:13px;margin-inline-start:6px}
-.alt-h{font-size:14px;color:var(--mut);margin:16px 0 4px;font-weight:700}
-.alt-list{display:grid;gap:8px;margin-top:10px}
-.alt-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "c s";gap:2px 12px;align-items:center;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none;transition:border-color .2s,transform .12s,box-shadow .2s}
-.alt-row:hover{border-color:var(--pri);box-shadow:var(--sh)}
-.alt-row:active{transform:scale(.985)}
-.alt-row .an{grid-area:n;font-weight:800;color:var(--pri);overflow-wrap:anywhere}
-.alt-row .ap{grid-area:p;font-weight:800;white-space:nowrap}
-.alt-row .ac{grid-area:c;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
-.alt-row .as{grid-area:s;justify-self:end;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.alt-row .sv{font-style:normal;font-size:12px;font-weight:800;padding:1px 9px;border-radius:999px;white-space:nowrap}
-.sv.dn,.sv.bst{background:#16a34a22;color:#16a34a}
-.sv.up{background:#ea580c22;color:var(--acc)}
-.alt-row.best{border-color:#16a34a}
-.alt-more{margin-top:10px}
-.alt-more>summary{cursor:pointer;font-weight:700;color:var(--pri);padding:10px 14px;border:1px dashed var(--bd);border-radius:12px;text-align:center;list-style:none}
-.alt-more>summary::-webkit-details-marker{display:none}
-.alt-more[open]>summary{margin-bottom:2px}
-.cat-all{display:flex;width:100%;justify-content:center;margin-top:18px;min-height:48px}
-
-.catbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--soft);margin:6px 0 12px}
-.catbar b{display:block;color:var(--pri);font-size:17px}.catbar small{color:var(--mut)}
-#res{scroll-margin-top:calc(var(--hh,60px) + 56px)}
-
-#homeBar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,56px) - 1px);z-index:49;display:flex;justify-content:flex-start;padding:8px 14px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
-#homeBar.hidden{display:none!important}
-#homeBar .hbk{appearance:none;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--card);color:var(--pri);border-radius:999px;padding:7px 16px;min-height:40px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .12s,border-color .2s}
-#homeBar .hbk:hover{border-color:var(--acc)}#homeBar .hbk:active{transform:scale(.96)}
-
-/* الشريط السفلي ثابت لا يتحرك */
-@media(max-width:700px){
-  .bn{display:flex!important;position:fixed!important;left:0;right:0;bottom:0;transform:translate3d(0,0,0)!important;will-change:transform;-webkit-transform:translate3d(0,0,0)}
-  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
-}
+/* ===== بدائل مباشرة + شرائح قابلة للضغط ===== */
+.pm-alts{display:grid;gap:8px}
+.pm-alt{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--bd);color:var(--tx);text-decoration:none;min-height:56px;overflow:hidden;animation:slideBlur .5s var(--ease) backwards;animation-delay:calc(var(--k,0)*45ms);transition:transform .3s var(--ease),border-color .25s,box-shadow .3s}
+.pm-alt:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 12px 26px -14px var(--teal)}
+.pm-alt:active{transform:scale(.985)}
+.al-n{flex:1;min-width:0;font-weight:800;font-size:15.5px;overflow-wrap:anywhere;line-height:1.35}.al-n small{display:block;font-weight:600;font-size:12px;color:var(--mut);margin-top:2px}
+.al-p{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.25}.al-p b{font-size:16px;color:var(--acc);font-variant-numeric:tabular-nums}.al-p small{font-size:11.5px;color:var(--mut)}
+.al-s{font-style:normal;flex:none;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px}
+.al-s.up{background:color-mix(in srgb,var(--teal) 24%,transparent);color:var(--tx);border:1px solid color-mix(in srgb,var(--teal) 55%,transparent)}
+.al-s.dn{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--mut)}
+.pm-alt.best{border-color:var(--teal);background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 12%,var(--card)),var(--card) 70%)}
+.pm-alt.best::before{content:attr(data-l);position:absolute;top:0;inset-inline-start:0;font-size:10.5px;font-weight:800;padding:2px 10px;border-end-end-radius:10px;background:var(--teal);color:#06302b}
+.pm-alt.best .al-n{padding-top:8px}
+.mh-chip.go{font-family:inherit;color:var(--hx);cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.mh-chip.go::after{content:"›";margin-inline-start:7px;opacity:.75;display:inline-block;transition:transform .25s var(--ease)}
+html[dir=rtl] .mh-chip.go::after{content:"‹"}
+.mh-chip.go:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 8px 20px -8px var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--hc))}
+.mh-chip.go:hover::after{transform:translateX(calc(var(--dir)*-3px))}
 </style>
 </head>
 <body>
@@ -1245,9 +1210,7 @@ const cinfo=a=>{if(a==='__none')return{i:'',n:t('unc')};const c=CATS.find(x=>x[1
 const hl=s=>{s=String(s??'');if(!HW.length)return esc(s);
   const re=new RegExp('('+HW.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
   return s.split(re).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join('')};
-const chips=(a,cls='')=>`<div class="chips">`+a.map(x=>`<button type="button" class="chip ${cls}" data-q="${esc(x.q)}">${esc(x.l)}${x.e?` <em dir="ltr">${esc(x.e)}</em>`:''}</button>`).join('')+`</div>`;
-const mchips=(a,cls='')=>`<div class="chips">`+a.map(x=>x.id?`<button type="button" class="chip ${cls}" data-med="${esc(x.id)}">${esc(x.l)}${x.e?` <em dir="ltr">${esc(x.e)}</em>`:''}</button>`:`<button type="button" class="chip ${cls}" data-q="${esc(x.q)}">${esc(x.l)}</button>`).join('')+`</div>`;
-let _bn=null,_bnN=0;const byNm=n=>{if(!_bn||_bnN!==meds.length){_bn=new Map(meds.map(x=>[norm(x.name),x]));_bnN=meds.length}return _bn.get(norm(n))};
+const chips=(a,cls='')=>`<div class="chips">`+a.map(x=>x.id?`<a class="chip ${cls}" href="#med=${esc(x.id)}" data-med="${esc(x.id)}">${esc(x.l)}${x.e?` <em dir="ltr">${esc(x.e)}</em>`:''}</a>`:`<button type="button" class="chip ${cls}" data-q="${esc(x.q)}">${esc(x.l)}${x.e?` <em dir="ltr">${esc(x.e)}</em>`:''}</button>`).join('')+`</div>`;
 const sameAct=m=>peers(m);
 const cheapest=m=>{const g=m.key&&GROUPS.get(m.key);if(!g||g.length<2||m.pv==null)return false;const u=m.up!=null&&g.every(x=>x.up!=null&&x.ul===m.ul);return g.every(x=>x===m||(u?x.up>m.up:x.pv!=null&&x.pv>m.pv))};
 const tags=m=>{let o='';if(m.y20)o+=`<span class="tg">${Y20S()}</span>`;if(m.brand)o+=`<span class="tg g">🏭 ${LL('علامة تجارية','Brand')}</span>`;if(!m.price)o+=`<span class="tg">${t('np')}</span>`;if(cheapest(m))o+=`<span class="tg g">💰 ${t('chp')}</span>`;if(RXC.has(m.category)&&!m.type)o+=`<span class="tg">Rx</span>`;if(m.type)o+=`<span class="tg g">${t(m.type==='formula'?'fm':'sp')}</span>`;return o};
@@ -1256,11 +1219,11 @@ const card=m=>{
   const alts=m.alternative?m.alternative.split(/[,،;؛\n]+/).map(x=>x.trim()).filter(Boolean):[];
   const sa=peers(m),fv=favs.includes(m.name),ci=cinfo(m.category);
   return `<article class="res"><div class="th${m.y20&&!m.img?' no':''}">${pimg(m)}</div><div class="rb"><h3><a href="#med=${esc(m.id)}" data-med="${esc(m.id)}" style="color:inherit;text-decoration:none">${hl(m.name)}</a></h3>
- <p class="meta">${m.category?`<button type="button" class="catlink" data-cat="${esc(m.category)}">${esc(ci.n)}</button>`:''}${tags(m)}</p>
+ <p class="meta">${m.category?`<small>${esc(ci.n)}</small>`:''}${tags(m)}</p>
  ${m.indication?`<p><b>${t('use')}:</b> ${hl(m.indication)}</p>`:''}${m.active?`<p><b>${t('comp')}:</b> ${hl(m.active)}</p>`:`<p class="mut"><small>${t('noAct')}</small></p>`}
  ${m.strength?`<p><b>${LL('التركيز / الشكل','Strength / form')}:</b> <span dir="auto">${esc(m.strength)}</span></p>`:''}<p><b>${t('price')}:</b> <span class="pr" dir="ltr">${esc(m.price||'—')}</span> ${unitTxt(m)}</p>${m.y20?`<p class="mut"><small>${Y20W()}</small></p>`:''}${m.company?`<p class="mut"><small>${t('co')}: ${esc(m.company)}</small></p>`:''}
- ${alts.length?`<div class="alt"><b>${t('alt')}:</b>${mchips(alts.map(x=>{const f=byNm(x);return f?{id:f.id,l:x,e:f.price}:{q:x,l:x}}))}</div>`:''}
- ${sa.length?`<div class="alt"><b>${t('same')}:</b>${mchips(sa.map(x=>({id:x.id,l:x.name,e:x.price})),'g')}</div>`:''}
+ ${alts.length?`<div class="alt"><b>${t('alt')}:</b>${chips(alts.map(x=>({q:x,l:x})))}</div>`:''}
+ ${sa.length?`<div class="alt"><b>${t('same')}:</b>${chips(sa.map(x=>({id:x.id,q:x.name,l:x.name,e:x.price})),'g')}</div>`:''}
  <div class="act"><a class="btn sm" href="#med=${esc(m.id)}" data-med="${esc(m.id)}">${t('det')}</a><button type="button" class="fav" data-fav="${esc(m.id)}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button>
  <details class="mo"><summary aria-label="${t('moreA')}">⋯</summary><div class="mm"><button type="button" class="btn sm sec" data-copy="${esc(m.id)}">${t('copy')}</button><button type="button" class="btn sm sec" data-share="${esc(m.id)}">${t('share')}</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/962781775710?text=${encodeURIComponent('Jo Pharma: '+m.name)}">${t('rep')}</a></div></details></div></div></article>`};
 
@@ -1276,7 +1239,6 @@ function suggest(q){
   for(const v of VOC){if(Math.abs(v.length-w.length)>lim)continue;const d=lev(w,v);if(d<bd&&d>0&&d<=lim){bd=d;best=v}}
   return best;
 }
-function catBar(q,n){const fc=$('#fc').value;if(!fc||norm(q))return'';return `<div class="catbar"><div><b>${esc(cinfo(fc).n)}</b><small>${n} ${t('med')}</small></div><button type="button" class="chip" data-clearcat>✕ ${LL('عرض الكل','Show all')}</button></div>`}
 function doSearch(){
   const box=$('#res'),q=$('#q').value;$('#qx').classList.toggle('hidden',!q);
   if(!ready){box.innerHTML='<div class="sk"></div><div class="sk"></div>';return}
@@ -1284,7 +1246,7 @@ function doSearch(){
   try{const u=new URL(location.href);q.trim()?u.searchParams.set('q',q.trim()):u.searchParams.delete('q');$('#fc').value?u.searchParams.set('c',$('#fc').value):u.searchParams.delete('c');history.replaceState(null,'',u)}catch{}
   if(!norm(q)&&!$('#fc').value&&!$('#fs').value&&!$('#ff').value&&!$('#fp').value){box.innerHTML=home();return}
   const r=search(q);
-  if(r.length){box.innerHTML=catBar(q,r.length)+`<p class="cnt">${r.length} ${t('found')}</p>`+r.slice(0,lim).map(card).join('')+(r.length>lim?`<button type="button" class="btn sec" data-more>${t('more')} (${r.length-lim})</button>`:'');return}
+  if(r.length){box.innerHTML=`<p class="cnt">${r.length} ${t('found')}</p>`+r.slice(0,lim).map(card).join('')+(r.length>lim?`<button type="button" class="btn sec" data-more>${t('more')} (${r.length-lim})</button>`:'');return}
   const d=suggest(q),emp=$('#fc').value&&!norm(q);
   box.innerHTML=`<p class="empty">${t(emp?'noCat':'none')}</p>`+(d?`<p class="hm">${t('dym')} <button type="button" class="chip g" data-q="${esc(d)}">${esc(d)}</button></p>`:'')+(emp?'':`<p class="hm"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/962781775710?text=${encodeURIComponent('Jo Pharma: '+(lang==='ar'?'أرجو إضافة: ':'Please add: ')+q.trim())}">${t('req')}</a></p>`)+home();
 }
@@ -1938,12 +1900,12 @@ function showMed(id){
   /* حقائق سريعة */
   const facts=[
     [LL('الشركة','Company'),co],
-    [t('comp'),m.active,m.active?`data-q="${esc(m.active)}"`:''],
+    [t('comp'),m.active],
     [LL('التركيز / الشكل','Strength / form'),m.strength],
-    [LL('التصنيف','Category'),m.category?ci.n:'',m.category?`data-cat="${esc(m.category)}"`:''],
+    [LL('التصنيف','Category'),m.category?ci.n:''],
     [LL('الصرف','Dispensing'),m.type?'':(rx?t('rxB'):t('rxN'))]
   ].filter(x=>x[1]);
-  const fx=`<dl class="pm-facts">${facts.map(([a,b,l])=>`<div><dt>${esc(a)}</dt><dd dir="auto">${l?`<button type="button" class="pm-link" ${l}>${esc(b)}</button>`:esc(b)}</dd></div>`).join('')}</dl>`;
+  const fx=`<dl class="pm-facts">${facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd dir="auto">${esc(b)}</dd></div>`).join('')}</dl>`;
   /* أقسام قابلة للطي */
   const sec=(ic,hd,body,open)=>body?`<details class="pm-sec" ${open?'open':''}><summary><span class="pm-si" aria-hidden="true">${ic}</span><span>${hd}</span></summary><div class="pm-sb">${body}</div></details>`:'';
   const para=x=>`<p>${esc(x)}</p>`;
@@ -1956,50 +1918,34 @@ function showMed(id){
   const pregBody=para(pr||LL('لا تتوفر معلومات مفصلة هنا. استشر الطبيب أو الصيدلاني قبل الاستعمال أثناء الحمل أو الرضاعة.','No detailed information here. Ask your doctor or pharmacist before use during pregnancy or breastfeeding.'));
   const packsHtml=packs.length?`<section class="pm-blk"><h2>💊 ${LL('العبوات والأسعار','Packs & prices')} <small>${packs.length}</small></h2><div class="pm-packs">${packs.map(p=>`<a class="pm-pack" href="#med=${esc(p.id)}" data-med="${esc(p.id)}"><span dir="auto">${esc(p.name)}</span><b dir="ltr">${esc(p.price||'—')}</b></a>`).join('')}</div></section>`:'';
   const parentHtml=parent?`<a class="pm-parent" href="#med=${esc(parent.id)}" data-med="${esc(parent.id)}"><span>🏭 ${LL('من العلامة التجارية','From the brand')} <b dir="auto">${esc(parent.name)}</b>${parent.strength?` · <span dir="auto">${esc(parent.strength)}</span>`:''}</span><span aria-hidden="true">←</span></a>`:'';
-  /* البدائل: أسماء مباشرة بدون بحث */
-  const _sm=m.active&&!m.type?(byAct.get(norm(m.active))||[]).filter(x=>x.id!==m.id&&!x.type):[];
-  const _kg=m.key?new Set((GROUPS.get(m.key)||[]).map(x=>x.id)):new Set();
-  const _g=_sm.filter(x=>_kg.has(x.id)),_o=_sm.filter(x=>!_kg.has(x.id));
-  const _byU=m.up!=null&&_g.length>0&&_g.every(x=>x.up!=null&&x.ul===m.ul);
-  const _val=x=>_byU?x.up:x.pv;
-  _g.sort((x,y)=>(_val(x)??1e9)-(_val(y)??1e9));_o.sort((x,y)=>(x.pv??1e9)-(y.pv??1e9));
-  const _base=_byU?m.up:m.pv;
-  const _best=_g.length&&_val(_g[0])!=null&&_base!=null&&_val(_g[0])<_base?_g[0].id:'';
-  const altRow=x=>{let sv='';const a=_kg.has(x.id)?_val(x):null;
-    if(a!=null&&_base!=null&&_base>0){const p=Math.round((1-a/_base)*100);if(p>0)sv=`<em class="sv dn">−${p}%</em>`;else if(p<0)sv=`<em class="sv up">+${-p}%</em>`}
-    if(x.id===_best)sv=`<em class="sv bst">💰 ${LL('الأرخص','Cheapest')}</em>`+sv;
-    const sub=[x.company||x.mfr||'',x.strength||''].filter(Boolean).map(esc).join(' · ');
-    return `<a class="alt-row${x.id===_best?' best':''}" href="#med=${esc(x.id)}" data-med="${esc(x.id)}"><span class="an" dir="auto">${esc(x.name)}</span><span class="ap" dir="ltr">${esc(x.price||'—')}</span><span class="ac" dir="auto">${sub}</span><span class="as">${sv}</span></a>`};
-  const altList=(a,n)=>`<div class="alt-list">${a.slice(0,n).map(altRow).join('')}</div>`+(a.length>n?`<details class="alt-more"><summary>${LL('عرض الباقي','Show the rest')} (${a.length-n})</summary><div class="alt-list">${a.slice(n,n+80).map(altRow).join('')}</div></details>`:'');
-  const altHtml=_sm.length?`<section class="pm-blk pm-alts"><h2>💊 ${LL('البدائل','Alternatives')} <small>${_sm.length}</small></h2>`
-    +(_g.length?`<p class="mut"><small>${LL('نفس المادة الفعالة والتركيز والشكل، الأرخص أولاً. اضغط على أي دواء لفتحه.','Same ingredient, strength and form, cheapest first. Tap any medicine to open it.')}</small></p>`+altList(_g,6):'')
-    +(_o.length?`<h3 class="alt-h">${_g.length?LL('نفس المادة الفعالة بتركيز أو شكل مختلف','Same ingredient, different strength or form'):LL('أدوية بنفس المادة الفعالة','Medicines with the same ingredient')}</h3>`+altList(_o,_g.length?4:8):'')
-    +`</section>`:'';
-  const catAll=m.category&&(cnt.get(m.category)||0)>1?`<button type="button" class="btn sec cat-all" data-cat="${esc(m.category)}">${LL('عرض كل أدوية','Browse all')} «${esc(ci.n)}» (${cnt.get(m.category)}) ›</button>`:'';
-  const quick=`<div class="pm-quick"><button type="button" class="fav" data-fav="${esc(m.id)}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button type="button" class="btn sm sec" data-share="${esc(m.id)}">📤 ${t('share')}</button><button type="button" class="btn sm sec" data-copy="${esc(m.id)}">📋 ${t('copy')}</button></div>`;
-  const secbar=`<div class="pm-secbar"><button type="button" class="chip" data-secs="open">${LL('فتح الكل','Expand all')}</button><button type="button" class="chip" data-secs="close">${LL('طي الكل','Collapse all')}</button></div>`;
+  const peersHtml=(()=>{const g=(m.key&&GROUPS.get(m.key)||[]).filter(x=>x.id!==m.id&&x.pv!=null);if(!g.length)return'';
+    const byU=m.up!=null&&g.every(x=>x.up!=null&&x.ul===m.ul),val=x=>byU?x.up:x.pv,base=m.pv!=null?val(m):null;
+    const L2=g.slice().sort((x,y)=>val(x)-val(y)).slice(0,24);
+    return `<section class="pm-blk"><h2>💰 ${t('same')} <small>${L2.length}</small></h2><div class="pm-alts">`+L2.map((x,i)=>{const pc=base?Math.round((1-val(x)/base)*100):0,d=m.pv!=null?m.pv-x.pv:0,co2=x.company||x.mfr||'';
+      return `<a class="pm-alt${i===0&&pc>0?' best':''}" data-l="${LL('الأرخص','Cheapest')}" href="#med=${esc(x.id)}" data-med="${esc(x.id)}" data-pc="${pc}" data-d="${d.toFixed(3)}" style="--k:${i}"><span class="al-n" dir="auto">${esc(x.name)}${co2?`<small>${esc(co2)}</small>`:''}</span><span class="al-p"><b dir="ltr">${esc(x.price||'—')}</b>${x.up!=null?`<small dir="ltr">≈${x.up.toFixed(x.up<0.1?3:2)}</small>`:''}</span>${pc>0?`<em class="al-s up">−${pc}%</em>`:pc<0?`<em class="al-s dn">+${-pc}%</em>`:''}</a>`}).join('')+`</div><p class="mut"><small>${t('sameN')}</small></p></section>`})();
+
+  const imgCap=(m.img&&/dadgroup\.com/.test(m.img))?`<p class="pm-cap">${LL('الصورة من الموقع الرسمي لمجموعة دار الدواء','Image from the official Dar Al Dawa Group website')}</p>`:'';
+  const _ba=m.active?(byAct.get(norm(m.active))||[]):[];
+  const allAct=_ba.length>=2?`<section class="pm-blk"><h2>🔎 ${LL('كل الأدوية بنفس المادة الفعالة','All medicines with this ingredient')}</h2>${chips([{q:m.active.split('/')[0].trim(),l:m.active+' ('+_ba.length+')'}],'g')}</section>`:'';
   const sibs=m.brand&&m.category?meds.filter(x=>x.brand&&x.id!==m.id&&x.category===m.category).slice(0,8):[];
-  const sibsHtml=sibs.length?`<section class="pm-blk"><h2>🏭 ${LL('أدوية أخرى من دار الدواء في نفس التصنيف','More Dar Al Dawa medicines in this category')}</h2>${mchips(sibs.map(x=>({id:x.id,l:x.name})))}</section>`:'';
+  const sibsHtml=sibs.length?`<section class="pm-blk"><h2>🏭 ${LL('أدوية أخرى من دار الدواء في نفس التصنيف','More Dar Al Dawa medicines in this category')}</h2><div class="chips">${sibs.map(x=>`<a class="chip" href="#med=${esc(x.id)}" data-med="${esc(x.id)}">${esc(x.name)}</a>`).join('')}</div></section>`:'';
   const alert=(m.y20?`<div class="note">${Y20W()}</div>`:'')+(al.length?`<div class="al">⚠️ ${LL('سجلت حساسية من «'+esc(al.join('، '))+'» وقد يحتوي هذا الدواء عليها. راجع الطبيب أو الصيدلاني قبل الاستعمال.','You recorded an allergy to “'+esc(al.join(', '))+'” and this medicine may contain it. Check with your doctor or pharmacist before use.')}</div>`:'')+(mine?`<div class="note i">💊 ${LL('هذا الدواء ضمن سجلك الدوائي.','This medicine is in your medicine list.')}</div>`:'');
   box.innerHTML=`${back}${alert}
   <div class="pm-hero${m.img?'':' noimg'}">
     <div class="pm-imgw"><div class="pm-img">${pimg(m).replace('loading="lazy"','loading="eager" fetchpriority="high" width="300" height="300"')}</div>${imgCap}</div>
     <div class="pm-info">
-      ${m.category?`<button type="button" class="pm-cat pm-link" data-cat="${esc(m.category)}">${esc(ci.n)}</button>`:''}
+      ${m.category?`<p class="pm-cat" data-catkey="${esc(m.category)}">${esc(ci.n)}</p>`:''}
       <h1 dir="auto">${esc(m.name)}</h1>
-      ${m.active?`<button type="button" class="pm-act pm-link" dir="auto" data-q="${esc(m.active)}">${esc(m.active)}</button>`:''}
+      ${m.active?`<p class="pm-act" dir="auto">${esc(m.active)}</p>`:''}
       <p class="meta pm-tags">${tg}</p>
       ${price}
     </div>
   </div>
   ${lang==='en'?`<div class="note i">${t('enOnly')}</div>`:''}
-  ${quick}
   ${parentHtml}
   ${firstW?`<div class="pm-key"><b>⚠️ ${t('keyW')}</b><p>${esc(firstW)}</p></div>`:''}
   ${fx}
-  ${altHtml}
   ${packsHtml}
-  ${secbar}
   <div class="pm-secs">
     ${sec('ℹ️',m.indication?t('use'):t('about'),aboutBody,1)}
     ${k?sec('⚠️',t('warn'),list(sents(k.w)),1):''}
@@ -2010,10 +1956,11 @@ function showMed(id){
     ${sec('🚑',t('docT'),para(t('docB')))}
   </div>
   ${ixHtml(m)}
-  ${catAll}
+  ${peersHtml}
+  ${allAct}
   ${sibsHtml}
   <div class="note" style="margin-top:16px">${t('noDose')}</div>
-  <div class="pm-actions"><button type="button" class="btn sm sec" data-copy="${esc(m.id)}">${t('copy')}</button><button type="button" class="btn sm sec" data-share="${esc(m.id)}">${t('share')}</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/962781775710?text=${encodeURIComponent('Jo Pharma: '+m.name)}">${t('rep')}</a></div>
+  <div class="pm-actions"><button type="button" class="fav" data-fav="${esc(m.id)}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button><button type="button" class="btn sm sec" data-copy="${esc(m.id)}">${t('copy')}</button><button type="button" class="btn sm sec" data-share="${esc(m.id)}">${t('share')}</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/962781775710?text=${encodeURIComponent('Jo Pharma: '+m.name)}">${t('rep')}</a></div>
   <p class="mut pm-src"><small><b>🔎 ${t('srcT')}:</b> ${LL(SRC_NOTE,'General references: MedlinePlus, FDA (DailyMed), BNF and the WHO Essential Medicines List.')} <a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=${q}" target="_blank" rel="noopener">DailyMed</a> · <a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=${q}" target="_blank" rel="noopener">MedlinePlus</a> · <a href="https://www.nhs.uk/search/results?q=${q}" target="_blank" rel="noopener">NHS</a>${m.src?` · <a href="${esc(m.src)}" target="_blank" rel="noopener">${LL('صفحة الشركة','Company page')}</a>`:''}<br>🗓️ <b>${LL('آخر مراجعة علمية للمحتوى','Last scientific review')}:</b> ${k?REVIEW_DATE:LL('لا توجد مراجعة علمية مفصلة لهذا الدواء بعد','No detailed scientific review for this medicine yet')}${m.brand?`<br>${LL('الاستعمال العام مأخوذ كتلخيص معلوماتي ويجب مطابقته مع نشرة الدواء.','General use is an informational summary; always check it against the leaflet.')}`:''}</small></p>`;
   setSchema(m,co);
   scrollTo({top:0});
@@ -3046,13 +2993,13 @@ function enh(box){
  const priceN=$('.pm-price',hero),imgw=$('.pm-imgw',hero),hasImg=!!$('.pm-img img',hero);
  const fav=$('.pm-actions .fav',box),pvn=$('.pm-pv',hero),pv=pvn?parseFloat(pvn.textContent):NaN;
  let sv=null;
- $$('.pm-blk .chip',box).forEach(c=>{const e=$('em',c);if(!e)return;const m=e.textContent.match(/^\s*([\d.]+).*?[\u2212-](\d+)%/);if(m&&pv){const p=parseFloat(m[1]),pc=+m[2];if(!sv||pc>sv.pc)sv={p,pc,d:pv-p}}});
+ $$('.pm-alt',box).forEach(a=>{const pc=+a.dataset.pc,d=+a.dataset.d;if(pc>0&&d>0&&(!sv||pc>sv.pc))sv={pc,d}});
  /* الهيرو */
  const top=el('div','mh-top'),tt=el('div','mh-t'),h=el('h1');h.dir='auto';h.textContent=name;tt.append(h);
  if(co){const p=el('p','mh-co');p.dir='auto';p.textContent=co;tt.append(p)}
  const ic=el('div','mh-ic');if(hasImg&&imgw){ic.classList.add('has');ic.append(imgw)}else ic.innerHTML=PILL;
  top.append(tt,ic);
- const chips=el('div','mh-chips');[cat,str,act].filter(Boolean).forEach(x=>{const s=el('span','mh-chip');s.dir='auto';s.textContent=x;chips.append(s)});
+ const ck=(($('.pm-cat',hero)||{}).dataset||{}).catkey||'';const chips=el('div','mh-chips');[[cat,ck?{'data-cat':ck}:null],[str,null],[act,act?{'data-q':act.split('/')[0].trim()}:null]].filter(x=>x[0]).forEach(([x,at])=>{const s=el(at?'button':'span','mh-chip'+(at?' go':''));if(at){s.type='button';for(const k in at)s.setAttribute(k,at[k])}s.dir='auto';s.textContent=x;chips.append(s)});
  const row=el('div','mh-row');if(priceN)row.append(priceN);
  if(fav){fav.classList.add('mh-fav');fav.dataset.l=L('المفضلة','Favorite');row.append(fav)}
  hero.classList.remove('noimg');hero.classList.add('aur-med');hero.replaceChildren(top,chips,row);
@@ -3073,7 +3020,7 @@ function enh(box){
   else pn[0].append(n)});
  const emp=[null,L('لا توجد بدائل مسجّلة لهذا الدواء حالياً','No alternatives listed for this medicine yet'),L('لا توجد تداخلات موثّقة مسجّلة لهذا الدواء','No documented interactions listed for this medicine')];
  [1,2].forEach(i=>{if(!pn[i].children.length)pn[i].append(el('div','mt-empty',emp[i]))});
- const cnt=[0,$$('.chip',pn[1]).length,pn[2].querySelector('.mt-empty')?0:1];
+ const cnt=[0,($$('.pm-alt',pn[1]).length||$$('.chip',pn[1]).length),pn[2].querySelector('.mt-empty')?0:1];
  const bar=el('div','mt-bar'),ind=el('span','mt-ind');bar.setAttribute('role','tablist');bar.append(ind);
  const names=[L('المعلومات','Info'),L('البدائل','Alternatives'),L('التداخلات','Interactions')],ik=['i','a','x'];
  const btns=names.map((n,i)=>{const b=el('button','mt-b',`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ik[i]]}</svg><span>${n}</span>${cnt[i]?`<em>${i==2?'!':cnt[i]}</em>`:''}`);b.type='button';b.setAttribute('role','tab');b.onclick=()=>go(i);bar.append(b);return b});
@@ -3233,38 +3180,6 @@ function decCats(){const cs=$$('#catGrid>.cat');if(!cs.length||cs[0].querySelect
 let p=0;const tick=()=>{if(p)return;p=1;requestAnimationFrame(()=>{p=0;try{decList();decHerbs();decPage();decCats()}catch(e){console.warn(e)}})};
 new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();
 }catch(e){console.warn('v-pro4',e)}})();
-</script>
-
-<script>
-/* v2: شريط الرجوع للرئيسية + أزرار مساعدة */
-(()=>{
-  const hdr=document.querySelector('header'),main=document.querySelector('main');
-  if(!hdr||!main)return;
-  const bar=document.createElement('div');bar.id='homeBar';bar.className='hidden';
-  bar.innerHTML='<button type="button" class="hbk" data-go="search"><span class="hba" aria-hidden="true">→</span><span class="hbt"></span></button>';
-  hdr.after(bar);
-  const ar=()=>document.documentElement.lang!=='en';
-  const upd=()=>{
-    const t=[...main.children].find(s=>s.classList&&s.classList.contains('tab')&&!s.classList.contains('hidden'));
-    bar.classList.toggle('hidden',!t||t.id==='search');
-    bar.querySelector('.hbt').textContent=ar()?'الرئيسية':'Home';
-    bar.querySelector('.hba').textContent=ar()?'→':'←';
-  };
-  new MutationObserver(upd).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
-  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  upd();
-  const hh=()=>document.documentElement.style.setProperty('--hh',hdr.getBoundingClientRect().height+'px');
-  hh();addEventListener('resize',hh);try{new ResizeObserver(hh).observe(hdr)}catch(e){}
-  /* الرئيسية = نظّف فلتر التصنيف */
-  bar.addEventListener('click',()=>{const fc=document.getElementById('fc');if(fc&&fc.value){fc.value='';fc.dispatchEvent(new Event('change'))}});
-  document.addEventListener('click',e=>{
-    const c=e.target.closest('[data-clearcat]');
-    if(c){const fc=document.getElementById('fc');fc.value='';fc.dispatchEvent(new Event('change'));return}
-    const s=e.target.closest('[data-secs]');
-    if(s){const o=s.dataset.secs==='open';document.querySelectorAll('#med .pm-sec').forEach(d=>d.open=o);return}
-    if(e.target.closest('[data-cat]'))setTimeout(()=>{const r=document.getElementById('res');r&&r.scrollIntoView({behavior:'smooth',block:'start'})},90);
-  });
-})();
 </script>
 </body>
 </html>
