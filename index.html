@@ -725,6 +725,191 @@ html[dir=rtl] #sp{transform-origin:100% 50%}
 .pm-blk h2{display:flex;align-items:center;gap:8px}
 @media(max-width:700px){.pm-hero.aur-med{padding:20px 16px;border-radius:26px}.mh-ic{width:78px;height:78px}}
 @media print{.rv{opacity:1!important;transform:none!important}.mt-bar,.mh-ask,#sp{display:none!important}.mt-p[hidden]{display:block!important}}
+/* ===== v-pro2: تنقّل موحّد + خلفية حيّة + تفاصيل الصفحات ===== */
+#search>.aur-tabs,#search>.seg,#cats>.seg,#diseases>.seg{display:none}
+.ut{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;margin-bottom:18px;border-radius:22px;background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid var(--bd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--sh)}
+.ut button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;border:0;background:none;color:var(--mut);font-weight:800;font-size:13px;border-radius:16px;transition:color .25s}
+.ut button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
+.ut button:hover svg{transform:translateY(-2px) rotate(-6deg)}
+.ut button[aria-selected=true]{color:#06302b}.ut button[aria-selected=true] svg{transform:translateY(-1px) scale(1.12)}
+.ut-i{position:absolute;top:6px;bottom:6px;border-radius:16px;background:linear-gradient(135deg,#8ff0df,#46e3ce 55%,#8fb0ff);box-shadow:0 10px 24px -8px rgba(70,227,206,.65);z-index:0;transition:left .5s var(--ease),width .5s var(--ease)}
+/* خلفية حيّة بنفس الألوان */
+#bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#bgfx i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+#bgfx i:nth-child(1){background:radial-gradient(circle,rgba(70,227,206,.16),transparent 65%);top:-22vmax;inset-inline-end:-18vmax}
+#bgfx i:nth-child(2){background:radial-gradient(circle,rgba(111,156,247,.18),transparent 65%);bottom:-26vmax;inset-inline-start:-20vmax;animation-delay:-9s}
+#bgfx i:nth-child(3){width:40vmax;height:40vmax;background:radial-gradient(circle,rgba(255,154,77,.09),transparent 65%);top:38%;inset-inline-start:30%;animation-delay:-16s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#bgfx b{position:absolute;bottom:-60px;left:var(--x);width:var(--s);height:calc(var(--s)*.5);border-radius:99px;background:linear-gradient(90deg,#f4906a 50%,#8fb0ff 50%);opacity:0;animation:rise var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.22}85%{opacity:.18}100%{transform:translateY(-115vh) rotate(420deg);opacity:0}}
+/* تلميح الأسعار */
+.note.nd{border-radius:16px;background:linear-gradient(135deg,var(--nb),color-mix(in srgb,var(--nb) 60%,var(--card)));transition:box-shadow .3s}
+.note.nd[open]{box-shadow:var(--sh)}
+.note.nd summary{list-style:none;display:flex;align-items:center;gap:8px}.note.nd summary::-webkit-details-marker{display:none}
+.note.nd summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .3s var(--ease)}
+.note.nd[open] summary::after{transform:rotate(-135deg)}
+.note.nd[open]>div{animation:paneIn .35s var(--ease)}
+.stats b{background:linear-gradient(135deg,var(--teal),var(--pri));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats>div{position:relative;overflow:hidden}
+.stats>div::after{content:"";position:absolute;inset-inline-end:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--teal) 26%,transparent),transparent 70%)}
+/* بطاقات النتائج */
+.res{position:relative;overflow:hidden}
+.res::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:linear-gradient(180deg,var(--teal),var(--pri));transform:scaleY(.35);transform-origin:50% 0;transition:transform .45s var(--ease)}
+.res:hover::before{transform:scaleY(1)}
+.pr{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 24%,transparent),color-mix(in srgb,var(--pri) 18%,transparent));font-variant-numeric:tabular-nums}
+.th{transition:transform .4s var(--ease)}.res:hover .th{transform:scale(1.06) rotate(-2deg)}
+.res h3{transition:color .25s}.res:hover h3{color:var(--pri)}
+/* التصنيفات والأمراض والأعشاب */
+button.cat{position:relative;overflow:hidden;border-radius:18px;padding:16px;background:var(--card);border:1px solid var(--bd)}
+button.cat::after{content:"";position:absolute;inset-inline-end:-22px;top:-22px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--teal) 30%,transparent),transparent 70%);transition:transform .6s var(--ease)}
+button.cat:hover::after{transform:scale(2)}
+.item summary{list-style:none;display:flex;align-items:center;gap:8px}.item summary::-webkit-details-marker{display:none}
+.item summary::after{content:"";margin-inline-start:auto;flex:none;width:8px;height:8px;border-inline-end:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .3s var(--ease)}
+.item[open]{border-color:color-mix(in srgb,var(--pri) 45%,var(--bd));box-shadow:var(--sh)}.item[open] summary::after{transform:rotate(-135deg)}
+.item[open] .d{animation:paneIn .38s var(--ease)}
+.item.dd:nth-of-type(4n+1){border-inline-start-color:var(--teal)}.item.dd:nth-of-type(4n+2){border-inline-start-color:var(--acc)}.item.dd:nth-of-type(4n+3){border-inline-start-color:#6f9cf7}.item.dd:nth-of-type(4n){border-inline-start-color:#f472b6}
+.card.tab>h1::after{content:"";display:block;width:58px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--teal),var(--pri));animation:grow .8s var(--ease) both}
+@keyframes grow{from{width:0}}
+.tt .tti{transition:transform .4s var(--ease);background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 28%,var(--ib)),var(--ib))}.tt:hover .tti{transform:rotate(-8deg) scale(1.1)}
+#agFab{width:54px;height:54px;padding:0;justify-content:center;border-radius:50%;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+footer{opacity:.85}
+
+/* ===== v-pro3: حركة مميزة لكل قسم ===== */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--dir:-1}html[dir=rtl]{--dir:1}
+@keyframes lubdub{0%{opacity:0;transform:scale(.9)}40%{opacity:1;transform:scale(1.035)}60%{transform:scale(.99)}80%{transform:scale(1.015)}100%{opacity:1;transform:scale(1)}}
+@keyframes sprout{from{opacity:0;transform:translateY(34px) scaleY(.45) rotate(calc(var(--dir)*-2deg));transform-origin:50% 100%}to{opacity:1;transform:none;transform-origin:50% 100%}}
+@keyframes tilePop{from{opacity:0;transform:scale(.55) rotate(-7deg)}to{opacity:1;transform:none}}
+@keyframes flipUp{from{opacity:0;transform:perspective(600px) rotateX(-38deg) translateY(34px);transform-origin:50% 100%}to{opacity:1;transform:none}}
+@keyframes slideBlur{from{opacity:0;transform:translateX(calc(var(--dir)*34px));filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes statPop{from{opacity:0;transform:translateY(18px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes flipX{from{opacity:0;transform:perspective(700px) rotateX(-26deg) translateY(22px);transform-origin:50% 0}to{opacity:1;transform:none}}
+@keyframes wordIn{from{opacity:0;transform:translateY(.55em) rotateX(-60deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes enterDrop{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes enterRise{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes enterZoom{from{opacity:0;transform:scale(.92);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes enterSlide{from{opacity:0;transform:translateX(calc(var(--dir)*40px))}to{opacity:1;transform:none}}
+@keyframes paneSlide{from{opacity:0;transform:translateX(var(--sx,0px)) scale(.98)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(70,227,206,.55)}100%{box-shadow:0 0 0 16px rgba(70,227,206,0)}}
+@keyframes stripe{to{background-position:32px 0,0 0}}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes ecg{from{stroke-dashoffset:520}to{stroke-dashoffset:-520}}
+@keyframes spinA{to{--a:360deg}}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(160deg)}}
+@keyframes bell{20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
+/* دخول كل صفحة بأسلوبها */
+#diseases.tab{animation-name:enterDrop}#herbs.tab{animation-name:enterRise}#cats.tab{animation-name:enterZoom}#tools.tab,#students.tab{animation-name:enterSlide}#reminders.tab,#favs.tab{animation-name:enterRise}
+/* عناصر القوائم، لكل قائمة حركتها */
+#dList>.item{animation:lubdub .8s var(--ease) backwards;animation-delay:calc(var(--i,0)*45ms)}
+#hList>.item{animation:sprout .75s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+#catGrid>.cat{animation:tilePop .6s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0)*35ms)}
+#toolLauncher>.tt{animation:flipUp .7s var(--ease) backwards;animation-delay:calc(var(--i,0)*80ms)}
+#res>.res,#fList>.res{animation:slideBlur .55s var(--ease) backwards;animation-delay:calc(var(--i,0)*40ms)}
+.stats>div{animation:statPop .6s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0)*90ms)}
+#dpage .dd{animation:flipX .6s var(--ease) backwards;animation-delay:calc(var(--i,0)*90ms)}
+.w{display:inline-block;animation:wordIn .75s var(--ease) backwards;animation-delay:calc(var(--i,0)*90ms)}
+/* داخل البطاقة المفتوحة */
+.item[open] .d>*{animation:paneIn .45s var(--ease) backwards;animation-delay:calc(var(--k,0)*55ms)}
+.item[open] .d>*:nth-child(1){--k:1}.item[open] .d>*:nth-child(2){--k:2}.item[open] .d>*:nth-child(3){--k:3}.item[open] .d>*:nth-child(4){--k:4}.item[open] .d>*:nth-child(5){--k:5}.item[open] .d>*:nth-child(6){--k:6}.item[open] .d>*:nth-child(7){--k:7}.item[open] .d>*:nth-child(8){--k:8}
+.item .d b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;background:var(--pri)}
+.item .d b.a::before{background:var(--teal);animation:pls 2s infinite}
+.item summary{transition:padding .3s var(--ease)}.item:hover summary{padding-inline-start:4px}
+#hList>.item summary::first-letter{filter:saturate(1.4)}
+#hList>.item:hover summary{color:#2fbf8f}
+/* زخارف خاصة */
+.ecg{display:block;width:100%;height:40px;margin:6px 0 12px;overflow:visible}
+.ecg path{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260 260;animation:ecg 3.4s linear infinite;filter:drop-shadow(0 0 5px var(--teal))}
+.ecg .g{stroke:var(--bd);stroke-dasharray:none;animation:none;filter:none;stroke-width:1}
+.vine{display:flex;justify-content:space-around;align-items:flex-end;height:44px;margin:4px 0 8px;pointer-events:none}
+.vine svg{width:26px;height:36px;fill:none;stroke:#35c98f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s);opacity:.8}
+/* بطاقات تميل مع المؤشر + لمعة */
+.cat:hover,.tt:hover{transform:perspective(700px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) translateY(-4px)}
+.tt,.qc,.stb{position:relative;overflow:hidden}
+.tt::before,.qc::before,.stb::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.tt:hover::before,.qc:hover::before,.stb:hover::before{transform:translateX(120%);transition:transform .8s var(--ease)}
+.tt .tti{animation:floaty 5s ease-in-out infinite}
+/* صفحة الدواء */
+.mt-p{animation-name:paneSlide}
+.aur-med .pm-pv{background:linear-gradient(100deg,var(--hx) 40%,var(--teal) 50%,var(--hx) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
+.mh-ring{animation:ringIn 1.3s var(--ease) .3s both,ringPulse 2.6s ease-out 1.8s infinite}
+.mh-ic{transition:transform .2s}
+/* البحث: حدّ متوهج */
+.aur-hero .iw{isolation:isolate}
+.aur-hero .iw::after{content:"";position:absolute;inset:-2px;border-radius:14px;z-index:-1;opacity:0;transition:opacity .35s;background:conic-gradient(from var(--a),var(--teal),#6f9cf7,var(--acc),var(--teal));animation:spinA 3.5s linear infinite}
+.aur-hero .iw:focus-within::after{opacity:1}
+.logo svg{transition:transform .5s var(--ease)}.logo:hover svg{transform:rotate(-12deg) scale(1.12)}
+#bellBtn:hover{animation:bell .7s}
+/* المنبّهات */
+.prog i{background:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0 8px,transparent 8px 16px),var(--teal);background-size:32px 32px,auto;animation:stripe 1s linear infinite}
+/* انفجار النجوم + توهج المؤشر + براليكس */
+.bst{position:fixed;z-index:200;pointer-events:none;color:var(--acc);font-size:16px;animation:burst .8s var(--ease) forwards}
+#bgfx u{position:absolute;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(70,227,206,.10),transparent 65%);will-change:transform;opacity:0;transition:opacity .4s}
+#bgfx i:nth-child(1){translate:0 calc(var(--sy,0)*-.06px)}#bgfx i:nth-child(2){translate:0 calc(var(--sy,0)*-.12px)}#bgfx i:nth-child(3){translate:0 calc(var(--sy,0)*-.04px)}
+@media(max-width:700px){#dList>.item,#hList>.item,#catGrid>.cat,#res>.res{animation-delay:calc(var(--i,0)*28ms)}}
+/* ===== v-pro4: شبكة تفاعلية + تفاصيل الأمراض والأعشاب ===== */
+#net{position:absolute;inset:0;width:100%;height:100%}
+#bgfx b:nth-of-type(n+3){display:none}#bgfx b{opacity:0}
+[data-g=resp]{--c:#5ad1ff}[data-g=heart]{--c:#ff6b81}[data-g=gut]{--c:#ffb454}[data-g=skin]{--c:#f6a6c8}[data-g=brain]{--c:#b69cff}[data-g=bone]{--c:#e3d6b0}[data-g=endo]{--c:#ff7a59}[data-g=uro]{--c:#4fd1c5}[data-g=eye]{--c:#7dd3fc}[data-g=inf]{--c:#9be564}[data-g=herb]{--c:#35c98f}[data-g=gen]{--c:#8fb0ff}
+.dg{position:relative;flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 42%,transparent)}
+.dg::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--c);opacity:0;animation:dgRing 3.2s ease-out infinite}
+@keyframes dgRing{0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.5)}}
+.dg i{font-style:normal;font-size:21px;line-height:1;display:block}
+.dg.big{width:54px;height:54px;border-radius:17px;vertical-align:middle;margin-inline-end:10px;display:inline-grid}.dg.big i{font-size:29px}
+[data-g=resp] .dg i,.dg[data-g=resp] i,.dg[data-g=gen] i{animation:breathe 3.2s ease-in-out infinite}
+.dg[data-g=heart] i{animation:beat 1.3s ease-in-out infinite}
+.dg[data-g=gut] i{animation:wob 2.6s ease-in-out infinite}
+.dg[data-g=skin] i{animation:glow 2.8s ease-in-out infinite}
+.dg[data-g=brain] i{animation:glow 2.2s ease-in-out infinite}
+.dg[data-g=bone] i{animation:tilt 3s ease-in-out infinite}
+.dg[data-g=endo] i,.dg[data-g=uro] i{animation:dropy 2.4s ease-in-out infinite}
+.dg[data-g=eye] i{animation:blink 4s infinite}
+.dg[data-g=inf] i{animation:wob 1.8s ease-in-out infinite}
+.dg[data-g=herb] i{animation:sway 3.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes breathe{50%{transform:scale(1.2)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.24)}30%{transform:scale(1)}45%{transform:scale(1.16)}}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 7px var(--c)) brightness(1.2);transform:scale(1.08)}}
+@keyframes tilt{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes dropy{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px) scaleY(.92)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.item[data-g]{border-inline-start-color:var(--c)}
+.item[data-g] summary{gap:12px}
+.dtx{display:flex;flex-direction:column;min-width:0}.dnm{font-weight:800;color:var(--tx);overflow-wrap:anywhere}.dsub{font-weight:600;color:var(--mut);font-size:12.5px}
+.dno{margin-inline-start:auto;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--tx)}
+.item summary:has(.dno)::after{margin-inline-start:10px}
+.item[data-g]:hover{box-shadow:0 12px 30px -14px var(--c)}
+/* شرائح الأعراض التفاعلية */
+.sxw{margin:6px 0 12px}
+.sxl{display:flex;flex-wrap:wrap;gap:7px}
+.sxc,.cxc{font:inherit;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);line-height:1.5}
+.sxc{cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.sxc::before{content:"○";margin-inline-end:6px;color:var(--mut)}
+.sxc:hover{border-color:var(--c,var(--pri));transform:translateY(-2px)}
+.sxc[aria-pressed=true]{background:color-mix(in srgb,var(--c,var(--pri)) 28%,var(--card));border-color:var(--c,var(--pri));box-shadow:0 6px 16px -6px var(--c,var(--pri));animation:pop .4s var(--ease)}
+.sxc[aria-pressed=true]::before{content:"✓";color:var(--c,var(--pri))}
+.cxc{background:color-mix(in srgb,var(--acc) 10%,var(--card));border-color:color-mix(in srgb,var(--acc) 30%,var(--bd))}
+.item[open] .sxc,.item[open] .cxc,.dd[open] .sxc,.dd[open] .cxc,.item[open] .bfc{animation:chipIn .5s var(--ease) backwards;animation-delay:calc(var(--k,0)*40ms)}
+.sxc[aria-pressed=true]{animation-name:pop}
+.sxm{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.sxm .bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.sxm .bar i{display:block;height:100%;width:calc(var(--v,0)*1%);border-radius:inherit;background:linear-gradient(90deg,var(--c,var(--teal)),var(--acc));transition:width .6s var(--ease)}
+.sxn{width:100%;font-size:12px;opacity:.85}
+.bfc{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;margin:0 0 6px;margin-inline-end:6px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--teal)) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c,var(--teal)) 40%,var(--bd))}
+/* صفحة المرض */
+.dhero{margin:6px 0 14px;padding:16px;border-radius:22px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--bd));background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 70%);animation:enterRise .7s var(--ease) backwards}
+.dhero .ecg{margin:0 0 10px}.dhero .ecg path:not(.g){stroke:var(--c);filter:drop-shadow(0 0 5px var(--c))}
+.dst{display:flex;flex-wrap:wrap;gap:8px}.dst span{font-size:13px;font-weight:800;padding:5px 13px;border-radius:99px;background:var(--card);border:1px solid var(--bd)}
+.djp{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px}.djp::-webkit-scrollbar{display:none}
+.djp button{flex:none;font:inherit;font-size:13px;font-weight:800;padding:7px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mut);transition:all .25s var(--ease)}
+.djp button:hover{border-color:var(--c);color:var(--tx);transform:translateY(-2px)}
+#dpage .dpt{display:flex;align-items:center;flex-wrap:wrap}
+.dd[data-g]{border-inline-start-color:var(--c)!important}
+/* التصنيفات: شريط نسبة */
+.cbar{display:block;height:5px;margin-top:8px;border-radius:99px;background:var(--soft);overflow:hidden;width:100%}
+.cbar::after{content:"";display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--pri));animation:cgrow 1.1s var(--ease) .2s backwards}
+@keyframes cgrow{from{width:0}}
 </style>
 </head>
 <body>
@@ -2816,7 +3001,7 @@ function enh(box){
  const names=[L('المعلومات','Info'),L('البدائل','Alternatives'),L('التداخلات','Interactions')],ik=['i','a','x'];
  const btns=names.map((n,i)=>{const b=el('button','mt-b',`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ik[i]]}</svg><span>${n}</span>${cnt[i]?`<em>${i==2?'!':cnt[i]}</em>`:''}`);b.type='button';b.setAttribute('role','tab');b.onclick=()=>go(i);bar.append(b);return b});
  function place(){const b=btns.find(x=>x.getAttribute('aria-selected')==='true');if(b&&b.offsetWidth){ind.style.width=b.offsetWidth+'px';ind.style.left=b.offsetLeft+'px'}}
- function go(i){btns.forEach((b,j)=>b.setAttribute('aria-selected',j===i));pn.forEach((p,j)=>{p.hidden=j!==i});place()}
+ let cur=0;function go(i){const rt=document.documentElement.dir==='rtl'?-1:1;pn[i].style.setProperty('--sx',((i>cur?1:-1)*rt*34)+'px');cur=i;btns.forEach((b,j)=>b.setAttribute('aria-selected',j===i));pn.forEach((p,j)=>{p.hidden=j!==i});place()}
  go(0);hero.after(ask,bar,...pn);
  requestAnimationFrame(place);if('ResizeObserver'in window)new ResizeObserver(place).observe(bar);
 }
@@ -2825,7 +3010,7 @@ const hd=$('header'),sp=el('div');sp.id='sp';document.body.append(sp);
 const onS=()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;sp.style.setProperty('--sp',m>0?Math.min(1,scrollY/m):0);if(hd)hd.classList.toggle('sc',scrollY>8)};
 addEventListener('scroll',onS,{passive:true});onS();
 const setHH=()=>document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:58)+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
-const RS='.res,.item,.tt,.qc,.cxp,.ti,.rf,.rc,.stb,.pm-sec,.pm-blk,.pm-facts>div,.stats>div,.pm-pack,.mh-ask,.mh-save,.cat';
+const RS='.qc,.cxp,.ti,.rf,.rc,.stb,.pm-sec,.pm-blk,.pm-facts>div,.pm-pack,.mh-ask,.mh-save';
 const io=('IntersectionObserver'in window&&motion)?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=e.target;io.unobserve(n);n.classList.add('in');setTimeout(()=>{n.classList.remove('rv','in');n.style.transitionDelay=''},1000)}),{threshold:.06,rootMargin:'0px 0px -4% 0px'}):null;
 function scan(){if(!io)return;$$(RS).forEach(n=>{if(n.dataset.rv)return;n.dataset.rv=1;n.style.transitionDelay=Math.min([...n.parentNode.children].indexOf(n),6)*45+'ms';n.classList.add('rv');io.observe(n)})}
 let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;const m=$('#med');if(m)enh(m);scan()})}).observe(document.body,{childList:true,subtree:true});
@@ -2835,6 +3020,142 @@ addEventListener('pointerdown',e=>{if(!motion)return;const b=e.target.closest&&e
  const d=el('span','rp');d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(d);setTimeout(()=>d.remove(),650)},{passive:true});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest&&e.target.closest('.res,.item,.tt,.qc,.cxp,.stats>div');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
 }catch(err){console.warn('v-pro',err)}})();
+</script>
+<script>
+/* ===== v-pro2 ===== */
+(()=>{try{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const lg=()=>document.documentElement.lang==='en'?1:0;
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* خلفية حيّة */
+const bg=document.createElement('div');bg.id='bgfx';bg.setAttribute('aria-hidden','true');
+bg.innerHTML='<i></i><i></i><i></i>'+[[8,26,22,0],[22,16,30,-9],[38,22,26,-4],[55,14,34,-15],[70,28,24,-7],[84,18,28,-19],[94,20,32,-12]].map(([x,s,d,l])=>`<b style="--x:${x}%;--s:${s}px;--d:${d}s;--l:${l}s"></b>`).join('');
+document.body.prepend(bg);
+/* تنقّل واحد بدل الشريطين */
+const TB=[['search',['البحث','Search'],'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>'],['cats',['التصنيفات','Categories'],'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'],['diseases',['الأمراض','Diseases'],'<path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M12 9v3M10.5 10.5h3"/>'],['herbs',['الأعشاب','Herbs'],'<path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19c3-4 6-7 9-9"/>']];
+let last=0;
+function tabs(){TB.forEach(([id],idx)=>{const sec=document.getElementById(id);if(!sec)return;let b=sec.querySelector(':scope>.ut');
+ if(b&&b.dataset.l==lg())return;
+ if(!b){b=document.createElement('div');b.className='ut';b.setAttribute('role','tablist');sec.prepend(b);
+  if('ResizeObserver'in window)new ResizeObserver(()=>place(b,idx)).observe(b)}
+ b.dataset.l=lg();
+ b.innerHTML='<span class="ut-i"></span>'+TB.map(([k,n,p])=>`<button type="button" role="tab" data-go="${k}" aria-selected="${k===id}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span>${n[lg()]}</span></button>`).join('');
+ place(b,idx)})}
+function place(b,idx){const i=$('.ut-i',b),s=$('[aria-selected=true]',b);if(!i||!s||!s.offsetWidth)return;
+ const w=s.offsetWidth;i.style.width=w+'px';
+ if(motion&&last!==idx&&!i.dataset.p){i.dataset.p=1;i.style.transition='none';i.style.left=(last*w+(s.offsetLeft-idx*w))+'px';i.offsetWidth;i.style.transition='';}
+ i.style.left=s.offsetLeft+'px';last=idx}
+/* عدّاد الإحصائيات */
+$$('.stats b').forEach(b=>{let busy=false;const run=()=>{if(busy||!motion)return;const s0=b.textContent,v=parseFloat(s0.replace(/,/g,''));if(!v||b.dataset.c===s0)return;busy=true;b.dataset.c=s0;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(v*(1-Math.pow(1-k,3))).toLocaleString('en');if(k<1)requestAnimationFrame(f);else{b.textContent=s0;setTimeout(()=>busy=false,0)}})(t0)};new MutationObserver(run).observe(b,{childList:true,characterData:true,subtree:true})});
+let p=0;new MutationObserver(()=>{if(p)return;p=1;requestAnimationFrame(()=>{p=0;tabs()})}).observe(document.body,{childList:true,subtree:true});
+tabs();addEventListener('hashchange',()=>setTimeout(tabs,0));
+}catch(e){console.warn('v-pro2',e)}})();
+</script>
+<script>
+/* ===== v-pro3 ===== */
+(()=>{try{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const IDX='#dList>.item,#hList>.item,#catGrid>.cat,#toolLauncher>.tt,#res>.res,#fList>.res,#dpage .dd,.stats>div';
+function idx(){$$(IDX).forEach(n=>{if(n.style.getPropertyValue('--i')!=='')return;n.style.setProperty('--i',Math.min([...n.parentNode.children].indexOf(n),12))})}
+function words(){$$('.card.tab:not(#dpage)>h1,.aur-hero h1').forEach(h=>{if(h.children.length&&!(h.children.length&&[...h.children].every(c=>c.classList.contains('w'))))return;if(h.querySelector('.w'))return;const t=h.textContent.trim();if(!t)return;h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>`).join(' ')})}
+function deco(){
+ const d=$('#diseases');if(d&&!$('.ecg',d)){const a=$('#df',d);if(a)a.insertAdjacentHTML('beforebegin','<svg class="ecg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 20H400"/><path d="M0 20H110l8-6 8 6h14l8-16 12 34 12-30 8 12h220"/></svg>')}
+ const h=$('#herbs');if(h&&!$('.vine',h)){const a=$('#hf',h);if(a){const L='<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35V14M12 22C5 22 3 14 3 9c6 0 9 4 9 9M12 17c6 0 9-4 9-10-6 0-9 4-9 10z"/></svg>';a.insertAdjacentHTML('beforebegin','<div class="vine" aria-hidden="true">'+[0,1,2,3,4,5,6].map(i=>L.replace('<svg','<svg style="--i:'+i+'"')).join('')+'</div>')}}
+}
+let p=0;const tick=()=>{idx();if(p)return;p=1;requestAnimationFrame(()=>{p=0;words();deco()})};
+new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();
+/* خلفية: براليكس + توهج المؤشر */
+const bg=$('#bgfx');
+if(bg){addEventListener('scroll',()=>bg.style.setProperty('--sy',scrollY),{passive:true});
+ if(fine&&motion){const u=document.createElement('u');bg.append(u);let x=0,y=0,q=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;u.style.opacity=1;if(q)return;q=1;requestAnimationFrame(()=>{q=0;u.style.transform=`translate(${x}px,${y}px)`})},{passive:true})}}
+/* ميلان البطاقات */
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!motion)return;const c=e.target.closest&&e.target.closest('.cat,.tt');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--rx',(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)+'deg');c.style.setProperty('--ry',(-((e.clientY-r.top)/r.height-.5)*10).toFixed(1)+'deg')},{passive:true});
+/* نجوم عند التفضيل */
+document.addEventListener('click',e=>{if(!motion)return;const b=e.target.closest&&e.target.closest('.fav,.mh-fav');if(!b)return;setTimeout(()=>{if(b.getAttribute('aria-pressed')!=='true')return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<10;i++){const s=document.createElement('span'),a=i/10*6.283,d=40+Math.random()*34;s.className='bst';s.textContent=i%2?'★':'✦';s.style.cssText=`left:${cx}px;top:${cy}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`;document.body.append(s);setTimeout(()=>s.remove(),850)}},30)});
+}catch(e){console.warn('v-pro3',e)}})();
+</script>
+<script>
+/* ===== v-pro4 ===== */
+(()=>{try{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const en=()=>document.documentElement.lang==='en';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- شبكة جزيئات تتفاعل مع اللمس ---------- */
+const bg=$('#bgfx');
+if(bg&&motion){const c=document.createElement('canvas');c.id='net';bg.prepend(c);const x=c.getContext('2d');
+ let W,H,D=Math.min(devicePixelRatio||1,1.5),P=[],waves=[],pt={x:-999,y:-999,on:0},run=true;
+ const N=innerWidth<700?30:52,cols=['70,227,206','111,156,247','255,154,77'];
+ const rs=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);
+ for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.4+Math.random()*2.2,c:cols[i%3]});
+ addEventListener('pointermove',e=>{pt.x=e.clientX;pt.y=e.clientY;pt.on=1},{passive:true});
+ const off=()=>setTimeout(()=>{pt.on=0},500);addEventListener('pointerup',off);addEventListener('pointercancel',off);
+ addEventListener('pointerdown',e=>{pt.x=e.clientX;pt.y=e.clientY;pt.on=1;waves.push({x:e.clientX,y:e.clientY,r:0});P.forEach(p=>{const dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy)||1;if(d<260){const f=(1-d/260)*5;p.vx+=dx/d*f;p.vy+=dy/d*f}})},{passive:true});
+ document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
+ function loop(){if(!run)return;x.clearRect(0,0,W,H);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vx*=.992;p.vy*=.992;const s=Math.hypot(p.vx,p.vy);if(s<.12){p.vx+=(Math.random()-.5)*.02;p.vy+=(Math.random()-.5)*.02}
+   if(pt.on){const dx=pt.x-p.x,dy=pt.y-p.y,d=Math.hypot(dx,dy);if(d<180&&d>1){p.vx+=dx/d*.012;p.vy+=dy/d*.012}}
+   if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20}
+  for(let i=0;i<P.length;i++){const a=P[i];
+   for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<125){x.strokeStyle=`rgba(${a.c},${(1-d/125)*.22})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+   if(pt.on){const d=Math.hypot(a.x-pt.x,a.y-pt.y);if(d<170){x.strokeStyle=`rgba(${a.c},${(1-d/170)*.5})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(pt.x,pt.y);x.stroke()}}
+   x.fillStyle=`rgba(${a.c},.55)`;x.shadowColor=`rgba(${a.c},.8)`;x.shadowBlur=8;x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fill();x.shadowBlur=0}
+  for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.r+=6;if(w.r>300){waves.splice(i,1);continue}x.strokeStyle=`rgba(70,227,206,${(1-w.r/300)*.55})`;x.lineWidth=2;x.beginPath();x.arc(w.x,w.y,w.r,0,6.283);x.stroke()}
+  requestAnimationFrame(loop)}
+ loop()}
+/* ---------- تصنيف الأمراض ---------- */
+const G=[
+['resp','🫁',['الرشح','إنفلونزا','ربو','سعال','رئة','رئوي','حلق','لوز','جيوب','قصبات','تنفس','cold','flu','asthma','cough','bronch','pneum','sinus','throat','tonsil','rhinit','respir'],['الجهاز التنفسي','Respiratory']],
+['heart','❤️',['ضغط','قلب','كوليسترول','دهون','شرايين','جلطة','دوال','وريد','hypertens','blood pressure','heart','cholesterol','lipid','angina','thromb','vein','cardio'],['القلب والدورة الدموية','Heart & circulation']],
+['gut','🍽️',['معدة','قولون','إسهال','إمساك','حموضة','ارتجاع','قرحة','كبد','بواسير','غثيان','gastr','ulcer','colon','diarrh','constip','reflux','liver','hemorrh','bowel','stomach','nausea'],['الجهاز الهضمي','Digestive']],
+['skin','🧴',['جلد','شباب','إكزيما','فطر','صدفية','حكة','قشرة','طفح','ثؤلول','acne','eczema','skin','fung','psoria','dermat','rash','dandruff','itch','wart'],['الجلد','Skin']],
+['brain','🧠',['صداع','شقيقة','ميغرين','صرع','اكتئاب','قلق','أرق','نوم','باركنسون','دوخة','headache','migraine','epilep','depress','anxiety','insomnia','sleep','parkinson','vertigo','dementia','neuro'],['الدماغ والأعصاب','Brain & nerves']],
+['bone','🦴',['مفاصل','عظام','روماتيزم','نقرس','هشاشة','ظهر','عضل','arthr','osteo','gout','bone','back pain','muscle','rheumat','joint'],['العظام والمفاصل','Bones & joints']],
+['endo','🩸',['سكري','غدة','درقية','سمنة','فقر الدم','أنيميا','diabet','thyroid','obes','anemi','anaemi','hormon','metabol'],['الغدد والتمثيل الغذائي','Endocrine & metabolic']],
+['uro','💧',['كلى','كلية','مسالك','بول','بروستات','حصى','urin','kidney','prostat','cystit','stone','bladder'],['الكلى والمسالك البولية','Urinary']],
+['eye','👁️',['عين','أذن','رمد','eye','ear','conjunct','otitis'],['العين والأذن','Eyes & ears']],
+['inf','🦠',['عدوى','التهاب','فيروس','بكتيري','طفيل','infect','virus','bacteri','parasit','worm'],['العدوى','Infection']]];
+const GEN=['gen','🩺',[],['حالة صحية','Condition']];
+const grp=(name,more)=>{const a=name.toLowerCase();return G.find(g=>g[2].some(k=>a.includes(k)))||G.find(g=>g[2].some(k=>(more||'').toLowerCase().includes(k)))||GEN};
+const lab=g=>g[3][en()?1:0];
+function split(t){const u=t.replace(/\(([^)]*)\)/g,m=>m.replace(/[،,؛;]/g,'§'));let a=u.split(/[،,؛;.]\s*/).map(s=>s.replace(/§/g,'،').trim()).filter(Boolean);
+ a=a.map(s=>en()?s.replace(/^and\s+/i,''):s.replace(/^و(?=(ال|ا|ت|ن|ص|ض|ف|ق))/,''));return a}
+function chipify(p,kind){if(!p||p.dataset.cf)return 0;const a=split(p.textContent);if(a.length<2||a.some(s=>s.length>80))return 0;p.dataset.cf=1;
+ const w=document.createElement('div');
+ if(kind==='sx'){w.className='sxw';w.innerHTML='<div class="sxl">'+a.map((s,i)=>`<button type="button" class="sxc" aria-pressed="false" style="--k:${i}">${esc(s)}</button>`).join('')+`</div><div class="sxm"><div class="bar"><i></i></div><span class="sxt"></span><span class="sxn">${en()?'For awareness only, not a diagnosis. Ask your pharmacist or doctor.':'للتوعية فقط وليس تشخيصاً. اسأل الصيدلاني أو الطبيب.'}</span></div>`;w.dataset.t=a.length;meter(w)}
+ else{w.className='sxl';w.style.margin='4px 0 10px';w.innerHTML=a.map((s,i)=>`<span class="${kind==='bf'?'bfc':'cxc'}" style="--k:${i}">${esc(s)}</span>`).join('')}
+ p.replaceWith(w);return a.length}
+function meter(w){const t=+w.dataset.t,n=$$('.sxc[aria-pressed=true]',w).length;w.querySelector('.bar i').style.setProperty('--v',t?n/t*100:0);
+ let s=en()?`${n} of ${t} symptoms match`:`${n} من ${t} أعراض مطابقة`;if(n>=Math.max(3,Math.ceil(t*.6)))s+=en()?' · many match, consider seeing a pharmacist or doctor':' · الأعراض كثيرة، يفضّل مراجعة الصيدلاني أو الطبيب';w.querySelector('.sxt').textContent=s}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sxc');if(!b)return;e.preventDefault();b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');meter(b.closest('.sxw'));if(navigator.vibrate)try{navigator.vibrate(6)}catch{}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.djp button');if(!b)return;const d=document.getElementById(b.dataset.j);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
+const dgHTML=(g,big)=>`<span class="dg${big?' big':''}" data-g="${g[0]}"><i>${g[1]}</i></span>`;
+/* ---------- قائمة الأمراض ---------- */
+function decList(){$$('#dList>details.item:not([data-g])').forEach(it=>{const sm=$('summary',it),d=$('.d',it);if(!sm||!d)return;
+ const raw=sm.textContent.replace(/^🏥\s*/,'').trim(),m=raw.match(/^(\d+)\.\s*(.*)$/),num=m?m[1]:'',name=m?m[2]:raw;
+ const bs=$$(':scope>b',d),sxB=bs[0],cauB=bs[1];
+ const ns=sxB?chipify(sxB.nextElementSibling,'sx'):0;if(cauB)chipify(cauB.nextElementSibling,'cx');
+ const g=grp(name,it.textContent);it.dataset.g=g[0];
+ sm.innerHTML=dgHTML(g)+`<span class="dtx"><span class="dnm">${esc(name)}</span><small class="dsub">${esc(lab(g))}${ns?' · '+ns+(en()?' symptoms':' أعراض'):''}</small></span>`+(num?`<span class="dno">${num}</span>`:'')})}
+/* ---------- قائمة الأعشاب ---------- */
+function decHerbs(){$$('#hList>details.item:not([data-g])').forEach(it=>{const sm=$('summary',it),d=$('.d',it);if(!sm||!d)return;const name=sm.textContent.replace(/^🌿\s*/,'').trim();it.dataset.g='herb';
+ const bs=$$(':scope>b',d);if(bs[0])chipify(bs[0].nextElementSibling,'bf');
+ sm.innerHTML=dgHTML(['herb','🌿'])+`<span class="dtx"><span class="dnm">${esc(name)}</span><small class="dsub">${en()?'Herbal':'عشبة'}</small></span>`})}
+/* ---------- صفحة المرض ---------- */
+function decPage(){const box=$('#dpage');if(!box||$('.dhero',box))return;const h=$('h1',box);if(!h)return;
+ const name=h.textContent.replace(/^🏥\s*/,'').trim();if(!name)return;
+ const dds=$$('details.dd',box);const g=grp(name,box.textContent);
+ let ns=0,nc=0;dds.forEach(d=>{const t=($('summary',d)||{}).textContent||'';const p=$('.d>p',d);if(/🩺/.test(t)&&p)ns=chipify(p,'sx')||ns;else if(/🔎/.test(t)&&p)nc=chipify(p,'cx')||nc;d.dataset.g=g[0]});
+ h.classList.add('dpt');h.innerHTML=dgHTML(g,1)+'<span>'+esc(name)+'</span>';
+ const hero=document.createElement('div');hero.className='dhero';hero.dataset.g=g[0];
+ hero.innerHTML=`<svg class="ecg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 20H400"/><path d="M0 20H110l8-6 8 6h14l8-16 12 34 12-30 8 12h220"/></svg><div class="dst"><span>${g[1]} ${esc(lab(g))}</span>${ns?`<span>🩺 ${ns} ${en()?'symptoms':'أعراض'}</span>`:''}${nc?`<span>🔎 ${nc} ${en()?'causes':'أسباب'}</span>`:''}</div><div class="djp">${dds.map((d,i)=>{d.id='dd'+i;return `<button type="button" data-j="dd${i}">${esc((($('summary',d)||{}).textContent||'').trim())}</button>`}).join('')}</div>`;
+ const sub=$('.sub',box);(sub||h).after(hero)}
+/* ---------- التصنيفات ---------- */
+function decCats(){const cs=$$('#catGrid>.cat');if(!cs.length||cs[0].querySelector('.cbar'))return;const v=cs.map(c=>parseInt(($('small',c)||{}).textContent)||0),mx=Math.max(...v,1);cs.forEach((c,i)=>{const b=document.createElement('i');b.className='cbar';b.style.setProperty('--w',Math.max(4,v[i]/mx*100)+'%');c.append(b)})}
+let p=0;const tick=()=>{if(p)return;p=1;requestAnimationFrame(()=>{p=0;try{decList();decHerbs();decPage();decCats()}catch(e){console.warn(e)}})};
+new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();
+}catch(e){console.warn('v-pro4',e)}})();
 </script>
 </body>
 </html>
