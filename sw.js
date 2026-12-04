@@ -1,4 +1,5 @@
 /* Jo Pharma service worker: يعرض إشعار الجرعة حتى لو الموقع مسكّر */
+/* v2: new logo icons */
 const DB = 'jp-sw', ST = 'kv';
 const idb = () => new Promise((res, rej) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(ST); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 const idbGet = async k => { const d = await idb(); return new Promise(res => { const q = d.transaction(ST).objectStore(ST).get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); }); };
@@ -26,7 +27,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     : (ar ? 'افتح المنبّهات لمعرفة دواء هذا الوقت.' : 'Open reminders to see this dose.');
   await self.registration.showNotification(title, {
     body, tag: 'jp-dose', renotify: true, requireInteraction: true,
-    icon: '/apple-touch-icon.png', badge: '/favicon-48.png', dir: ar ? 'rtl' : 'ltr', lang,
+    icon: '/icon-192.png', badge: '/favicon-48.png', dir: ar ? 'rtl' : 'ltr', lang,
     vibrate: [400, 150, 400, 150, 700], timestamp: now,
     actions: due.length ? [
       { action: 'taken', title: ar ? '✅ أخذتها' : '✅ Taken' },
