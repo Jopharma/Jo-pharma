@@ -931,6 +931,31 @@ html[dir=rtl] .mh-chip.go::after{content:"‹"}
 .mh-chip.go:hover::after{transform:translateX(calc(var(--dir)*-3px))}
 #advF .row select{min-width:0;max-width:100%}
 @media(max-width:600px){#advF .row>*{flex:0 1 auto;width:100%}}
+/* ===== التحقق من توفر الدواء بالصيدليات الشريكة ===== */
+.ph-sec{border:1px solid var(--bd);background:var(--card);border-radius:18px;padding:16px;margin:16px 0}
+.ph-sec h2{margin:0 0 6px;font-size:17px;color:var(--pri)}
+.ph-sec p{margin:0 0 12px;color:var(--mut);font-size:14px;line-height:1.7}
+.ph-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:14px;background:#16a34a;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.ph-ov{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.55);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.ph-box{background:var(--card);color:var(--tx);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:var(--sh)}
+@media(min-width:700px){.ph-ov{align-items:center}.ph-box{border-radius:22px}}
+.ph-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ph-hd h3{margin:0;font-size:18px;color:var(--pri)}
+.ph-x{border:0;background:var(--soft);color:var(--tx);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.ph-note{font-size:13px;color:var(--mut);margin:0 0 12px;line-height:1.7}
+.ph-demo{background:var(--nb,#fff7ed);border:1px solid var(--nbd,#fed7aa);color:var(--nt,#9a3412);border-radius:12px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.ph-list{display:flex;flex-direction:column;gap:10px}
+.ph-it{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tx);border:1px solid var(--bd);background:var(--soft);border-radius:16px;padding:12px}
+.ph-it.near{border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.18)}
+.ph-ic{flex:none;width:42px;height:42px;border-radius:12px;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:20px}
+.ph-tx{flex:1;min-width:0}
+.ph-tx b{display:block;font-size:15px}
+.ph-tx small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ph-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}
+.ph-tag.n{background:#16a34a;color:#fff}.ph-tag.p{background:var(--ib,#e6f5f2);color:var(--pri)}
+.ph-dist{flex:none;font-size:13px;font-weight:700;color:var(--pri);white-space:nowrap}
+.ph-card{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;min-height:42px;border:1.5px solid #16a34a;border-radius:12px;background:transparent;color:#16a34a;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.ph-card:active{background:rgba(22,163,74,.12)}
 </style>
 </head>
 <body>
@@ -9431,7 +9456,7 @@ const card=m=>{
  ${alts.length?`<div class="alt"><b>${t('alt')}:</b>${chips(alts.map(x=>({q:x,l:x})))}</div>`:''}
  ${sa.length?`<div class="alt"><b>${t('same')}:</b>${chips(sa.map(x=>({id:x.id,q:x.name,l:x.name,e:x.price})),'g')}</div>`:''}
  <div class="act"><a class="btn sm" href="#med=${esc(m.id)}" data-med="${esc(m.id)}">${t('det')}</a><button type="button" class="fav" data-fav="${esc(m.id)}" aria-pressed="${fv}" aria-label="${t('fav')}">${fv?'★':'☆'}</button>
- <details class="mo"><summary aria-label="${t('moreA')}">⋯</summary><div class="mm"><button type="button" class="btn sm sec" data-copy="${esc(m.id)}">${t('copy')}</button><button type="button" class="btn sm sec" data-share="${esc(m.id)}">${t('share')}</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/962781775710?text=${encodeURIComponent('Jo Pharma: '+m.name)}">${t('rep')}</a></div></details></div></div></article>`};
+ <details class="mo"><summary aria-label="${t('moreA')}">⋯</summary><div class="mm"><button type="button" class="btn sm sec" data-copy="${esc(m.id)}">${t('copy')}</button><button type="button" class="btn sm sec" data-share="${esc(m.id)}">${t('share')}</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/962781775710?text=${encodeURIComponent('Jo Pharma: '+m.name)}">${t('rep')}</a></div></details></div>${typeof phBtn==='function'?phBtn(m):''}</div></article>`};
 
 const POP=['Panadol','Augmentin','Concor','Glucophage','Nexium','Cataflam','Ventolin','Zyrtec'];
 const home=()=>`<div class="hm"><p>${t('pop')}</p>${chips(POP.map(x=>({q:x,l:x})))}`+(recent.length?`<p style="margin-top:14px">${t('rec')} <button type="button" class="chip" data-clr>${t('clr')}</button></p>${chips(recent.map(x=>({q:x,l:x})))}`:'')+'</div>';
@@ -10209,6 +10234,7 @@ function showMed(id){
     ${sec('📄',LL('طريقة الاستخدام','How to use'),howBody)}
     ${sec('🚑',t('docT'),para(t('docB')))}
   </div>
+  ${typeof phHtml==='function'?phHtml(m):''}
   ${ixHtml(m)}
   ${peersHtml}
   ${allAct}
@@ -11435,6 +11461,87 @@ function decCats(){const cs=$$('#catGrid>.cat');if(!cs.length||cs[0].querySelect
 let p=0;const tick=()=>{if(p)return;p=1;requestAnimationFrame(()=>{p=0;try{decList();decHerbs();decPage();decCats()}catch(e){console.warn(e)}})};
 new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();
 }catch(e){console.warn('v-pro4',e)}})();
+</script>
+<script>
+/* ===== التحقق من توفر الدواء بالصيدليات الشريكة (مبني على القرب فقط) =====
+   لإضافة صيدلية: أضف عنصراً جديداً في PHARMACIES.
+   - active:false أو انتهاء until => تختفي تلقائياً
+   - wa: رقم الواتساب بصيغة دولية بدون + أو 00 (مثال 962791234567)
+   - demo:true => بيانات تجريبية (تظهر ملاحظة، ولا يُرسَل لأي رقم)
+   لا يوجد ترتيب مدفوع: الترتيب دائماً حسب الأقرب للمستخدم. */
+const PHARMACIES=[
+  {id:'demo1',name:'صيدلية تجريبية ١',nameEn:'Demo Pharmacy 1',demo:true,active:true,from:'2026-01-01',until:'2099-12-31',branches:[
+    {area:'عبدون',areaEn:'Abdoun',city:'عمّان',cityEn:'Amman',lat:31.9454,lng:35.8830,wa:''},
+    {area:'الجاردنز',areaEn:'Gardens',city:'عمّان',cityEn:'Amman',lat:31.9650,lng:35.8750,wa:''}]},
+  {id:'demo2',name:'صيدلية تجريبية ٢',nameEn:'Demo Pharmacy 2',demo:true,active:true,from:'2026-01-01',until:'2099-12-31',branches:[
+    {area:'الجبيهة',areaEn:'Jubeiha',city:'عمّان',cityEn:'Amman',lat:32.0140,lng:35.8700,wa:''},
+    {area:'إربد - الحي الشرقي',areaEn:'Irbid - East',city:'إربد',cityEn:'Irbid',lat:32.5556,lng:35.8479,wa:''}]},
+  {id:'demo3',name:'صيدلية تجريبية ٣',nameEn:'Demo Pharmacy 3',demo:true,active:true,from:'2026-01-01',until:'2099-12-31',branches:[
+    {area:'الزرقاء الجديدة',areaEn:'New Zarqa',city:'الزرقاء',cityEn:'Zarqa',lat:32.0728,lng:36.0880,wa:''}]}
+];
+(function(){
+  const isAr=()=>document.documentElement.lang!=='en';
+  const L2=(a,e)=>isAr()?a:e;
+  const today=()=>new Date().toISOString().slice(0,10);
+  const live=()=>PHARMACIES.filter(p=>p.active!==false&&(!p.from||p.from<=today())&&(!p.until||p.until>=today())&&p.branches&&p.branches.length);
+  const esc2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rad=x=>x*Math.PI/180;
+  const km=(a,b,c,d)=>{const R=6371,dl=rad(c-a),dn=rad(d-b),h=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+  window.phHtml=function(m){
+    if(!live().length)return'';
+    return `<section class="pm-blk ph-sec"><h2>📍 ${L2('تحقق من توفر الدواء بصيدلية قريبة','Check availability at a nearby pharmacy')}</h2><p>${L2('اعرف إذا كان الدواء متوفراً قبل ما تروح، واسأل الصيدلية مباشرة عبر واتساب.','Find out if it is in stock before you go, and ask the pharmacy directly on WhatsApp.')}</p><button type="button" class="ph-go" data-ph="${esc2(m.id)}">💬 ${L2('ابحث عن أقرب صيدلية','Find the nearest pharmacy')}</button></section>`
+  };
+  window.phBtn=function(m){
+    if(!live().length)return'';
+    return `<button type="button" class="ph-card" data-ph="${esc2(m.id)}">📍 ${L2('تحقق من التوفر بصيدلية قريبة','Check availability nearby')}</button>`
+  };
+  function msg(m){
+    const parts=[L2('مرحباً، بدي أستفسر إذا الدواء التالي متوفر عندكم:','Hello, is the following medicine available at your pharmacy?'),m.name];
+    if(m.strength&&!String(m.name).toLowerCase().includes(String(m.strength).toLowerCase().replace(/\s+/g,'')))parts.push((L2('التركيز: ','Strength: '))+m.strength);
+    if(m.price)parts.push(L2('السعر المرجعي: ','Reference price: ')+m.price);
+    parts.push('','Jo Pharma — https://jopharma.net/#med='+m.id);
+    return parts.join('\n')
+  }
+  function close(){const o=document.getElementById('phOv');if(o)o.remove();document.removeEventListener('keydown',esc)}
+  function esc(e){if(e.key==='Escape')close()}
+  function render(m,pos){
+    const items=[];
+    live().forEach(p=>p.branches.forEach(b=>items.push({p,b,d:pos?km(pos.lat,pos.lng,b.lat,b.lng):null})));
+    if(pos)items.sort((x,y)=>x.d-y.d);else items.sort((x,y)=>(x.b.city||'').localeCompare(y.b.city||'','ar')||(x.p.name||'').localeCompare(y.p.name||'','ar'));
+    const text=msg(m),anyDemo=items.some(i=>i.p.demo);
+    const rows=items.map((i,idx)=>{
+      const wa=String(i.b.wa||'').replace(/\D/g,'');
+      const href='https://wa.me/'+wa+'?text='+encodeURIComponent(text);
+      const nm=isAr()?i.p.name:(i.p.nameEn||i.p.name),ar=isAr()?i.b.area:(i.b.areaEn||i.b.area),ct=isAr()?i.b.city:(i.b.cityEn||i.b.city);
+      const near=pos&&idx===0;
+      return `<a class="ph-it${near?' near':''}" href="${esc2(href)}" target="_blank" rel="noopener sponsored" data-phc="${esc2(i.p.id)}|${esc2(ar)}"><span class="ph-ic">💬</span><span class="ph-tx"><b>${esc2(nm)}${near?`<span class="ph-tag n">${L2('الأقرب','Nearest')}</span>`:''}<span class="ph-tag p">${L2('شريكة','Partner')}</span></b><small>${esc2(ar)} · ${esc2(ct)}</small></span>${i.d!=null?`<span class="ph-dist">${i.d<10?i.d.toFixed(1):Math.round(i.d)} ${L2('كم','km')}</span>`:''}</a>`}).join('');
+    const o=document.getElementById('phOv');if(!o)return;
+    o.querySelector('.ph-box').innerHTML=`<div class="ph-hd"><h3>📍 ${L2('صيدليات قريبة','Nearby pharmacies')}</h3><button type="button" class="ph-x" aria-label="${L2('إغلاق','Close')}">✕</button></div>
+      <p class="ph-note"><b>${esc2(m.name)}</b><br>${pos?L2('مرتّبة من الأقرب لموقعك.','Sorted from nearest to you.'):L2('لم نستطع تحديد موقعك، فالقائمة مرتّبة حسب المدينة.','We could not get your location, so the list is sorted by city.')}</p>
+      ${anyDemo?`<div class="ph-demo">${L2('⚠️ بيانات تجريبية: الصيدليات الظاهرة أمثلة للتجربة فقط.','⚠️ Demo data: the pharmacies shown are examples only.')}</div>`:''}
+      <div class="ph-list">${rows}</div>
+      <p class="ph-note" style="margin-top:12px">${L2('الصيدليات "الشريكة" تدفع للظهور في Jo Pharma، لكن الترتيب حسب القرب فقط. التوفر والسعر النهائيان تؤكدهما الصيدلية.','"Partner" pharmacies pay to be listed on Jo Pharma, but the order is by distance only. Final availability and price are confirmed by the pharmacy.')}</p>`;
+    o.querySelector('.ph-x').onclick=close;
+  }
+  function open(id){
+    const m=(typeof medicineById!=='undefined')&&medicineById.get(id);if(!m)return;
+    close();
+    const o=document.createElement('div');o.id='phOv';o.className='ph-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.innerHTML=`<div class="ph-box"><p class="ph-note">${L2('جارٍ تحديد موقعك…','Getting your location…')}</p></div>`;
+    o.addEventListener('click',e=>{if(e.target===o)close()});
+    document.body.append(o);document.addEventListener('keydown',esc);
+    let done=false;const fin=pos=>{if(done)return;done=true;render(m,pos)};
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(p=>fin({lat:p.coords.latitude,lng:p.coords.longitude}),()=>fin(null),{timeout:8000,maximumAge:300000});
+      setTimeout(()=>fin(null),9000)
+    }else fin(null);
+    try{gtag('event','pharmacy_check_open',{medicine:m.name})}catch(e){}
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ph]');if(b){e.preventDefault();open(b.dataset.ph);return}
+    const c=e.target.closest('[data-phc]');if(c){try{const [p,br]=c.dataset.phc.split('|');gtag('event','pharmacy_whatsapp_click',{pharmacy:p,branch:br})}catch(x){}}
+  });
+})();
 </script>
 </body>
 </html>
