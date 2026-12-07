@@ -11487,13 +11487,14 @@ const PHARMACIES=[
   const esc2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const rad=x=>x*Math.PI/180;
   const km=(a,b,c,d)=>{const R=6371,dl=rad(c-a),dn=rad(d-b),h=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+  const da=m=>`data-ph="${esc2(m.id)}" data-ph-n="${esc2(m.name)}" data-ph-s="${esc2(m.strength||'')}" data-ph-p="${esc2(m.price||'')}"`;
   window.phHtml=function(m){
     if(!live().length)return'';
-    return `<section class="pm-blk ph-sec"><h2>📍 ${L2('تحقق من توفر الدواء بصيدلية قريبة','Check availability at a nearby pharmacy')}</h2><p>${L2('اعرف إذا كان الدواء متوفراً قبل ما تروح، واسأل الصيدلية مباشرة عبر واتساب.','Find out if it is in stock before you go, and ask the pharmacy directly on WhatsApp.')}</p><button type="button" class="ph-go" data-ph="${esc2(m.id)}">💬 ${L2('ابحث عن أقرب صيدلية','Find the nearest pharmacy')}</button></section>`
+    return `<section class="pm-blk ph-sec"><h2>📍 ${L2('تحقق من توفر الدواء بصيدلية قريبة','Check availability at a nearby pharmacy')}</h2><p>${L2('اعرف إذا كان الدواء متوفراً قبل ما تروح، واسأل الصيدلية مباشرة عبر واتساب.','Find out if it is in stock before you go, and ask the pharmacy directly on WhatsApp.')}</p><button type="button" class="ph-go" ${da(m)}>💬 ${L2('ابحث عن أقرب صيدلية','Find the nearest pharmacy')}</button></section>`
   };
   window.phBtn=function(m){
     if(!live().length)return'';
-    return `<button type="button" class="ph-card" data-ph="${esc2(m.id)}">📍 ${L2('تحقق من التوفر بصيدلية قريبة','Check availability nearby')}</button>`
+    return `<button type="button" class="ph-card" ${da(m)}>📍 ${L2('تحقق من التوفر بصيدلية قريبة','Check availability nearby')}</button>`
   };
   function msg(m){
     const parts=[L2('مرحباً، بدي أستفسر إذا الدواء التالي متوفر عندكم:','Hello, is the following medicine available at your pharmacy?'),m.name];
@@ -11523,8 +11524,8 @@ const PHARMACIES=[
       <p class="ph-note" style="margin-top:12px">${L2('الصيدليات "الشريكة" تدفع للظهور في Jo Pharma، لكن الترتيب حسب القرب فقط. التوفر والسعر النهائيان تؤكدهما الصيدلية.','"Partner" pharmacies pay to be listed on Jo Pharma, but the order is by distance only. Final availability and price are confirmed by the pharmacy.')}</p>`;
     o.querySelector('.ph-x').onclick=close;
   }
-  function open(id){
-    const m=(typeof medicineById!=='undefined')&&medicineById.get(id);if(!m)return;
+  function open(btn){
+    const m={id:btn.dataset.ph,name:btn.dataset.phN||'',strength:btn.dataset.phS||'',price:btn.dataset.phP||''};if(!m.name)return;
     close();
     const o=document.createElement('div');o.id='phOv';o.className='ph-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
     o.innerHTML=`<div class="ph-box"><p class="ph-note">${L2('جارٍ تحديد موقعك…','Getting your location…')}</p></div>`;
@@ -11538,7 +11539,7 @@ const PHARMACIES=[
     try{gtag('event','pharmacy_check_open',{medicine:m.name})}catch(e){}
   }
   document.addEventListener('click',e=>{
-    const b=e.target.closest('[data-ph]');if(b){e.preventDefault();open(b.dataset.ph);return}
+    const b=e.target.closest('[data-ph]');if(b){e.preventDefault();open(b);return}
     const c=e.target.closest('[data-phc]');if(c){try{const [p,br]=c.dataset.phc.split('|');gtag('event','pharmacy_whatsapp_click',{pharmacy:p,branch:br})}catch(x){}}
   });
 })();
