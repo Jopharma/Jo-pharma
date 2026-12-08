@@ -957,6 +957,29 @@ html[dir=rtl] .mh-chip.go::after{content:"‹"}
 .ph-card{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;min-height:42px;border:1.5px solid #16a34a;border-radius:12px;background:transparent;color:#16a34a;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .ph-card:active{background:rgba(22,163,74,.12)}
 </style>
+<style id="ag-css">
+.agbox{max-width:520px;width:100%;display:flex;flex-direction:column;max-height:88vh}
+.ag-h{margin:0 0 8px;font-size:20px}
+.ag-modes{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.ag-modes::-webkit-scrollbar{display:none}
+.ag-modes button{flex:0 0 auto;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ag-modes button.on{background:var(--b2,#0d9488);border-color:transparent;color:#fff}
+.ag-log{flex:1;min-height:180px;max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 2px}
+.ag-m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.ag-m.u{align-self:flex-start;background:var(--b2,#0d9488);color:#fff}
+.ag-m.a{align-self:flex-end;background:rgba(128,128,128,.16)}
+.ag-m.err{background:rgba(220,38,38,.15)}
+.ag-chips{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:13px}
+.ag-chip{border:1px solid rgba(128,128,128,.3);border-radius:10px;padding:5px 9px}
+.ag-imgrow{display:flex;align-items:center;gap:8px;margin:4px 0}
+.ag-imgrow img{height:48px;border-radius:8px}
+.ag-imgrow button{border:0;background:rgba(128,128,128,.3);color:inherit;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.ag-in{display:flex;gap:6px;align-items:flex-end;margin-top:6px}
+.ag-in textarea{flex:1;resize:none;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;border-radius:12px;padding:10px;font:inherit;font-size:15px;max-height:110px}
+.ag-ic{border:0;background:rgba(128,128,128,.18);border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.ag-send{min-width:48px}
+.ag-note{font-size:12px;opacity:.7;margin:8px 0 0}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip"></a>
@@ -1013,9 +1036,19 @@ html[dir=rtl] .mh-chip.go::after{content:"‹"}
 <div id="toast" role="status"></div>
 <button type="button" id="top" class="hidden" data-top aria-label="Top">↑</button>
 
-<button id="agFab" type="button" aria-haspopup="dialog"><span aria-hidden="true">🤖</span> <span id="agFabT" data-i="agT"></span> <span class="ag-soon">🔒 <span data-i="agSoon"></span></span></button>
-<div id="agP" class="mdl hidden" role="dialog" aria-modal="true" aria-labelledby="agH"><div class="mbox"><button class="mx" type="button" data-mclose="agP" aria-label="Close">×</button>
-  <div class="ag-lock"><div class="ag-li" aria-hidden="true">🔒</div><h2 id="agH" data-i="agT"></h2><p class="sub" data-i="agMsg"></p><button class="btn" type="button" data-mclose="agP" data-i="agOk" style="margin-top:14px"></button></div>
+<button id="agFab" type="button" aria-haspopup="dialog"><span aria-hidden="true">🤖</span> <span id="agFabT" data-i="agT"></span> </button>
+<div id="agP" class="mdl hidden" role="dialog" aria-modal="true" aria-labelledby="agH"><div class="mbox agbox"><button class="mx" type="button" data-mclose="agP" aria-label="Close">×</button>
+  <h2 id="agH" class="ag-h">🤖 <span data-ag="title"></span></h2>
+  <div class="ag-modes" id="agModes"></div>
+  <div id="agLog" class="ag-log" aria-live="polite"></div>
+  <div id="agImgRow" class="ag-imgrow hidden"><img id="agThumb" alt=""><button type="button" id="agImgX" aria-label="remove">×</button></div>
+  <div class="ag-in">
+    <button type="button" id="agCam" class="ag-ic" aria-label="Image">📷</button>
+    <input id="agFile" type="file" accept="image/*" hidden>
+    <textarea id="agTxt" rows="1" dir="auto"></textarea>
+    <button type="button" id="agSend" class="btn ag-send">➤</button>
+  </div>
+  <p class="ag-note" data-ag="note"></p>
 </div></div>
 
 
@@ -11542,6 +11575,100 @@ const PHARMACIES=[
     const b=e.target.closest('[data-ph]');if(b){e.preventDefault();open(b);return}
     const c=e.target.closest('[data-phc]');if(c){try{const [p,br]=c.dataset.phc.split('|');gtag('event','pharmacy_whatsapp_click',{pharmacy:p,branch:br})}catch(x){}}
   });
+})();
+</script>
+<script id="ag-js">
+/* ===== المساعد الذكي (ترياق) — مربوط بـ jopharma-api على Azure ===== */
+(()=>{
+const API_BASE='https://jopharma-api-b2gzhehtaghnf0bm.eastasia-01.azurewebsites.net/api'; // ← غيّره إذا اختلف رابط الـ Function App
+const $=s=>document.querySelector(s);
+const L=()=>document.documentElement.lang==='en'?1:0;
+const t=(ar,en)=>L()?en:ar;
+const MODES=[
+ ['chat',['💬 ترياق','💬 Teryaq'],['اسأل عن أي دواء…','Ask about any medicine…']],
+ ['interactions',['⚠️ التداخلات','⚠️ Interactions'],['اكتب أسماء الأدوية (مثال: أسبرين وإيبوبروفين)','List the medicines (e.g. aspirin and ibuprofen)']],
+ ['dosage',['🧮 الجرعات','🧮 Dosage'],['اسم الدواء + العمر + الوزن','Medicine + age + weight']],
+ ['simplify',['📄 تبسيط النشرة','📄 Simplify leaflet'],['الصق نص النشرة الطبية هنا','Paste the leaflet text here']],
+ ['schedule',['⏰ جدول الأدوية','⏰ Schedule'],['اكتب أدويتك وعدد مرات كل دواء','List your medicines and how often']],
+ ['prescription',['🧾 وصفة (صورة)','🧾 Prescription'],['اضغط 📷 وارفع صورة الوصفة','Tap 📷 and upload the prescription']],
+ ['box',['💊 علبة دواء (صورة)','💊 Medicine box'],['اضغط 📷 وارفع صورة العلبة','Tap 📷 and upload the box photo']]
+];
+const TXT={title:['المساعد الذكي — ترياق','Smart Assistant — Teryaq'],
+ note:['⚠️ معلومات للتثقيف فقط ولا تغني عن استشارة الطبيب أو الصيدلاني.','⚠️ For information only. Not a substitute for a doctor or pharmacist.']};
+let mode='chat',img=null,busy=false,built=false;
+const esc=x=>String(x==null?'':x);
+function paintStatic(){
+ document.querySelectorAll('[data-ag]').forEach(e=>e.textContent=TXT[e.dataset.ag][L()]);
+ $('#agModes').innerHTML='';
+ MODES.forEach(m=>{const b=document.createElement('button');b.type='button';b.textContent=m[1][L()];b.dataset.m=m[0];if(m[0]===mode)b.className='on';$('#agModes').appendChild(b)});
+ const cur=MODES.find(m=>m[0]===mode);$('#agTxt').placeholder=cur[2][L()];
+}
+function add(cls,text,meds){
+ const d=document.createElement('div');d.className='ag-m '+cls;d.textContent=text;
+ if(meds&&meds.length){const w=document.createElement('div');w.className='ag-chips';
+  meds.forEach(m=>{const c=document.createElement('div');c.className='ag-chip';c.dir='auto';
+   const p=m.price||m.retail_price_with_tax;
+   c.textContent='💊 '+esc(m.name)+(m.company?' — '+esc(m.company):'')+(p?' — '+esc(p)+' JOD':'');w.appendChild(c)});
+  d.appendChild(w)}
+ const log=$('#agLog');log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+}
+function setImg(file){
+ if(!file)return;
+ const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{
+   const max=1600,k=Math.min(1,max/Math.max(im.width,im.height));
+   const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   img=c.toDataURL('image/jpeg',0.85);
+   $('#agThumb').src=img;$('#agImgRow').classList.remove('hidden');
+   if(mode!=='prescription'&&mode!=='box'){mode='box';paintStatic()}
+  };im.src=r.result};
+ r.readAsDataURL(file);
+}
+function clearImg(){img=null;$('#agFile').value='';$('#agImgRow').classList.add('hidden')}
+async function call(path,body){
+ const c=new AbortController(),to=setTimeout(()=>c.abort(),60000);
+ try{
+  const r=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+  return j;
+ }finally{clearTimeout(to)}
+}
+async function send(){
+ if(busy)return;
+ const txt=$('#agTxt').value.trim();
+ const isImg=mode==='prescription'||mode==='box';
+ if(isImg&&!img){add('a err',t('ارفع صورة أولاً بزر 📷','Please upload a photo first with 📷'));return}
+ if(!isImg&&!txt)return;
+ busy=true;$('#agSend').disabled=true;
+ add('u',isImg?('📷 '+(txt||MODES.find(m=>m[0]===mode)[1][L()])):txt);
+ $('#agTxt').value='';
+ const wait=add('a',t('جارٍ التحليل…','Analyzing…'));
+ try{
+  let out,meds;
+  if(isImg){const j=await call('/vision',{imageBase64:img,mode});out=j.summary||j.extractedText||'';meds=j.matchedMedicines;clearImg()}
+  else{const j=await call('/tiryak',{message:txt,serviceType:mode});out=j.reply;meds=j.matchedMedicines}
+  wait.remove();add('a',out||t('ما وصلني رد.','No response.'),meds);
+ }catch(e){
+  wait.remove();add('a err',t('تعذّر الاتصال بالخدمة. حاول مرة ثانية.','Could not reach the service. Please try again.')+'\n('+(e.name==='AbortError'?'timeout':e.message)+')');
+ }
+ busy=false;$('#agSend').disabled=false;
+}
+function build(){
+ if(built)return;built=true;paintStatic();
+ add('a',t('أهلاً! أنا ترياق، مساعدك الصيدلاني. اختر الخدمة من الأعلى واسألني.','Hi! I\'m Teryaq, your pharmacy assistant. Pick a service above and ask me anything.'));
+ $('#agModes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;mode=b.dataset.m;paintStatic()});
+ $('#agSend').addEventListener('click',send);
+ $('#agTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+ $('#agTxt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(110,e.target.scrollHeight)+'px'});
+ $('#agCam').addEventListener('click',()=>$('#agFile').click());
+ $('#agFile').addEventListener('change',e=>setImg(e.target.files[0]));
+ $('#agImgX').addEventListener('click',clearImg);
+}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#agFab'))setTimeout(build,0)},true);
+document.documentElement.addEventListener('click',()=>{},{passive:true});
+new MutationObserver(()=>{if(built)paintStatic()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
