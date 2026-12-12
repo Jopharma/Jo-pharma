@@ -23,8 +23,8 @@ addEventListener('load',function(){setTimeout(function(){
 <link rel="manifest" href="/manifest.webmanifest"><link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Jo Pharma","url":"https://jopharma.net/","inLanguage":["ar","en"],"potentialAction":{"@type":"SearchAction","target":"https://jopharma.net/?q={search_term_string}","query-input":"required name=search_term_string"},"description":"المرجع الدوائي الأردني"},{"@type":"Organization","name":"Jo Pharma","url":"https://jopharma.net/","logo":"https://jopharma.net/logo.png"}]}</script>
-<script>try{var __t=JSON.parse(localStorage.getItem('jp_theme'));if(__t)document.documentElement.dataset.theme=__t}catch(e){}try{var __l=JSON.parse(localStorage.getItem('jp_lang'));if(__l==='en'||__l==='ar'){document.documentElement.lang=__l;document.documentElement.dir=__l==='ar'?'rtl':'ltr'}}catch(e){}</script>
-<meta name="theme-color" content="#1e3a8a" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a1330" media="(prefers-color-scheme: dark)">
+<script>try{var __t=JSON.parse(localStorage.getItem('jp_theme'));document.documentElement.dataset.theme=__t||'dark'}catch(e){document.documentElement.dataset.theme='dark'}try{var __l=JSON.parse(localStorage.getItem('jp_lang'));if(__l==='en'||__l==='ar'){document.documentElement.lang=__l;document.documentElement.dir=__l==='ar'?'rtl':'ltr'}}catch(e){}</script>
+<meta name="theme-color" content="#0c2029">
 <meta name="twitter:title" content="Jo Pharma | المرجع الدوائي الأردني"><meta name="twitter:description" content="ابحث عن الأدوية والأسعار والبدائل في الأردن، وافحص التداخلات الدوائية واحسب سلة وصفتك.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كيف أجد بديلاً أرخص لدوائي في الأردن؟","acceptedAnswer":{"@type":"Answer","text":"ابحث عن اسم الدواء في Jo Pharma ثم افتح صفحته لترى الأدوية بنفس المادة الفعالة والتركيز مرتبة بالسعر، واسأل الصيدلاني قبل أي تبديل."}},{"@type":"Question","name":"هل أسعار الأدوية في التطبيق رسمية؟","acceptedAnswer":{"@type":"Answer","text":"الأسعار استرشادية مبنية على قوائم الأدوية الأردنية وقد تختلف بين الصيدليات أو بعد تحديثات المؤسسة العامة للغذاء والدواء."}},{"@type":"Question","name":"هل يمكنني فحص التداخل بين دوائين؟","acceptedAnswer":{"@type":"Answer","text":"نعم، أداة فاحص التداخلات في قسم الأدوات تنبّه إلى أشهر التداخلات المعروفة، ولا تغني عن استشارة الطبيب أو الصيدلاني."}}]}</script>
 <link rel="canonical" href="https://jopharma.net/"><meta property="og:url" content="https://jopharma.net/">
@@ -1072,15 +1072,72 @@ html[dir=rtl] .mh-chip.go::after{content:"‹"}
 .hp-bd.c,.hp-bd.al{--k:#dc2626}.hp-bd.a{--k:#ea580c}.hp-bd.i{--k:#2563eb}
 @media(max-width:560px){.hm-hero h1{font-size:21px}.hm-grid{grid-template-columns:1fr 1fr}.hm-f{flex-direction:column;gap:8px;padding:12px}.hm-f small{font-size:12px}.hp-head .hp-hb{margin-inline-start:0;width:100%}}
 </style>
+<style id="hx-css">
+/* ===== الشاشة الرئيسية الجديدة (hx) ===== */
+:root[data-theme=dark]{--bg:#0b1a22;--card:#11232c;--soft:#152a34;--bd:#22404a;--hd:#0b1a22;--pri:#46e3ce;--ab:#2fe0c6;--at:#062a28}
+#home .hx{--tl:var(--ab,#2fe0c6);padding-top:4px}
+.hx-g{margin:0;font-size:16px;color:var(--mut);font-weight:500}
+.hx-t{font-size:clamp(25px,6.6vw,36px)!important;font-weight:800;margin:2px 0 18px!important;color:var(--tx)!important;line-height:1.3}
+.hx-q{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--tl);border-radius:18px;padding:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--tl) 10%,transparent),0 0 22px color-mix(in srgb,var(--tl) 22%,transparent)}
+.hx-q input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;min-height:44px;font-size:14px;padding:0 4px;color:var(--tx)}
+.hx-q input::-webkit-search-cancel-button{display:none}
+.hx-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hx-qs{color:var(--mut);margin-inline-start:8px}
+.hx-ib{background:none;border:0;color:var(--mut);padding:8px 5px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.hx-ib:active{background:var(--soft)}
+.hx-go{border:0;background:var(--tl);color:var(--at,#062a28);font:inherit;font-weight:800;font-size:16px;border-radius:13px;padding:0 20px;min-height:44px;cursor:pointer}
+.hx-warn{display:block;width:100%;margin-top:14px;text-align:start;font:inherit;font-weight:700;font-size:14px;border-radius:14px;padding:10px 14px;cursor:pointer;background:color-mix(in srgb,#ea580c 14%,var(--card));color:var(--nt);border:1px solid color-mix(in srgb,#ea580c 40%,transparent)}
+.hx-h{font-size:21px!important;font-weight:800;color:var(--tx)!important;margin:26px 2px 12px!important}
+.hx-ai{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:22px;padding:18px 18px;background:radial-gradient(240px 160px at 12% 50%,color-mix(in srgb,var(--tl) 16%,transparent),transparent 70%),var(--card);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--tl) 30%,transparent)}
+.hx-aic{flex:1;min-width:0}
+.hx-ai b{display:block;font-size:19px;font-weight:800;color:var(--tx);line-height:1.4}
+.hx-ai p{margin:4px 0 14px;text-wrap:balance;color:var(--mut);font-size:14px;line-height:1.55}
+.hx-air{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hx-air span{color:var(--mut);font-size:13.5px}
+.hx-aib{display:inline-flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--tl) 55%,transparent);background:color-mix(in srgb,var(--tl) 8%,transparent);color:var(--tx);font:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:9px 16px;cursor:pointer}
+.hx-aib .hx-svg{color:var(--tl);width:20px;height:20px}
+.hx-bot{width:112px;height:104px;flex:none;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--tl) 35%,transparent));animation:hxFloat 4s ease-in-out infinite}
+@keyframes hxFloat{50%{transform:translateY(-5px)}}
+.hx-sh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hx-all{background:none;border:0;color:var(--tl);font:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:6px 2px;white-space:nowrap}
+.hx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hx-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;text-decoration:none;font:inherit;color:var(--tx);cursor:pointer;border:1px solid var(--bd);border-radius:18px;padding:14px 12px 13px;min-height:130px;background:radial-gradient(160px 110px at 0% 0%,color-mix(in srgb,var(--tl) 14%,transparent),transparent 75%),var(--card);transition:transform .2s,border-color .2s;animation:auroraEnter .5s var(--ease,ease) backwards;animation-delay:calc(var(--i)*60ms)}
+.hx-tile:hover{border-color:color-mix(in srgb,var(--tl) 55%,var(--bd))}.hx-tile:active{transform:scale(.97)}
+.hx-ti{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--tl) 14%,var(--soft));color:var(--tl);margin-bottom:8px;align-self:flex-start}
+.hx-ti .hx-svg{width:26px;height:26px}
+.hx-tile b{font-size:14.5px;font-weight:800;line-height:1.35}
+.hx-tile small{font-size:12px;color:var(--mut);line-height:1.45}
+.hx-dose{display:flex;align-items:center;gap:12px;margin-top:16px;border:1px solid var(--bd);border-radius:20px;padding:14px 16px;background:var(--card)}
+.hx-di{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--mut);flex:none}
+.hx-dt{flex:1;min-width:0;display:flex;flex-direction:column}.hx-dt b{font-size:17px;font-weight:800;color:var(--tx)}.hx-dt strong{font-size:15px;color:var(--mut);font-weight:700}.hx-dt small{color:var(--mut);font-size:13.5px}
+.hx-auth{display:flex;align-items:center;gap:10px;margin-top:14px;border:1px dashed var(--bd);border-radius:18px;padding:12px 14px;font-size:13.5px;color:var(--mut)}.hx-auth span{flex:1}
+@media(max-width:380px){.hx-grid{gap:8px}.hx-tile{padding:12px 9px;min-height:122px}.hx-tile b{font-size:14px}.hx-tile small{font-size:11.5px}.hx-bot{width:88px;height:82px}.hx-go{padding:0 14px}}
+@media(min-width:701px){.hx{max-width:760px;margin:0 auto}}
+/* الشريط العلوي على الموبايل مثل التصميم */
+@media(max-width:700px){
+ header{background:var(--bg)!important;border-bottom:1px solid var(--bd)!important}
+ :root:not([data-theme=dark]) header .logo{color:var(--tx)}
+ .tl [data-go=favs]{display:none!important}
+ #authBtn .hbt,#authBtn .hbn{display:none}
+ .tl .hb{min-width:42px;min-height:42px;justify-content:center;background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--tx)!important;border-radius:12px}
+ #authBtn{height:auto}
+ /* الشريط السفلي */
+ .bn{inset-inline:0!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:1px solid var(--bd)!important;background:color-mix(in srgb,var(--bg) 94%,transparent)!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important;box-shadow:none!important}
+ .bn button{color:var(--mut)!important;background:none!important;position:relative;border-radius:0!important}
+ .bn button[aria-current=page]{color:var(--ab)!important;background:none!important}
+ .bn button[aria-current=page]:before{content:'';position:absolute;top:-4px;inset-inline:22%;height:3px;border-radius:0 0 3px 3px;background:var(--ab)}
+ .bn button[aria-current=page] i{transform:none!important}
+ body:has(#home:not(.hidden)) #agFab{display:none}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip"></a>
 <header>
-  <div class="hl"><button class="hb ic hmb" id="menuBtn" type="button" data-menu aria-haspopup="dialog" aria-controls="moreM" aria-expanded="false" aria-label="Menu">☰</button><a class="logo" href="#home" data-go="home" aria-label="Jo Pharma"><img src="/logo.png" width="38" height="38" alt="" decoding="async"><b><i>JO</i> Pharma</b></a><button id="authBtn" class="hb" type="button" aria-haspopup="dialog"></button></div>
+  <div class="hl"><button class="hb ic hmb" id="menuBtn" type="button" data-menu aria-haspopup="dialog" aria-controls="moreM" aria-expanded="false" aria-label="Menu">☰</button><a class="logo" href="#home" data-go="home" aria-label="Jo Pharma"><img src="/logo.png" width="38" height="38" alt="" decoding="async"><b><i>JO</i> Pharma</b></a></div>
   <nav aria-label="main">
     <button type="button" data-go="home" data-i="nHome">الرئيسية</button><button type="button" data-go="search" data-i="nS"></button><button type="button" data-go="tools" data-i="nT"></button><button type="button" data-go="herbs" data-i="nH"></button><button type="button" data-go="reminders" data-i="remN"></button><button type="button" data-go="students" data-i="nSt"></button>
   </nav>
-  <div class="tl"><button class="hb ic" type="button" data-go="favs" data-al="nF" aria-label="Favorites" style="position:relative">★<span class="bdg hidden fbd" id="fN"></span></button><button id="admBtn" class="hb ic hidden" type="button" title="Admin" aria-label="Admin">📊</button><button id="bellBtn" class="hb ic" type="button"></button><button id="thBtn" class="hb ic" type="button" data-al="thN" aria-label="Theme" aria-pressed="false">🌙</button><button id="langBtn" class="hb" type="button" data-al="lngN" aria-label="Language"></button></div>
+  <div class="tl"><button class="hb ic" type="button" data-go="favs" data-al="nF" aria-label="Favorites" style="position:relative">★<span class="bdg hidden fbd" id="fN"></span></button><button id="admBtn" class="hb ic hidden" type="button" title="Admin" aria-label="Admin">📊</button><button id="bellBtn" class="hb ic" type="button"></button><button id="authBtn" class="hb" type="button" aria-haspopup="dialog"></button><button id="thBtn" class="hb ic" type="button" data-al="thN" aria-label="Theme" aria-pressed="false">🌙</button><button id="langBtn" class="hb" type="button" data-al="lngN" aria-label="Language"></button></div>
 </header>
 
 <main id="main">
@@ -9900,7 +9957,7 @@ function applyLang(){
 const syncTheme=()=>{const d=document.documentElement,cs=getComputedStyle(d),dk=cs.colorScheme==='dark',tb=$('#thBtn');tb.setAttribute('aria-pressed',dk);tb.textContent=dk?'☀️':'🌙';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=cs.getPropertyValue('--hd').trim()};
 $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';ls.set('jp_lang',lang);applyLang()};
 $('#thBtn').onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme==='dark';d.dataset.theme=dark?'light':'dark';ls.set('jp_theme',d.dataset.theme);syncTheme()};
-const th=ls.get('jp_theme',null);if(th)document.documentElement.dataset.theme=th;
+const th=ls.get('jp_theme',null);document.documentElement.dataset.theme=th||'dark';
 window.addEventListener('hashchange',()=>{route();scrollTo({top:0})});
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme)}catch{}
 $('#q').addEventListener('input',debounce(()=>{lim=20;doSearch()},180));
@@ -10752,7 +10809,7 @@ function slotsFor(r,d,any){
 }
 const slotsOn=d=>REM.flatMap(r=>slotsFor(r,d)).sort((a,b)=>a.t-b.t);
 function slotByKey(k){const[id,day,tm]=k.split('|'),r=REM.find(x=>x.id===id);if(!r)return null;const[y,mo,d]=day.split('-').map(Number),[h,mi]=tm.split(':').map(Number);return{r,tm,k,t:new Date(y,mo-1,d,h,mi)}}
-function nextSlot(){const now=new Date(),L=getLog();for(let i=0;i<8;i++){const s=slotsOn(addD(now,i)).find(x=>x.t>now&&!L.taken[x.k]&&!L.skip[x.k]);if(s)return{s,i}}return null}
+window.jpNextSlot=()=>nextSlot();function nextSlot(){const now=new Date(),L=getLog();for(let i=0;i<8;i++){const s=slotsOn(addD(now,i)).find(x=>x.t>now&&!L.taken[x.k]&&!L.skip[x.k]);if(s)return{s,i}}return null}
 /* الجرعات التي مضى وقتها لحظة إنشاء/تفعيل المنبّه لا تُعدّ «فائتة» */
 function skipPast(r,only){const L=getLog(),now=new Date();slotsFor(r,now).forEach(s=>{if(s.t<=now&&(!only||only(s))){L.fired[s.k]=+now;L.skip[s.k]=1}});saveLog(L)}
 function tick(){
@@ -11315,18 +11372,75 @@ const sv=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const greet=()=>{const h=new Date().getHours();return h<12?LL('صباح الخير ☀️','Good morning ☀️'):LL('مساء الخير 🌙','Good evening 🌙')};
 const uName=()=>U.u?(U.u.name||(U.u.email||'').split('@')[0]):'';
 function renderHome(){
-  const el=$('#home');if(!el)return;const u=U.u,rv=review(),c=[HP.al.length,HP.meds.length,HP.cond.length];
-  el.innerHTML=`<div class="hm-hero"><div class="hm-who"><span class="hm-av">${u?esc(ini(u)):'👋'}</span><div><p class="hm-k">${greet()}</p><h1>${u?LL('مرحباً، ','Hello, ')+'<bdi>'+esc(uName())+'</bdi>':LL('مرحباً بك في Jo Pharma','Welcome to Jo Pharma')}</h1><p class="hm-s">${u?LL('كل ميزاتك الدوائية في مكان واحد.','All your medicine tools in one place.'):LL('سجّل دخولك ليُحفظ ملفك الصحي ويُزامن بين أجهزتك.','Sign in to save and sync your health profile.')}</p></div></div>
-  ${u?'':`<div class="hm-auth"><button class="btn" type="button" data-hpauth="in">${LL('تسجيل الدخول','Sign in')}</button><button class="btn sec" type="button" data-hpauth="up">${LL('إنشاء حساب','Create account')}</button></div>`}
-  <form class="hm-q" id="hmQ"><input id="hmQi" type="search" enterkeyhint="search" autocomplete="off" placeholder="${LL('ابحث عن دواء أو مادة فعالة…','Search a medicine or ingredient…')}" aria-label="search"><button class="btn" type="submit">${LL('بحث','Search')}</button></form></div>
-  <section class="hm-prof"><div class="hm-pt"><h2>🩺 ${LL('ملفي الصحي','My health profile')}</h2><button class="btn sm sec" type="button" data-go="profile">${c[0]+c[1]+c[2]?LL('تعديل','Edit'):LL('أنشئ ملفك','Set up')}</button></div>
-  ${c[0]+c[1]+c[2]?`<div class="hm-stats"><button type="button" class="hm-st" data-go="profile"><b>${c[0]}</b><span>${LL('حساسية','Allergies')}</span></button><button type="button" class="hm-st" data-go="profile"><b>${c[1]}</b><span>${LL('أدوية حالية','Medicines')}</span></button><button type="button" class="hm-st" data-go="profile"><b>${c[2]}</b><span>${LL('أمراض وحالات','Conditions')}</span></button></div>
-  ${rv.length?`<button type="button" class="hm-bad" data-go="profile">⚠️ ${LL('وجدنا '+rv.length+' ملاحظة بين أدويتك وحالتك — اضغط للتفاصيل','We found '+rv.length+' alert(s) in your medicines — tap for details')}</button>`:`<div class="hm-ok">✅ ${LL('لا تعارض معروف بين أدويتك وحالتك، وسنحذّرك تلقائياً عند البحث عن أي دواء.','No known conflicts. We will warn you automatically when you look up any medicine.')}</div>`}`
-  :`<p class="hm-empty">${LL('أضف حساسيتك وأدويتك وأمراضك، وعندما تبحث عن أي دواء سننبهك تلقائياً إذا كان فيه تداخل أو خطر عليك.','Add your allergies, medicines and conditions, and we will warn you automatically about interactions or risks when you look up any medicine.')}</p>`}</section>
-  <h2 class="hm-h">${LL('الميزات','Features')}</h2>
-  <div class="hm-grid">${FEAT.map(([k,col,t1,t2])=>`<button type="button" class="hm-f${k==='profile'?' hl':''}" ${k==='ai'?'data-hpai':'data-go="'+k+'"'} style="--c:${col}"><span class="hm-fi">${sv(IC[k])}</span><span><b>${LL(t1[0],t1[1])}</b><small>${LL(t2[0],t2[1])}</small></span></button>`).join('')}</div>
-  <p class="hm-dis">${LL('المعلومات استرشادية ولا تغني عن استشارة الطبيب أو الصيدلاني.','Information is for guidance only and does not replace your doctor or pharmacist.')}</p>`;
+  const el=$('#home');if(!el)return;const u=U.u,rv=review();
+  const I={
+    q:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+    bar:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M17 8v8"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',
+    ph:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><path d="M12 7v6M9 10h6"/><path d="M7 20.5c1.3.6 3 .9 5 .9s3.7-.3 5-.9"/>',
+    calc:'<path d="m14 4 6 6M17 7l-8 8-3 1 1-3 8-8M4 20c1-1.5 1.5-2.5 1.5-3.2"/><circle cx="17" cy="17" r="3.2"/><path d="m14.8 19.2 4.4-4.4"/>',
+    alt:'<rect x="3" y="9" width="12" height="6" rx="3" transform="rotate(-45 9 12)"/><path d="m6.9 9.9 4.2 4.2"/><circle cx="17" cy="17" r="4"/><path d="M14.2 17h5.6"/>',
+    prof:'<path d="M12 21s-7-4.4-7-10V5l7-2 7 2v6c0 5.6-7 10-7 10z"/><path d="M12 8v6M9 11h6"/>',
+    rem:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5v4l2.5 1.5M4 4 2 6.5M20 4l2 2.5"/>',
+    ix:'<rect x="3" y="9" width="12" height="6" rx="3" transform="rotate(-45 9 12)"/><path d="M17.5 13 22 21h-9z"/><path d="M17.5 16v2M17.5 19.6v.01"/>',
+    ok:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'};
+  const S=(k,c='')=>`<svg class="hx-svg ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+  const T=[['ph',['الصيدليات القريبة','Nearby pharmacies'],['العثور على أقرب صيدلية مفتوحة','Find the nearest open pharmacy']],
+    ['calc',['حاسبة الجرعات','Dose calculator'],['حساب الجرعة بدقة','Calculate doses precisely']],
+    ['alt',['البحث عن البدائل','Find alternatives'],['الأسعار والبدائل الفعالة','Prices and equivalents']],
+    ['prof',['ملفي الصحي','My health profile'],['الحساسية والأمراض المزمنة','Allergies and chronic conditions']],
+    ['rem',['منبهات الأدوية','Medicine reminders'],['مواعيد جرعاتك اليومية','Your daily dose times']],
+    ['ix',['فاحص التداخلات','Interaction checker'],['التحقق من سلامة الأدوية','Check medicine safety']]];
+  const MAP='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(LL('صيدلية','pharmacy'));
+  const tile=([k,t,d],i)=>{const inner=`<span class="hx-ti">${S(k)}</span><b>${LL(t[0],t[1])}</b><small>${LL(d[0],d[1])}</small>`;
+    return k==='ph'?`<a class="hx-tile" style="--i:${i}" href="${MAP}" target="_blank" rel="noopener">${inner}</a>`:`<button type="button" class="hx-tile" style="--i:${i}" data-hxt="${k}">${inner}</button>`};
+  const bot=`<svg class="hx-bot" viewBox="0 0 140 130" aria-hidden="true"><defs><radialGradient id="hxg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe9ec"/></radialGradient></defs>
+    <ellipse cx="66" cy="122" rx="30" ry="5" fill="#46e3ce" opacity=".25"/>
+    <rect x="100" y="8" width="30" height="24" rx="7" fill="#2b4a55"/><path d="M106 32l-2 8 9-8z" fill="#2b4a55"/><g transform="rotate(-40 115 20)"><rect x="106" y="16" width="18" height="8" rx="4" fill="none" stroke="#e7f5f3" stroke-width="2"/><path d="M115 16v8" stroke="#e7f5f3" stroke-width="2"/></g>
+    <rect x="4" y="58" width="24" height="16" rx="6" fill="#2b4a55"/><path d="M22 74l4 6 1-6z" fill="#2b4a55"/><circle cx="11" cy="66" r="1.8" fill="#a5bdc3"/><circle cx="16" cy="66" r="1.8" fill="#a5bdc3"/><circle cx="21" cy="66" r="1.8" fill="#a5bdc3"/>
+    <line x1="66" y1="14" x2="66" y2="26" stroke="#cfe9ec" stroke-width="3"/><circle cx="66" cy="12" r="5" fill="#46e3ce"/>
+    <rect x="36" y="26" width="60" height="48" rx="22" fill="url(#hxg)"/><rect x="31" y="42" width="8" height="16" rx="4" fill="#9fd9d3"/><rect x="93" y="42" width="8" height="16" rx="4" fill="#9fd9d3"/>
+    <rect x="44" y="35" width="44" height="30" rx="14" fill="#0e2a33"/><ellipse cx="57" cy="48" rx="5" ry="5.5" fill="#46e3ce"/><ellipse cx="75" cy="48" rx="5" ry="5.5" fill="#46e3ce"/><path d="M60 57q6 5 12 0" stroke="#46e3ce" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M44 78q22-8 44 0l-4 34q-18 9-36 0z" fill="url(#hxg)"/><path d="M88 84q14-10 20-26" stroke="#e7f5f3" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M44 84q-6 14-4 26" stroke="#e7f5f3" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M56 80v12a10 10 0 0 0 20 0V80" stroke="#2b4a55" stroke-width="2.4" fill="none"/><circle cx="56" cy="100" r="4" fill="none" stroke="#2b4a55" stroke-width="2.4"/></svg>`;
+  el.innerHTML=`<div class="hx">
+  <p class="hx-g">${greet().replace(/[☀️🌙]/gu,'').trim()} <span aria-hidden="true">👋</span></p>
+  <h1 class="hx-t">${u?LL('أهلاً، ','Hello, ')+'<bdi>'+esc(uName())+'</bdi>':LL('أهلاً بك في <bdi>JO Pharma</bdi>','Welcome to <bdi>JO Pharma</bdi>')}</h1>
+  <form class="hx-q" id="hmQ" role="search">${S('q','hx-qs')}<input id="hmQi" type="search" enterkeyhint="search" autocomplete="off" placeholder="${LL('ابحث عن دواء، مادة فعالة، أو بديل…','Search a medicine, ingredient or alternative…')}" aria-label="search"><button type="button" class="hx-ib" data-hxbar aria-label="${LL('مسح الباركود','Scan barcode')}">${S('bar')}</button><button type="button" class="hx-ib" data-hxmic aria-label="${LL('بحث صوتي','Voice search')}">${S('mic')}</button><button class="hx-go" type="submit">${LL('بحث','Search')}</button><input type="file" id="hxBarF" accept="image/*" capture="environment" hidden></form>
+  ${rv.length?`<button type="button" class="hx-warn" data-go="profile">⚠️ ${LL('وجدنا '+rv.length+' ملاحظة بين أدويتك وحالتك — اضغط للتفاصيل','We found '+rv.length+' alert(s) in your medicines — tap for details')}</button>`:''}
+  <h2 class="hx-h">${LL('المساعد الصيدلاني الذكي','Smart pharmacist assistant')}</h2>
+  <div class="hx-ai"><div class="hx-aic"><b>${LL('مساعدك الصيدلاني الذكي','Your smart pharmacist assistant')}</b><p>${LL('اسأل عن الأدوية، الجرعات، والتداخلات الدوائية','Ask about medicines, doses and drug interactions')}</p><div class="hx-air"><button type="button" class="hx-aib" data-hpai>${S('chat')}${LL('ابدأ المحادثة','Start chat')}</button><span>${LL('اسأل المساعد الذكي','Ask the assistant')}</span></div></div>${bot}</div>
+  <div class="hx-sh"><h2 class="hx-h">${LL('الأدوات السريعة','Quick tools')}</h2><button type="button" class="hx-all" data-go="tools">${LL('عرض الكل','View all')}</button></div>
+  <div class="hx-grid">${T.map(tile).join('')}</div>
+  <div class="hx-dose" id="hxDose"></div>
+  ${u?'':`<div class="hx-auth"><span>${LL('سجّل دخولك ليُحفظ ملفك الصحي ومنبّهاتك ويُزامن بين أجهزتك.','Sign in to save and sync your health profile and reminders.')}</span><button type="button" class="hx-aib" data-hpauth="in">${LL('تسجيل الدخول','Sign in')}</button></div>`}
+  <p class="hm-dis">${LL('المعلومات استرشادية ولا تغني عن استشارة الطبيب أو الصيدلاني.','Information is for guidance only and does not replace your doctor or pharmacist.')}</p></div>`;
+  hxDose();
 }
+function hxDose(){const b=$('#hxDose');if(!b)return;let n=null;try{n=window.jpNextSlot&&window.jpNextSlot()}catch(e){}
+  const ic=`<span class="hx-di"><svg class="hx-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>`;
+  if(!n){b.innerHTML=`${ic}<div class="hx-dt"><b>${LL('الجرعة القادمة','Next dose')}</b><small>${LL('لا توجد جرعات قادمة — أضف منبّهاً لدوائك','No upcoming doses — add a reminder')}</small></div><button type="button" class="hx-all" data-go="reminders">${LL('إضافة','Add')}</button>`;return}
+  const s=n.s,m=Math.max(1,Math.round((s.t-new Date())/6e4)),hh=String(s.t.getHours()).padStart(2,'0')+':'+String(s.t.getMinutes()).padStart(2,'0');
+  const w=m<60?LL('بعد '+m+' دقيقة','In '+m+' min'):n.i===0?LL('بعد '+Math.floor(m/60)+' ساعة'+(m%60?' و'+m%60+' دقيقة':''),'In '+Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')):n.i===1?LL('غداً الساعة ','Tomorrow at ')+hh:LL('الساعة ','At ')+hh;
+  b.innerHTML=`${ic}<div class="hx-dt"><b>${LL('الجرعة القادمة','Next dose')}</b><strong>${w}</strong><small dir="auto">${esc(s.r.name)}${s.r.dose?' '+esc(s.r.dose):''}</small></div><button type="button" class="hx-all" data-go="reminders">${LL('عرض الكل','View all')}</button>`}
+setInterval(()=>{const h=$('#home');if(h&&!h.classList.contains('hidden'))hxDose()},30000);
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let b;
+  if(b=t.closest('[data-hxt]')){const k=b.dataset.hxt;
+    if(k==='prof')return goTab('profile');
+    if(k==='rem')return goTab('reminders');
+    if(k==='alt'){goTab('search');setTimeout(()=>{const q=$('#q');q&&q.focus()},80);try{toast(LL('اكتب اسم الدواء لتظهر بدائله بنفس المادة الفعالة','Type a medicine name to see same-ingredient alternatives'))}catch(_){}return}
+    if(k==='calc'){goTab('students');setTimeout(()=>{const c=document.querySelector('#students [data-stab="calc"]');c&&!c.classList.contains('on')&&c.click()},80);return}
+    if(k==='ix'){goTab('tools');setTimeout(()=>{const c=document.querySelector('#toolLauncher [data-tool="ixT"]');c&&c.click()},80);return}
+    return}
+  if(t.closest('[data-hxmic]')){goTab('search');setTimeout(()=>{const v=$('#vq');v&&v.click()},120);return}
+  if(t.closest('[data-hxbar]')){const f=$('#hxBarF');if(!('BarcodeDetector' in window)){try{toast(LL('مسح الباركود غير مدعوم في هذا المتصفح — اكتب رقم الباركود في البحث','Barcode scanning is not supported here — type the barcode number in search'))}catch(_){}$('#hmQi')&&$('#hmQi').focus();return}f&&f.click();return}
+});
+document.addEventListener('change',async e=>{if(e.target.id!=='hxBarF')return;const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{const bd=new BarcodeDetector(),r=await bd.detect(await createImageBitmap(f));e.target.value='';
+    if(!r.length){toast(LL('لم نتعرّف على باركود في الصورة، حاول مرة أخرى','No barcode found, please try again'));return}
+    const v=r[0].rawValue;goTab('search');$('#q').value=v;lim=20;doSearch()}catch(er){toast(LL('تعذّر قراءة الباركود','Could not read the barcode'))}});
 function renderProfile(){
   const el=$('#profile');if(!el)return;const u=U.u,ae=document.activeElement&&document.activeElement.id,rv=review();
   const alQ=ALG.map(a=>{const on=HP.al.some(e=>N(e)===N(a.n[0])||N(e)===N(a.n[1]));return `<button type="button" class="hp-ch" data-hpalq="${esc(LL(a.n[0],a.n[1]))}" aria-pressed="${on}">${esc(LL(a.n[0],a.n[1]))}</button>`}).join('');
