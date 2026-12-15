@@ -1323,6 +1323,40 @@ textarea.jc2-in{padding:12px 14px}
 body:has(#chats:not(.hidden)) #agFab{display:none!important}
 #profile.tab{background:transparent!important;border:0!important;box-shadow:none!important;padding-inline:0!important;backdrop-filter:none!important}
 @media(max-width:560px){.rg-2{grid-template-columns:1fr}}
+.pf-rt small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.pf-row.hot{background:color-mix(in srgb,#f59e0b 10%,var(--card))}
+.jc2-pb{display:flex;align-items:center;gap:8px;margin:0 14px 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#f59e0b 13%,var(--card));border:1px solid color-mix(in srgb,#f59e0b 40%,var(--bd));font-size:13.5px;font-weight:700}
+.jc2-pb>span{flex:1}.jc2-pbx{border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer;padding:4px}
+.jc2-ib.on{border-color:var(--g1);background:var(--gs)}
+.jc2-steps{margin:0 0 6px;padding-inline-start:22px;display:grid;gap:10px;font-size:15.5px;line-height:1.6}
+.jp-pbar{position:fixed;z-index:100000;top:calc(10px + env(safe-area-inset-top,0px));inset-inline:12px;margin:0 auto;max-width:460px;display:flex;align-items:center;gap:12px;text-align:start;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:inherit;cursor:pointer;animation:jppb .25s ease-out}
+.jp-pbar>span:first-child{font-size:24px}.jp-pbar b{display:block;font-size:15px}.jp-pbar small{display:block;color:var(--mut);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70vw}
+@keyframes jppb{from{transform:translateY(-20px);opacity:0}}
+/* ===== تنبيهات الدواء حسب ملفي ===== */
+.pf-gh{margin:14px 0 8px;font-size:13.5px;font-weight:800;color:var(--mut)}
+.pf-chips .hp-ch{border-style:dashed!important}
+.pf-chips .hp-ch::before{content:"+";font-weight:900;margin-inline-end:5px;color:var(--g1)}
+.pf-chips .hp-ch[aria-pressed=true]{border-style:solid!important;background:var(--g1)!important;border-color:var(--g1)!important;color:#fff!important}
+.pf-chips .hp-ch[aria-pressed=true]::before{content:"✓";color:#fff}
+#pfAl .pf-chips .hp-ch[aria-pressed=true]{background:#dc2626!important;border-color:#dc2626!important}
+#pfAl .pf-chips .hp-ch::before{color:#dc2626}#pfAl .pf-chips .hp-ch[aria-pressed=true]::before{color:#fff}
+.hp-rbx{display:grid;gap:4px;border-radius:12px;padding:9px 12px;margin:0 0 8px;font-size:14px;line-height:1.55;color:var(--tx)}
+.hp-rbx>b{font-size:15px}.hp-rbx small{color:var(--mut);font-size:12px}
+.hp-rbx.red{background:color-mix(in srgb,#dc2626 14%,var(--card));border:1px solid color-mix(in srgb,#dc2626 45%,transparent)}.hp-rbx.red>b{color:#dc2626}
+.hp-rbx.org{background:color-mix(in srgb,#f59e0b 14%,var(--card));border:1px solid color-mix(in srgb,#f59e0b 45%,transparent)}.hp-rbx.org>b{color:#b45309}
+:root[data-theme=dark] .hp-rbx.red>b{color:#f87171}:root[data-theme=dark] .hp-rbx.org>b{color:#fbbf24}
+.hp-rbx.big{padding:14px 16px;font-size:15.5px;gap:7px}.hp-rbx.big>b{font-size:18px}
+#res .res.hp-risk{border-color:#dc2626!important;border-inline-start:6px solid #dc2626!important;background:color-mix(in srgb,#dc2626 8%,var(--soft))!important}
+#res .res.hp-risk h3,#res .res.hp-risk h3 a{color:#dc2626!important}
+:root[data-theme=dark] #res .res.hp-risk h3,:root[data-theme=dark] #res .res.hp-risk h3 a{color:#f87171!important}
+#res .res.hp-care{border-color:#f59e0b!important;border-inline-start:6px solid #f59e0b!important}
+#res .res.hp-care h3,#res .res.hp-care h3 a{color:#d97706!important}:root[data-theme=dark] #res .res.hp-care h3,:root[data-theme=dark] #res .res.hp-care h3 a{color:#fbbf24!important}
+.hp-panel.red{border:2px solid #dc2626!important;background:color-mix(in srgb,#dc2626 6%,var(--card))!important}
+.hp-panel.org{border:2px solid #f59e0b!important}
+.hp-panel.ok{border-color:color-mix(in srgb,#16a34a 45%,var(--bd))!important}
+.hp-panel .hp-rbx{margin:0;border:0;background:none;padding:2px 0}
+.hp-more{margin-top:10px}.hp-more summary{cursor:pointer;font-weight:800;color:var(--g1,#0b7d70);font-size:14px;padding:4px 0}
+.hp-edit{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -11464,37 +11498,77 @@ const C={
  sulfa:['sulfamethoxazole','sulfasalazine','sulfadiazine'],
  pregc:['warfarin','isotretinoin','acitretin','methotrexate','valpro','divalproex','misoprostol','finasteride','dutasteride','leflunomide','mycophenolate','thalidomide','ribavirin'],
  prega:['lithium','carbamazepine','phenytoin','topiramate','amiodarone','carbimazole','methimazole','thiamazole'],
- ssri:G.ssri
+ ssri:G.ssri,
+ benzo:['diazepam','alprazolam','lorazepam','clonazepam','bromazepam','chlordiazepoxide','midazolam','temazepam','oxazepam','zolpidem','zopiclone'],
+ dopant:['metoclopramide','haloperidol','prochlorperazine','chlorpromazine','risperidone','olanzapine','sulpiride','levosulpiride'],
+ triptan:['sumatriptan','zolmitriptan','rizatriptan','eletriptan','naratriptan','almotriptan','frovatriptan','ergotamine'],
+ ppi:['omeprazole','esomeprazole','pantoprazole','lansoprazole','rabeprazole'],
+ bisph:['alendron','risedron','ibandron'],
+ metro:['metronidazole','tinidazole','ornidazole','secnidazole'],
+ lido:['lidocaine','lignocaine','benzocaine','prilocaine','bupivacaine','articaine','mepivacaine','tetracaine'],
+ aed:['carbamazepine','oxcarbazepine','phenytoin','lamotrigine','phenobarbital','eslicarbazepine'],
+ linc:['clindamycin','lincomycin'],
+ para:['paracetamol','acetaminophen'],
+ iod:['povidone','iodine'],
+ chx:['chlorhexidine'],
+ carbap:['meropenem','imipenem','ertapenem'],
+ neuropsy:['isotretinoin','montelukast','flunarizine','mefloquine','varenicline'],
+ antidep:[...new Set([...G.ssri,'citalopram','fluoxetine','amitriptyline','imipramine','clomipramine','mirtazapine','bupropion','trazodone'])],
+ gabap:['gabapentin','pregabalin'],
+ lith:['lithium'],amio:['amiodarone']
 };
 const R=(c,s,ar,en,top)=>({c,s,ar,en,top});
+const CG=[['special',['حالات خاصة','Special situations']],['heart',['القلب والضغط والدم','Heart, blood pressure & blood']],['endo',['السكري والغدد والعظام','Diabetes, glands & bones']],['gut',['المعدة والكبد والكلى','Stomach, liver & kidneys']],['neuro',['الصدر والأعصاب والعيون','Chest, nerves & eyes']],['mind',['النفسية والإدمان','Mental health & alcohol']],['other',['أخرى','Other']]];
 const COND=[
- {k:'preg',ic:'🤰',n:['حامل','Pregnant'],r:[R(['acei','arb','statin','pregc'],'c','ممنوع أثناء الحمل لأنه قد يضر الجنين.','Contraindicated in pregnancy: may harm the baby.'),R(['tetra','prega'],'a','يُتجنب في الحمل إلا بقرار الطبيب لوجود خطر على الجنين.','Usually avoided in pregnancy unless your doctor decides otherwise.'),R(['nsaid'],'a','مسكنات NSAIDs تُتجنب خصوصاً من الأسبوع 20 من الحمل.','NSAIDs should be avoided, especially from week 20 of pregnancy.')]},
- {k:'bf',ic:'🍼',n:['مرضعة','Breastfeeding'],r:[R([['codeine','tramadol']],'a','لا يُنصح به أثناء الرضاعة (قد يسبب نعاساً وضيق تنفس للرضيع).','Not recommended while breastfeeding (risk of sedation/breathing problems in the baby).'),R([['pseudoephedrine']],'m','قد يقلل إدرار الحليب.','May reduce milk supply.')]},
- {k:'htn',ic:'🩸',n:['ضغط دم مرتفع','High blood pressure'],r:[R(['decon'],'a','مضادات الاحتقان ترفع ضغط الدم.','Decongestants raise blood pressure.'),R(['nsaid'],'m','قد ترفع الضغط وتقلل فعالية أدوية الضغط.','May raise BP and reduce the effect of BP medicines.')]},
- {k:'dm',ic:'🍬',n:['سكري','Diabetes'],r:[R(['cs'],'m','الكورتيزون يرفع سكر الدم؛ راقب السكر.','Corticosteroids raise blood sugar; monitor it.'),R(['fq'],'m','الكينولونات قد تسبب ارتفاع أو هبوط السكر.','Quinolones may cause high or low blood sugar.')]},
- {k:'asthma',ic:'🫁',n:['ربو','Asthma'],r:[R(['nsbb'],'c','حاصرات بيتا غير الانتقائية (حتى قطرات العين) قد تسبب تضيقاً شديداً في القصبات.','Non-selective beta-blockers (even eye drops) can cause severe bronchospasm.',1),R(['sbb'],'m','حاصرات بيتا الانتقائية تُستعمل بحذر وبإشراف الطبيب.','Selective beta-blockers only with caution and medical advice.'),R(['nsaid','asa'],'m','قد تثير نوبة عند من لديه ربو حساس للأسبرين.','May trigger attacks in aspirin-sensitive asthma.')]},
- {k:'hf',ic:'❤️',n:['قصور القلب','Heart failure'],r:[R(['glit'],'c','قد يسبب احتباس سوائل ويفاقم قصور القلب.','May cause fluid retention and worsen heart failure.'),R(['nsaid'],'a','تسبب احتباس سوائل وقد تفاقم قصور القلب.','Cause fluid retention and may worsen heart failure.'),R(['ndhp'],'a','قد يضعف انقباض القلب.','May weaken heart contraction.')]},
- {k:'qt',ic:'💓',n:['اضطراب نظم القلب / QT','Heart rhythm / long QT'],r:[R(['qt'],'a','يطيل فترة QT وقد يسبب اضطراب نظم خطيراً.','Prolongs QT and may cause dangerous arrhythmia.')]},
- {k:'ckd',ic:'🫘',n:['مرض الكلى','Kidney disease'],r:[R(['nsaid','amg',['nitrofurantoin']],'a','قد يضر الكلى أو يتراكم في الجسم.','May harm the kidneys or accumulate.'),R([['metformin','gabapentin','pregabalin','allopurinol']],'m','قد تحتاج الجرعة تعديلاً حسب وظائف الكلى.','Dose may need adjusting to kidney function.')]},
- {k:'liver',ic:'🟤',n:['مرض الكبد','Liver disease'],r:[R(['statin',['methotrexate','ketoconazole','valpro']],'a','يُتجنب في مرض الكبد النشط إلا بإشراف الطبيب.','Avoid in active liver disease unless supervised.'),R([['paracetamol'],'nsaid'],'m','قد تلزم جرعة أقل؛ استشر الطبيب.','A lower dose may be needed; ask your doctor.')]},
- {k:'ulcer',ic:'🔥',n:['قرحة / نزيف معدة','Stomach ulcer / GI bleeding'],r:[R(['nsaid','asa'],'a','يزيد خطر نزيف المعدة وتفاقم القرحة.','Raises the risk of bleeding and ulcer worsening.'),R(['cs'],'m','الكورتيزون قد يهيّج المعدة.','Corticosteroids may irritate the stomach.')]},
- {k:'bleed',ic:'🩹',n:['اضطراب نزف / أتناول مميعاً','Bleeding disorder / on blood thinner'],r:[R(['nsaid','asa'],'a','يزيد خطر النزيف.','Increases bleeding risk.'),R(['ssri'],'m','قد يزيد قابلية النزيف.','May increase bleeding tendency.')]},
- {k:'g6pd',ic:'🧬',n:['نقص G6PD (الفول)','G6PD deficiency (favism)'],r:[R(['g6pd'],'a','قد يسبب تكسّر كريات الدم الحمراء لمرضى نقص G6PD.','May cause haemolysis in G6PD deficiency.')]},
- {k:'glauc',ic:'👁️',n:['زرق (جلوكوما)','Glaucoma'],r:[R(['achol',['topiramate']],'a','قد يرفع ضغط العين، خاصة الزرق مغلق الزاوية.','May raise eye pressure, especially angle-closure glaucoma.'),R(['decon'],'m','قد يرفع ضغط العين.','May raise eye pressure.')]},
- {k:'bph',ic:'🚹',n:['تضخم البروستاتا','Enlarged prostate'],r:[R(['achol','decon'],'m','قد يسبب صعوبة أو احتباس البول.','May cause difficulty or retention of urine.')]},
- {k:'epi',ic:'⚡',n:['صرع','Epilepsy'],r:[R(['seiz'],'a','قد يخفض عتبة التشنج.','May lower the seizure threshold.'),R(['fq'],'m','الكينولونات قد تزيد خطر التشنج.','Quinolones may increase seizure risk.')]},
- {k:'mg',ic:'💪',n:['الوهن العضلي','Myasthenia gravis'],r:[R(['fq','amg'],'a','قد يفاقم ضعف العضلات (تحذير FDA).','May worsen muscle weakness (FDA warning).'),R(['macro','nsbb','sbb'],'m','قد يفاقم الأعراض؛ استشر الطبيب.','May worsen symptoms; ask your doctor.')]},
- {k:'gout',ic:'🦶',n:['نقرس','Gout'],r:[R(['diur','asa'],'m','قد يرفع حمض اليوريك ويثير نوبة نقرس.','May raise uric acid and trigger gout.')]}
+ {k:'preg',g:'special',ic:'🤰',n:['حامل','Pregnant'],r:[R(['acei','arb','statin','pregc'],'c','ممنوع أثناء الحمل لأنه قد يضر الجنين.','Contraindicated in pregnancy: may harm the baby.'),R(['tetra','prega'],'a','يُتجنب في الحمل إلا بقرار الطبيب لوجود خطر على الجنين.','Usually avoided in pregnancy unless your doctor decides otherwise.'),R(['nsaid'],'a','مسكنات NSAIDs تُتجنب خصوصاً من الأسبوع 20 من الحمل.','NSAIDs should be avoided, especially from week 20 of pregnancy.'),R(['fq'],'a','الكينولونات تُتجنب في الحمل عادةً.','Quinolones are usually avoided in pregnancy.')]},
+ {k:'bf',g:'special',ic:'🍼',n:['مرضعة','Breastfeeding'],r:[R([['codeine','tramadol']],'a','لا يُنصح به أثناء الرضاعة (قد يسبب نعاساً وضيق تنفس للرضيع).','Not recommended while breastfeeding (risk of sedation/breathing problems in the baby).'),R([['pseudoephedrine']],'m','قد يقلل إدرار الحليب.','May reduce milk supply.')]},
+ {k:'kid',g:'special',ic:'🧒',n:['طفل أقل من 12 سنة','Child under 12'],r:[R([['codeine','tramadol']],'c','الكودين والترامادول ممنوعان للأطفال تحت 12 سنة (خطر على التنفس).','Codeine and tramadol are contraindicated under 12 (breathing risk).'),R(['asa'],'c','الأسبرين ممنوع للأطفال تحت 16 سنة (متلازمة راي).','Aspirin is contraindicated under 16 (Reye’s syndrome).'),R(['tetra'],'a','التتراسايكلين عادةً لا يُعطى تحت 12 سنة (يصبغ الأسنان).','Tetracyclines are usually not given under 12 (tooth staining).'),R(['fq'],'m','الكينولونات للأطفال فقط بقرار الطبيب.','Quinolones in children only if a doctor decides.'),R(['decon'],'m','أدوية الرشح المضادة للاحتقان لا يُنصح بها للأطفال الصغار.','Decongestant cold medicines are not advised for young children.')]},
+ {k:'old',g:'special',ic:'🧓',n:['عمري فوق 65','Age over 65'],r:[R(['achol'],'a','قد يسبب تشوّش وإمساك واحتباس بول عند كبار السن.','May cause confusion, constipation and urine retention in older adults.'),R(['benzo'],'a','يزيد خطر الدوخة والسقوط عند كبار السن.','Raises the risk of dizziness and falls in older adults.'),R([['glibenclamide']],'a','قد يسبب هبوط سكر شديد عند كبار السن.','May cause severe low blood sugar in older adults.'),R(['nsaid'],'m','يزيد خطر نزيف المعدة ومشاكل الكلى مع العمر.','Higher risk of stomach bleeding and kidney problems with age.')]},
+ {k:'htn',g:'heart',ic:'🩸',n:['ضغط دم مرتفع','High blood pressure'],r:[R(['decon'],'a','مضادات الاحتقان ترفع ضغط الدم.','Decongestants raise blood pressure.'),R(['nsaid'],'m','قد ترفع الضغط وتقلل فعالية أدوية الضغط.','May raise BP and reduce the effect of BP medicines.')]},
+ {k:'cad',g:'heart',ic:'🫀',n:['جلطة قلب أو دماغ سابقة / ذبحة','Past heart attack, stroke or angina'],r:[R(['triptan'],'c','أدوية الشقيقة (التريبتان) ممنوعة لمن عنده أمراض شرايين القلب أو جلطة سابقة.','Triptans are contraindicated with coronary disease or past stroke.'),R(['nsaid'],'a','مسكنات NSAIDs تزيد خطر الجلطات؛ تُتجنب إلا بقرار الطبيب.','NSAIDs raise the risk of heart attack and stroke; avoid unless your doctor decides.'),R(['decon'],'a','مضادات الاحتقان قد تجهد القلب وترفع الضغط.','Decongestants may strain the heart and raise BP.')]},
+ {k:'hf',g:'heart',ic:'❤️',n:['قصور القلب','Heart failure'],r:[R(['glit'],'c','قد يسبب احتباس سوائل ويفاقم قصور القلب.','May cause fluid retention and worsen heart failure.'),R(['nsaid'],'a','تسبب احتباس سوائل وقد تفاقم قصور القلب.','Cause fluid retention and may worsen heart failure.'),R(['ndhp'],'a','قد يضعف انقباض القلب.','May weaken heart contraction.')]},
+ {k:'qt',g:'heart',ic:'💓',n:['اضطراب نظم القلب / QT','Heart rhythm / long QT'],r:[R(['qt'],'a','يطيل فترة QT وقد يسبب اضطراب نظم خطيراً.','Prolongs QT and may cause dangerous arrhythmia.')]},
+ {k:'bleed',g:'heart',ic:'🩹',n:['آخذ مميّع دم / نزيف','On a blood thinner / bleeding disorder'],r:[R(['nsaid','asa'],'a','يزيد خطر النزيف.','Increases bleeding risk.'),R(['ssri'],'m','قد يزيد قابلية النزيف.','May increase bleeding tendency.')]},
+ {k:'dm',g:'endo',ic:'🍬',n:['سكري','Diabetes'],r:[R(['cs'],'m','الكورتيزون يرفع سكر الدم؛ راقب السكر.','Corticosteroids raise blood sugar; monitor it.'),R(['fq'],'m','الكينولونات قد تسبب ارتفاع أو هبوط السكر.','Quinolones may cause high or low blood sugar.')]},
+ {k:'hyper',g:'endo',ic:'🦋',n:['نشاط زائد بالغدة الدرقية','Overactive thyroid'],r:[R(['decon'],'m','مضادات الاحتقان قد تزيد الخفقان والتوتر.','Decongestants may worsen palpitations and nervousness.'),R(['amio'],'m','الأميودارون يؤثر على الغدة الدرقية.','Amiodarone affects thyroid function.')]},
+ {k:'hypo',g:'endo',ic:'🦋',n:['خمول بالغدة الدرقية','Underactive thyroid'],r:[R(['amio','lith'],'m','قد يزيد خمول الغدة الدرقية؛ يلزم متابعة التحاليل.','May worsen an underactive thyroid; thyroid tests needed.')]},
+ {k:'gout',g:'endo',ic:'🦶',n:['نقرس','Gout'],r:[R(['diur','asa'],'m','قد يرفع حمض اليوريك ويثير نوبة نقرس.','May raise uric acid and trigger gout.')]},
+ {k:'osteo',g:'endo',ic:'🦴',n:['هشاشة عظام','Osteoporosis'],r:[R(['cs'],'m','الكورتيزون لفترة طويلة يضعف العظام.','Long-term corticosteroids weaken bones.'),R(['ppi'],'m','أدوية الحموضة (PPI) لفترة طويلة قد تزيد خطر الكسور.','Long-term PPIs may raise fracture risk.')]},
+ {k:'ulcer',g:'gut',ic:'🔥',n:['قرحة / نزيف معدة','Stomach ulcer / GI bleeding'],r:[R(['nsaid','asa'],'a','يزيد خطر نزيف المعدة وتفاقم القرحة.','Raises the risk of bleeding and ulcer worsening.'),R(['cs'],'m','الكورتيزون قد يهيّج المعدة.','Corticosteroids may irritate the stomach.')]},
+ {k:'gerd',g:'gut',ic:'🌶️',n:['حموضة وارتجاع','Acid reflux'],r:[R(['nsaid','asa'],'m','قد يزيد الحموضة وتهيّج المعدة.','May worsen heartburn and irritate the stomach.'),R(['bisph','tetra'],'m','قد يهيّج المريء؛ يؤخذ مع كوب ماء كامل وبدون استلقاء.','May irritate the oesophagus; take with a full glass of water and stay upright.')]},
+ {k:'liver',g:'gut',ic:'🟤',n:['مرض الكبد','Liver disease'],r:[R(['statin',['methotrexate','ketoconazole','valpro']],'a','يُتجنب في مرض الكبد النشط إلا بإشراف الطبيب.','Avoid in active liver disease unless supervised.'),R([['paracetamol'],'nsaid'],'m','قد تلزم جرعة أقل؛ استشر الطبيب.','A lower dose may be needed; ask your doctor.')]},
+ {k:'ckd',g:'gut',ic:'🫘',n:['مرض الكلى','Kidney disease'],r:[R(['nsaid','amg',['nitrofurantoin']],'a','قد يضر الكلى أو يتراكم في الجسم.','May harm the kidneys or accumulate.'),R([['metformin','gabapentin','pregabalin','allopurinol']],'m','قد تحتاج الجرعة تعديلاً حسب وظائف الكلى.','Dose may need adjusting to kidney function.')]},
+ {k:'asthma',g:'neuro',ic:'🫁',n:['ربو','Asthma'],r:[R(['nsbb'],'c','حاصرات بيتا غير الانتقائية (حتى قطرات العين) قد تسبب تضيقاً شديداً في القصبات.','Non-selective beta-blockers (even eye drops) can cause severe bronchospasm.',1),R(['sbb'],'m','حاصرات بيتا الانتقائية تُستعمل بحذر وبإشراف الطبيب.','Selective beta-blockers only with caution and medical advice.'),R(['nsaid','asa'],'m','قد تثير نوبة عند من لديه ربو حساس للأسبرين.','May trigger attacks in aspirin-sensitive asthma.')]},
+ {k:'copd',g:'neuro',ic:'🚬',n:['انسداد رئوي مزمن (COPD)','COPD'],r:[R(['nsbb'],'a','قد يسبب تضيق القصبات.','May cause bronchospasm.'),R(['benzo','opioid'],'m','قد يضعف التنفس.','May depress breathing.')]},
+ {k:'osa',g:'neuro',ic:'😴',n:['انقطاع النفس أثناء النوم','Sleep apnoea'],r:[R(['benzo','opioid'],'a','المنوّمات والأفيونات قد تزيد انقطاع النفس أثناء النوم.','Sedatives and opioids can worsen sleep apnoea.')]},
+ {k:'epi',g:'neuro',ic:'⚡',n:['صرع','Epilepsy'],r:[R(['seiz'],'a','قد يخفض عتبة التشنج.','May lower the seizure threshold.'),R(['fq'],'m','الكينولونات قد تزيد خطر التشنج.','Quinolones may increase seizure risk.')]},
+ {k:'park',g:'neuro',ic:'🖐️',n:['باركنسون (الرعاش)','Parkinson’s disease'],r:[R(['dopant'],'a','قد يزيد أعراض الباركنسون (الرجفة والتيبّس).','May worsen Parkinson’s symptoms (tremor, stiffness).')]},
+ {k:'mg',g:'neuro',ic:'💪',n:['الوهن العضلي','Myasthenia gravis'],r:[R(['fq','amg'],'a','قد يفاقم ضعف العضلات (تحذير FDA).','May worsen muscle weakness (FDA warning).'),R(['macro','nsbb','sbb'],'m','قد يفاقم الأعراض؛ استشر الطبيب.','May worsen symptoms; ask your doctor.')]},
+ {k:'glauc',g:'neuro',ic:'👁️',n:['زرق (جلوكوما)','Glaucoma'],r:[R(['achol',['topiramate']],'a','قد يرفع ضغط العين، خاصة الزرق مغلق الزاوية.','May raise eye pressure, especially angle-closure glaucoma.'),R(['decon'],'m','قد يرفع ضغط العين.','May raise eye pressure.')]},
+ {k:'dep',g:'mind',ic:'🌧️',n:['اكتئاب','Depression'],r:[R(['neuropsy'],'m','قد يسبب تغيّرات بالمزاج أو يزيد الاكتئاب؛ راقب نفسك وبلّغ الطبيب.','May cause mood changes or worsen depression; tell your doctor about any change.')]},
+ {k:'bip',g:'mind',ic:'🎭',n:['اضطراب ثنائي القطب','Bipolar disorder'],r:[R(['antidep'],'m','مضادات الاكتئاب وحدها قد تثير نوبة هوس؛ فقط بإشراف الطبيب.','Antidepressants alone may trigger mania; only under medical supervision.'),R(['cs'],'m','الكورتيزون قد يغيّر المزاج.','Corticosteroids may affect mood.')]},
+ {k:'alc',g:'mind',ic:'🍺',n:['أشرب كحول بانتظام','Regular alcohol use'],r:[R(['metro'],'c','ممنوع مع الكحول (غثيان وتقيؤ وخفقان شديد) وحتى 3 أيام بعده.','Do not combine with alcohol (severe nausea, vomiting, palpitations), and for 3 days after.'),R(['benzo','opioid'],'a','مع الكحول قد يسبب نعاس شديد وضعف بالتنفس.','With alcohol may cause heavy sedation and breathing problems.'),R(['para','gabap'],'m','انتبه للجرعة؛ الكحول يزيد الضرر أو النعاس.','Watch the dose; alcohol increases harm or drowsiness.')]},
+ {k:'g6pd',g:'other',ic:'🧬',n:['نقص G6PD (الفول)','G6PD deficiency (favism)'],r:[R(['g6pd'],'a','قد يسبب تكسّر كريات الدم الحمراء لمرضى نقص G6PD.','May cause haemolysis in G6PD deficiency.')]},
+ {k:'bph',g:'other',ic:'🚹',n:['تضخم البروستاتا','Enlarged prostate'],r:[R(['achol','decon'],'m','قد يسبب صعوبة أو احتباس البول.','May cause difficulty or retention of urine.')]},
+ {k:'psor',g:'other',ic:'🧴',n:['صدفية','Psoriasis'],r:[R(['lith','nsbb','sbb',['hydroxychloroquine','chloroquine']],'m','قد يزيد الصدفية سوءاً.','May make psoriasis worse.')]}
 ];
 const ALG=[
- {n:['بنسلين','Penicillin'],al:['penicillin','بنسلين','بنسيلين','amoxicillin','اموكسيسيلين','augmentin','اوغمنتين','ampicillin','امبيسيلين'],c:['pen'],x:{c:['ceph'],ar:'تفاعل متصالب محتمل (غير شائع) مع السيفالوسبورينات.',en:'Possible (uncommon) cross-reactivity with cephalosporins.'}},
- {n:['سيفالوسبورين','Cephalosporins'],al:['cephalosporin','سيفالوسبورين'],c:['ceph']},
+ {n:['بنسلين','Penicillin'],al:['penicillin','بنسلين','بنسيلين','amoxicillin','اموكسيسيلين','augmentin','اوغمنتين','ampicillin','امبيسيلين','flucloxacillin'],c:['pen'],x:{c:['ceph','carbap'],ar:'تفاعل متصالب محتمل (غير شائع) مع السيفالوسبورينات أو الكاربابينيم.',en:'Possible (uncommon) cross-reactivity with cephalosporins or carbapenems.'}},
+ {n:['سيفالوسبورين','Cephalosporins'],al:['cephalosporin','سيفالوسبورين','ceftriaxone','روسيفين','cefuroxime','zinnat','زينات','cefixime','سيفكسيم','cephalexin','keflex'],c:['ceph']},
  {n:['سلفا','Sulfa drugs'],al:['sulfa','sulpha','سلفا','sulfonamide','septrin','سبترين','bactrim'],c:['sulfa']},
- {n:['أسبرين ومسكنات NSAIDs','Aspirin & NSAIDs'],al:['nsaid','aspirin','اسبرين','ibuprofen','ايبوبروفين','بروفين','brufen','diclofenac','ديكلوفيناك','فولتارين','voltaren'],c:['nsaid','asa']},
+ {n:['أسبرين ومسكنات NSAIDs','Aspirin & NSAIDs'],al:['nsaid','aspirin','اسبرين','ibuprofen','ايبوبروفين','بروفين','brufen','diclofenac','ديكلوفيناك','فولتارين','voltaren','naproxen','celecoxib','ketoprofen'],c:['nsaid','asa']},
+ {n:['باراسيتامول','Paracetamol'],al:['paracetamol','acetaminophen','باراسيتامول','بانادول','panadol','revanin','ريفانين'],c:['para']},
  {n:['كودين والأفيونات','Codeine & opioids'],al:['codeine','كودين','opioid','افيون','tramadol','ترامادول','morphine','مورفين'],c:['opioid']},
  {n:['ماكروليدات (أزيثرومايسين)','Macrolides (azithromycin)'],al:['macrolide','azithromycin','ازيثرومايسين','زيثرومكس','zithromax','clarithromycin','كلاريثرومايسين','klacid','erythromycin'],c:['macro']},
- {n:['كينولونات (سيبروفلوكساسين)','Quinolones (ciprofloxacin)'],al:['quinolone','كينولون','ciprofloxacin','سيبرو','levofloxacin','ليفوفلوكساسين'],c:['fq']},
- {n:['تتراسايكلين','Tetracyclines'],al:['tetracycline','تتراسايكلين','doxycycline','دوكسي'],c:['tetra']}
+ {n:['كينولونات (سيبروفلوكساسين)','Quinolones (ciprofloxacin)'],al:['quinolone','كينولون','ciprofloxacin','سيبرو','levofloxacin','ليفوفلوكساسين','tavanic'],c:['fq']},
+ {n:['تتراسايكلين','Tetracyclines'],al:['tetracycline','تتراسايكلين','doxycycline','دوكسي','minocycline'],c:['tetra']},
+ {n:['مترونيدازول (فلاجيل)','Metronidazole (Flagyl)'],al:['metronidazole','مترونيدازول','flagyl','فلاجيل','tinidazole','ornidazole'],c:['metro']},
+ {n:['كليندامايسين','Clindamycin'],al:['clindamycin','كليندامايسين','dalacin','دالاسين','lincomycin'],c:['linc']},
+ {n:['مخدر موضعي (ليدوكايين)','Local anaesthetics (lidocaine)'],al:['lidocaine','ليدوكايين','ليدوكائين','xylocaine','زيلوكايين','benzocaine','بنزوكايين','بنج موضعي','بنج الاسنان'],c:['lido']},
+ {n:['أدوية الصرع (كاربامازيبين / لاموتريجين)','Anticonvulsants (carbamazepine / lamotrigine)'],al:['carbamazepine','كاربامازيبين','tegretol','تجريتول','lamotrigine','لاموتريجين','lamictal','phenytoin','فينيتوين','oxcarbazepine','trileptal'],c:['aed']},
+ {n:['أدوية الضغط ACE (تورّم الوجه)','ACE inhibitors (swelling)'],al:['ace inhibitor','captopril','كابتوبريل','enalapril','اينالابريل','lisinopril','ramipril','راميبريل','perindopril'],c:['acei'],x:{c:['arb'],ar:'نادراً ما يتكرر التورّم مع أدوية الضغط من نوع ARB؛ استشر الطبيب.',en:'Swelling can rarely recur with ARBs; ask your doctor.'}},
+ {n:['اليود / البيتادين','Iodine / Betadine'],al:['iodine','يود','povidone','betadine','بيتادين'],c:['iod']},
+ {n:['كلورهيكسيدين','Chlorhexidine'],al:['chlorhexidine','كلورهيكسيدين','hexidine','corsodyl'],c:['chx']}
 ];
 ALG.forEach(a=>a.al=a.al.concat(a.n).map(N));
 /* ---------- أدوات المطابقة ---------- */
@@ -11539,24 +11613,24 @@ function check(m,list=HP.meds,skipSelf){
     let hit=[];cls.forEach(a=>{hit=hit.concat(hits(h,exp(a.c)))});
     const direct=q.length>=3&&((' '+nm+' '+h).includes(q)||(ALIAS[q]&&(' '+nm+' '+h).includes(ALIAS[q])));
     const fm=!cls.length&&findMed(e);const viaMed=fm&&fm.id!==m.id?actKeys(fm.active).filter(k=>mk.includes(k)):[];
-    if(hit.length||direct||viaMed.length){out.push({s:'al',t:LL('سجّلت حساسية من «'+e+'»','You recorded an allergy to “'+e+'”'),d:LL('قد يحتوي هذا الدواء عليها أو على مادة من نفس العائلة','This medicine may contain it or a related substance')+(hit.length||viaMed.length?': '+[...new Set(hit.concat(viaMed))].join('، '):'')+'. '+LL('لا تستعمله قبل مراجعة الطبيب أو الصيدلاني.','Do not use it before checking with your doctor or pharmacist.')});return}
-    cls.forEach(a=>{if(a.x){const xh=hits(h,exp(a.x.c));if(xh.length)out.push({s:'m',t:LL('حساسية «'+e+'»','Allergy “'+e+'”'),d:LL(a.x.ar,a.x.en)+' ('+xh.join('، ')+')'})}});
+    if(hit.length||direct||viaMed.length){out.push({k:'al',who:e,ing:[...new Set(hit.concat(viaMed))],s:'al',t:LL('سجّلت حساسية من «'+e+'»','You recorded an allergy to “'+e+'”'),d:LL('قد يحتوي هذا الدواء عليها أو على مادة من نفس العائلة','This medicine may contain it or a related substance')+(hit.length||viaMed.length?': '+[...new Set(hit.concat(viaMed))].join('، '):'')+'. '+LL('لا تستعمله قبل مراجعة الطبيب أو الصيدلاني.','Do not use it before checking with your doctor or pharmacist.')});return}
+    cls.forEach(a=>{if(a.x){const xh=hits(h,exp(a.x.c));if(xh.length)out.push({k:'alx',who:e,ing:xh,s:'m',t:LL('حساسية «'+e+'»','Allergy “'+e+'”'),d:LL(a.x.ar,a.x.en)+' ('+xh.join('، ')+')'})}});
   });
   /* تداخلات مع أدويتي */
   if(!IXI)ixIndex();
   const ingM=top?[]:ingsOf(m);
   list.forEach(p=>{if(skipSelf&&p===skipSelf)return;
     const pm={name:p.n,active:p.a||''};
-    if(p.id&&p.id===m.id||N(p.n)===nm){if(!skipSelf)out.push({s:'i',t:LL('هذا الدواء ضمن أدويتك الحالية','This medicine is already in your list'),d:''});return}
+    if(p.id&&p.id===m.id||N(p.n)===nm){if(!skipSelf)out.push({k:'self',s:'i',t:LL('هذا الدواء ضمن أدويتك الحالية','This medicine is already in your list'),d:''});return}
     if(!isTop(pm)){const ph=hayOf(pm)+' '+N(p.n)+' ',seen=new Set();
       ingM.forEach(k=>(IXI.get(k)||[]).forEach(({p:q,i})=>{if(seen.has(i)||!ph.includes(q))return;seen.add(i);const r=RULES[i];
-        out.push({s:r.s,t:LL('تداخل مع دوائك «'+p.n+'»','Interaction with your medicine “'+p.n+'”')+' ('+k+' · '+q+')',d:LL(r.ar,r.en),src:r.src})}));
+        out.push({k:'ix',who:p.n,ing:[k],s:r.s,t:LL('تداخل مع دوائك «'+p.n+'»','Interaction with your medicine “'+p.n+'”')+' ('+k+' · '+q+')',d:LL(r.ar,r.en),src:r.src})}));
       const dup=actKeys(p.a).filter(k=>mk.includes(k));
-      if(dup.length&&!top)out.push({s:'m',t:LL('نفس المادة الفعالة موجودة في «'+p.n+'»','Same active ingredient as “'+p.n+'”'),d:LL('يحتوي كلاهما على ','Both contain ')+dup.join('، ')+LL('. أخذهما معاً قد يتجاوز الجرعة المسموحة.','. Taking both may exceed the safe dose.')})}
+      if(dup.length&&!top)out.push({k:'dup',who:p.n,ing:dup,s:'m',t:LL('نفس المادة الفعالة موجودة في «'+p.n+'»','Same active ingredient as “'+p.n+'”'),d:LL('يحتوي كلاهما على ','Both contain ')+dup.join('، ')+LL('. أخذهما معاً قد يتجاوز الجرعة المسموحة.','. Taking both may exceed the safe dose.')})}
   });
   /* أمراضي وحالاتي */
   HP.cond.forEach(k=>{const c=COND.find(x=>x.k===k);if(!c)return;
-    c.r.forEach(r=>{if(top&&!r.top)return;const hh=hits(h,exp(r.c));if(hh.length)out.push({s:r.s,t:LL('مع حالتك: '+c.n[0],'With your condition: '+c.n[1])+' ('+hh.join('، ')+')',d:LL(r.ar,r.en)})})});
+    c.r.forEach(r=>{if(top&&!r.top)return;const hh=hits(h,exp(r.c));if(hh.length)out.push({k:'cond',who:LL(c.n[0],c.n[1]),ic:c.ic,ing:hh,s:r.s,t:LL('مع حالتك: '+c.n[0],'With your condition: '+c.n[1])+' ('+hh.join('، ')+')',d:LL(r.ar,r.en)})})});
   return out.sort((a,b)=>ORD[a.s]-ORD[b.s]);
 }
 const wHTML=w=>`<div class="hp-w ${w.s}"><b class="hp-l">${LL(AL[w.s][0],AL[w.s][1])}</b><span class="hp-t" dir="auto">${esc(w.t)}</span>${w.d?`<br><span dir="auto">${esc(w.d)}</span>`:''}${w.src?`<small>${esc(w.src)}</small>`:''}</div>`;
@@ -11668,29 +11742,48 @@ function renderProfile(){
     ${items(HP.meds,'meds','')||`<p class="pf-empty">${LL('اكتب اسم الدواء واختاره من القائمة.','Type the medicine name and pick it from the list.')}</p>`}
     <div class="hp-add"><input id="hpMdI" type="text" maxlength="80" autocomplete="off" placeholder="${LL('اسم الدواء','Medicine name')}"><button class="pf-b" type="button" data-hpadd="meds">${LL('إضافة','Add')}</button><div class="hp-sg hidden" id="hpSg" role="listbox"></div></div></section>
   <section class="pf-sec" id="pfAl"><h2>⚠️ ${LL('عندي حساسية من','I am allergic to')}${HP.al.length?` <small>${HP.al.length}</small>`:''}</h2>
-    ${items(HP.al,'al',' al')}
-    <div class="hp-add"><input id="hpAlI" type="text" maxlength="60" placeholder="${LL('مثلاً: بنسلين','e.g. penicillin')}"><button class="pf-b" type="button" data-hpadd="al">${LL('إضافة','Add')}</button></div>
-    <details class="pf-more"><summary>${LL('اختيارات سريعة','Quick picks')}</summary><div class="hp-qk">${alQ}</div></details></section>
-  <section class="pf-sec" id="pfCond"><h2>🩺 ${LL('عندي','I have')}${HP.cond.length?` <small>${HP.cond.length}</small>`:''}</h2>
-    <p class="pf-empty">${LL('اضغط على اللي عندك.','Tap what applies to you.')}</p>
-    <div class="pf-chips">${COND.map(c=>`<button type="button" class="hp-ch" data-hpcond="${c.k}" aria-pressed="${HP.cond.includes(c.k)}">${esc(LL(c.n[0],c.n[1]))}</button>`).join('')}</div></section>
+    <p class="pf-empty">${LL('اضغط على أي شي عندك حساسية منه، بيصير عليه ✓','Tap anything you are allergic to — it gets a ✓')}</p>
+    <div class="pf-chips">${alQ}</div>
+    ${(()=>{const fam=new Set(ALG.flatMap(a=>a.n.map(N)));const cu=HP.al.map((x,i)=>[x,i]).filter(([x])=>!fam.has(N(x)));return cu.length?`<p class="pf-gh">${LL('حساسيات ثانية أضفتها:','Other allergies you added:')}</p><div class="hp-items">${cu.map(([x,i])=>`<span class="hp-it al"><span dir="auto">${esc(x)}</span><button type="button" data-hpdel="al:${i}" aria-label="${LL('حذف','Delete')}">×</button></span>`).join('')}</div>`:''})()}
+    <p class="pf-gh">${LL('حساسية من شي مش موجود فوق؟','Allergic to something not listed?')}</p>
+    <div class="hp-add"><input id="hpAlI" type="text" maxlength="60" placeholder="${LL('اكتب اسم الدواء أو المادة','Type the medicine or substance')}"><button class="pf-b" type="button" data-hpadd="al">+ ${LL('إضافة','Add')}</button></div></section>
+  <section class="pf-sec" id="pfCond"><h2>🩺 ${LL('أمراضي وحالتي','My conditions')}${HP.cond.length?` <small>${HP.cond.length}</small>`:''}</h2>
+    <p class="pf-empty">${LL('اضغط على اللي عندك، بيصير عليه ✓ وبننبّهك على أي دواء ما بناسبه.','Tap what you have — it gets a ✓ and we warn you about medicines that do not suit it.')}</p>
+    ${CG.map(([g,gn])=>{const cs=COND.filter(c=>c.g===g);return cs.length?`<p class="pf-gh">${LL(gn[0],gn[1])}</p><div class="pf-chips">${cs.map(c=>`<button type="button" class="hp-ch" data-hpcond="${c.k}" aria-pressed="${HP.cond.includes(c.k)}"><span aria-hidden="true">${c.ic}</span> ${esc(LL(c.n[0],c.n[1]))}</button>`).join('')}</div>`:''}).join('')}</section>
   ${HP.meds.length?`<section class="pf-sec" id="pfRev"><h2>🛡️ ${LL('فحص أدويتي','Medicines check')}</h2>${rv.length?rv.map(wHTML).join(''):`<p class="pf-ok">✅ ${LL('ما طلع أي تنبيه.','No alerts found.')}</p>`}${fine()}</section>`:''}
   ${HP.al.length+HP.meds.length+HP.cond.length?`<div class="hp-foot"><button class="pf-link danger" type="button" data-hpclr>${LL('مسح كل الملف','Clear everything')}</button></div>`:''}`;
   if(ae&&$('#'+ae,el))$('#'+ae,el).focus();
 }
 window.jpProfileMode=m=>{try{localStorage.setItem('jp_pmode',m==='ph'?'ph':'me')}catch(_){}if(location.hash==='#profile')renderProfile();else location.hash='profile'};
 /* لوحة صفحة الدواء + شارات نتائج البحث */
+/* ملخص بسيط: شو المشكلة بهالدواء بالنسبة إلك */
+function summ(w){w=w.filter(x=>x.s!=='i');if(!w.length)return null;
+  const red=w.some(x=>x.s==='al'||x.s==='c'||x.s==='a');const by=k=>w.filter(x=>x.k===k);
+  const U=a=>[...new Set(a)];const lines=[];
+  const al=by('al');if(al.length){const ing=U(al.flatMap(x=>x.ing||[]));lines.push({c:'al',t:(ing.length?LL('يحتوي على ','Contains ')+ing.join('، ')+' — ':'')+LL('وعندك حساسية من ','and you are allergic to ')+U(al.map(x=>'«'+x.who+'»')).join(LL(' و',' & '))})}
+  const cd=by('cond');if(cd.length)lines.push({c:'cond',t:LL('يتعارض مع: ','Conflicts with: ')+U(cd.map(x=>x.who)).join('، '),ing:U(cd.flatMap(x=>x.ing||[]))});
+  const ix=by('ix');if(ix.length)lines.push({c:'ix',t:LL('يتداخل مع دوائك: ','Interacts with your medicine: ')+U(ix.map(x=>'«'+x.who+'»')).join('، ')});
+  const dp=by('dup');if(dp.length)lines.push({c:'dup',t:LL('نفس المادة الموجودة بدوائك: ','Same ingredient as your medicine: ')+U(dp.map(x=>'«'+x.who+'»')).join('، ')});
+  const ax=by('alx');if(ax.length)lines.push({c:'alx',t:LL('قريب من دواء عندك حساسية منه: ','Related to your allergy: ')+U(ax.map(x=>'«'+x.who+'»')).join('، ')});
+  return {red,lines}}
+const IC2={al:'🚫',cond:'⚠️',ix:'💊',dup:'💊',alx:'⚠️'};
+const sumHTML=(S,big)=>`<div class="hp-rbx ${S.red?'red':'org'}${big?' big':''}"><b>${S.red?LL('⛔ هذا الدواء لا يناسبك','⛔ Not suitable for you'):LL('⚠️ انتبه قبل ما تستعمله','⚠️ Be careful with this one')}</b>${S.lines.map(l=>`<span dir="auto">${IC2[l.c]} ${esc(l.t)}${l.ing&&l.ing.length?` <small dir="ltr">(${esc(l.ing.join(', '))})</small>`:''}</span>`).join('')}</div>`;
 function panel(m){
   const any=HP.al.length+HP.meds.length+HP.cond.length;
-  if(!any)return `<section class="hp-panel"><div class="hp-cta"><span>🛡️ ${LL('أضف حساسيتك وأدويتك وأمراضك لنحذّرك تلقائياً من أي خطر.','Add your allergies, medicines and conditions to get automatic safety alerts.')}</span><button class="btn sm" type="button" data-go="profile">${LL('ملفي الصحي','My profile')}</button></div></section>`;
-  const w=check(m);
-  return `<section class="hp-panel"><div class="hp-ph"><b>🛡️ ${LL('فحص الدواء مع ملفك الصحي','Checked against your health profile')}</b><a href="#profile" data-go="profile">${LL('تعديل الملف','Edit profile')}</a></div>${w.length?w.map(wHTML).join(''):`<p class="hp-okp">✅ ${LL('لم تظهر تنبيهات في الفحص المحدود؛ راجع الصيدلي للتأكد.','No alerts in this limited check; confirm with a pharmacist.')}</p>`}${fine()}</section>`;
+  if(!any)return `<section class="hp-panel"><div class="hp-cta"><span>🛡️ ${LL('ضيف أمراضك وحساسيتك عشان ننبّهك إذا الدواء ما بناسبك.','Add your conditions and allergies so we can warn you if a medicine is not right for you.')}</span><button class="btn sm" type="button" data-go="profile">${LL('ضيف الآن','Add now')}</button></div></section>`;
+  const w=check(m),S=summ(w);
+  if(!S)return `<section class="hp-panel ok"><p class="hp-okp">✅ ${LL('ما لقينا تعارض مع ملفك (حساسيتك وأمراضك وأدويتك).','No conflict found with your profile (allergies, conditions, medicines).')}</p>${w.filter(x=>x.s==='i').map(wHTML).join('')}<a class="hp-edit" href="#profile" data-go="profile">${LL('تعديل ملفي','Edit my profile')}</a></section>`;
+  return `<section class="hp-panel ${S.red?'red':'org'}">${sumHTML(S,1)}<details class="hp-more"><summary>${LL('ليش؟ شوف التفاصيل','Why? See details')}</summary>${w.map(wHTML).join('')}${fine()}</details><a class="hp-edit" href="#profile" data-go="profile">${LL('تعديل ملفي','Edit my profile')}</a></section>`;
 }
 function medPanel(){const h=location.hash;if(!h.startsWith('#med='))return;const box=$('#med'),m=medicineById.get(decodeURIComponent(h.slice(5)))||medicineById.get(h.slice(5));if(!box||!m||!ready)return;
   $$('.hp-panel',box).forEach(x=>x.remove());$$(':scope>.al',box).forEach(x=>x.remove());
   const b=$('.pm-back',box);b?b.insertAdjacentHTML('afterend',panel(m)):box.insertAdjacentHTML('afterbegin',panel(m))}
-function badges(){if(!(HP.al.length+HP.meds.length+HP.cond.length))return;$$('#res .res').forEach(a=>{if($('.hp-bd',a))return;const l=$('[data-med]',a),m=l&&medicineById.get(l.dataset.med);if(!m)return;const w=check(m).filter(x=>x.s!=='i');if(!w.length)return;const s=w[0].s,rb=$('.rb',a)||a;
-  rb.insertAdjacentHTML('afterbegin',`<span class="hp-bd ${s}">⚠️ ${s==='al'?LL('حساسية لديك','Your allergy'):s==='m'?LL('انتبه — ملفك الصحي','Caution — your profile'):LL('خطر على ملفك الصحي','Risk for your profile')}</span><br>`)})}
+function badgeOne(a){$$('.hp-rbx,.hp-bd',a).forEach(x=>x.remove());a.classList.remove('hp-risk','hp-care');
+  const l=$('[data-med]',a),m=l&&medicineById.get(l.dataset.med);if(!m)return;const S=summ(check(m));if(!S)return;
+  a.classList.add(S.red?'hp-risk':'hp-care');const rb=$('.rb',a)||a;rb.insertAdjacentHTML('afterbegin',sumHTML(S))}
+function badges(){const any=HP.al.length+HP.meds.length+HP.cond.length;$$('#res .res').forEach(a=>{if(!any){$$('.hp-rbx,.hp-bd',a).forEach(x=>x.remove());a.classList.remove('hp-risk','hp-care');return}badgeOne(a)})}
+(()=>{const r=document.getElementById('res');if(!r)return;let t;new MutationObserver(ms=>{if(!(HP.al.length+HP.meds.length+HP.cond.length))return;if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.classList.contains('res')||n.querySelector?.('.res')))))
+  {clearTimeout(t);t=setTimeout(()=>$$('#res .res').forEach(a=>{if(!a.classList.contains('hp-risk')&&!a.classList.contains('hp-care')&&!a.dataset.hpok){badgeOne(a);if(!a.classList.contains('hp-risk')&&!a.classList.contains('hp-care'))a.dataset.hpok=1}}),30)}}).observe(r,{childList:true,subtree:true})})();
 function toolCard(){const pl=$('#tools #pl');const card=pl&&pl.closest('.tool');if(!card)return;
   card.innerHTML=`<h2>🩺 ${LL('ملفي الصحي','My health profile')}</h2><p class="mut"><small>${LL('سجّل حساسيتك وأدويتك وأمراضك مرة واحدة، وسيحذرك التطبيق تلقائياً عند البحث عن أي دواء.','Record your allergies, medicines and conditions once; the app warns you automatically on every medicine.')}</small></p><button class="btn" type="button" data-go="profile">${LL('فتح ملفي الصحي','Open my profile')}</button><ul id="pl" hidden></ul>`}
 function navLabels(){$$('[data-hpnav]').forEach(e=>e.textContent=LL('الرئيسية','Home'));$$('[data-hpnavp]').forEach(e=>e.textContent=LL('ملفي الصحي','My health profile'))}
@@ -12317,7 +12410,7 @@ function stopConv(){C.convStop?.();C.convStop=null;C.convId=null}
 function stopAll(){stopConv();stopList();C.on=false}
 
 function shell(){const el=page();if(!el)return null;
-  if(!el.querySelector('.jc2')){el.innerHTML=`<div class="jc2"><aside class="jc2-side"><div class="jc2-top"><a href="#profile" class="jc2-back" data-go="profile" aria-label="${L('رجوع','Back')}">→</a><h1>${L('رسائلي','Messages')}</h1><button type="button" class="jc2-ib" data-jp-push title="${L('إشعارات الرسائل','Message notifications')}" aria-label="${L('تفعيل إشعارات الرسائل','Enable message notifications')}">🔔</button></div><div class="jc2-team hidden"></div><div class="jc2-flt hidden" role="tablist"></div><div class="jc2-list" aria-live="polite"></div></aside><section class="jc2-main"></section></div>`}
+  if(!el.querySelector('.jc2')){el.innerHTML=`<div class="jc2"><aside class="jc2-side"><div class="jc2-top"><a href="#profile" class="jc2-back" data-go="profile" aria-label="${L('رجوع','Back')}">→</a><h1>${L('رسائلي','Messages')}</h1><button type="button" class="jc2-ib" data-jp-push aria-label="${L('إشعارات الرسائل','Message notifications')}"></button></div><div class="jc2-pb hidden"></div><div class="jc2-team hidden"></div><div class="jc2-flt hidden" role="tablist"></div><div class="jc2-list" aria-live="polite"></div></aside><section class="jc2-main"></section></div>`}
   return el}
 
 function renderChats(){
@@ -12328,7 +12421,7 @@ function renderChats(){
   if(C.uid!==u.uid){stopAll();C.uid=u.uid;page().innerHTML=''}
   shell();C.on=true;fit();
   if(!C.listStop)startList();
-  drawTeam();drawList();
+  drawTeam();drawPushBar();drawList();
   const id=hashConv();
   el.querySelector('.jc2').classList.toggle('conv',!!id);
   if(id){if(C.convId!==id)openConv(id)}else{stopConv();emptyMain()}
@@ -12441,7 +12534,7 @@ function dash(u){const p=PS.pharm||PS.app||{},m=PS.members||[];
   return `<div class="rg-me"><span class="rg-big sm" aria-hidden="true">🏪</span><div><h2 dir="auto">${E(p.name||'')}</h2><p><span class="rg-badge">✓ ${L('معتمدة','Verified')}</span> <span dir="auto">${E(p.area||'')}</span></p></div></div>
   <a class="jc2-btn wide" href="#chats" data-go="chats">💬 ${L('رسائل الصيدلية','Pharmacy messages')}</a>
   <div class="pf-list">
-    <button type="button" class="pf-row" data-jp-push><span class="pf-ri" aria-hidden="true">🔔</span><span class="pf-rt">${L('نبّهني لما توصل رسالة','Notify me of new messages')}</span><span class="pf-chev" aria-hidden="true">‹</span></button>
+    ${pushRow()}
   </div>
   <details class="rg-box"><summary>👥 ${L('الموظفين','Staff')} <small>${m.length}</small></summary>
     <p class="pf-empty">${L('الموظف بيفتح «صيدليتي» بجواله، بينسخ رقم حسابه وبيبعتلك إياه. الصقه هون:','Your staff opens “My pharmacy”, copies their account number and sends it to you. Paste it here:')}</p>
@@ -12531,8 +12624,37 @@ async function approvals(){const u=user();if(!admin(u))throw Error('Admin only')
     for(const [k,status] of [['yes','approved'],['no','rejected']])b.querySelector(`[data-k=${k}]`).onclick=run(async()=>{const batch=f.writeBatch(d);batch.update(x.ref,{status});if(k==='yes')batch.set(f.doc(d,'pharmacies',x.id),{name:p.name,area:p.area,lat:p.lat,lng:p.lng,status});await batch.commit();b.remove();toast(status==='approved'?L('تم الاعتماد','Approved'):L('تم الرفض','Rejected'))});
     box.append(b)}}
 
+/* ---------- الإشعارات ---------- */
+const pst=()=>window.jpPushState?window.jpPushState():'unsupported';
+function pushRow(){const st=pst(),on=st==='on';
+  return `<button type="button" class="pf-row${on?'':' hot'}" data-jp-push><span class="pf-ri" aria-hidden="true">${on?'✅':st==='denied'?'🔕':'🔔'}</span><span class="pf-rt">${on?L('الإشعارات شغّالة','Notifications on'):st==='denied'?L('الإشعارات ممنوعة','Notifications blocked'):L('شغّل الإشعارات','Turn on notifications')}<small>${on?L('رح يوصلك إشعار مع كل رسالة','You get a notification for every message'):L('عشان ما يفوتك ولا سؤال','So you never miss a question')}</small></span><span class="pf-chev" aria-hidden="true">‹</span></button>`}
+function drawPushBar(){const el=page();if(!el)return;const bell=el.querySelector('.jc2-ib[data-jp-push]'),bar=el.querySelector('.jc2-pb'),st=pst();
+  if(bell){bell.textContent=st==='on'?'🔔':'🔕';bell.classList.toggle('on',st==='on');bell.title=st==='on'?L('الإشعارات شغّالة','Notifications on'):L('الإشعارات مطفية','Notifications off')}
+  if(!bar)return;const hide=st==='on'||st==='unsupported'||ls.get('jc_pb_x',0)>Date.now();bar.classList.toggle('hidden',hide);
+  if(!hide)bar.innerHTML=`<span>🔔 ${L('شغّل الإشعارات عشان يوصلك الرد فوراً','Turn on notifications to get replies instantly')}</span><button type="button" class="jc2-btn sm" data-jp-push>${L('شغّل','Turn on')}</button><button type="button" class="jc2-pbx" data-jc-pbx aria-label="${L('إخفاء','Hide')}">✕</button>`}
+window.jpPushUI=()=>{drawPushBar();const h=document.getElementById('jcPharm');if(h&&PS.app!==undefined&&cur())drawPharm(h)};
+const HELP={
+  ios:[L('الإشعارات على الآيفون','Notifications on iPhone'),`<ol class="jc2-steps"><li>${L('افتح الموقع من <b>Safari</b>','Open the site in <b>Safari</b>')}</li><li>${L('اضغط زر المشاركة <b>⬆️</b>','Tap the Share button <b>⬆️</b>')}</li><li>${L('اختر <b>«إضافة إلى الشاشة الرئيسية»</b>','Choose <b>“Add to Home Screen”</b>')}</li><li>${L('افتح JO Pharma من الأيقونة الجديدة، وارجع اضغط «شغّل الإشعارات»','Open JO Pharma from the new icon and tap “Turn on notifications”')}</li></ol><p class="pf-empty">${L('بدها آيفون عليه iOS 16.4 أو أحدث.','Requires iOS 16.4 or later.')}</p>`],
+  denied:[L('الإشعارات ممنوعة','Notifications are blocked'),`<p class="pf-empty">${L('المتصفح مانع الإشعارات لهالموقع. هيك بترجّعها:','Your browser blocks notifications for this site. To allow them:')}</p><ol class="jc2-steps"><li>${L('اضغط على <b>🔒</b> أو <b>ⓘ</b> جنب عنوان الموقع فوق','Tap <b>🔒</b> or <b>ⓘ</b> next to the address')}</li><li>${L('اختر <b>الإشعارات</b> ← <b>سماح</b>','Choose <b>Notifications</b> → <b>Allow</b>')}</li><li>${L('حدّث الصفحة واضغط «شغّل الإشعارات» كمان مرة','Reload and tap “Turn on notifications” again')}</li></ol>`],
+  unsupported:[L('الإشعارات مش مدعومة هون','Notifications not supported here'),`<p class="pf-empty">${L('هالمتصفح ما بدعم الإشعارات. افتح الموقع من <b>Chrome</b> على أندرويد أو الكمبيوتر، أو ثبّته على الآيفون.','This browser does not support notifications. Use <b>Chrome</b> on Android or desktop, or install it on iPhone.')}</p>`],
+  dismissed:[L('ما تفعّلت الإشعارات','Notifications not enabled'),`<p class="pf-empty">${L('لما يطلعلك سؤال المتصفح، اختار <b>«سماح»</b>.','When the browser asks, choose <b>“Allow”</b>.')}</p><button type="button" class="jc2-btn wide" data-jp-push>${L('جرّب كمان مرة','Try again')}</button>`]};
+function helpSheet(code){const h=HELP[code]||HELP.unsupported;openSheet(h[0],h[1])}
+async function pushClick(b){
+  if(!cur()){toast(L('سجّل دخول أول','Sign in first'));return signIn('in')}
+  const st=pst();
+  if(st==='on'){const el=openSheet(L('الإشعارات شغّالة ✅','Notifications are on ✅'),`<p class="pf-empty">${L('رح يوصلك إشعار على هالجهاز مع كل رسالة جديدة، حتى لو الموقع مسكّر.','This device gets a notification for every new message, even when the site is closed.')}</p><button type="button" class="jc2-btn wide" data-a="test">${L('جرّب إشعار','Send a test')}</button><button type="button" class="pf-link danger" data-a="off">${L('أطفي الإشعارات على هالجهاز','Turn off on this device')}</button>`);
+    el.querySelector('[data-a=test]').onclick=run(async()=>{await window.jpPushTest();toast(L('بعتنالك إشعار تجربة','Test sent'))});
+    el.querySelector('[data-a=off]').onclick=run(async()=>{await window.jpPushOff();closeSheet();toast(L('انطفت الإشعارات','Notifications off'))});return}
+  if(st!=='off')return helpSheet(st);
+  closeSheet();const old=b.disabled;b.disabled=true;
+  try{await window.jpEnablePush();toast(L('تمام ✅ رح يوصلك إشعار مع كل رسالة','Done ✅ you will be notified of every message'))}
+  catch(x){console.warn(x);x.code?helpSheet(x.code):openSheet(L('ما زبطت','Did not work'),`<p class="pf-empty">${E(x.message)}</p>`)}
+  finally{b.disabled=old;window.jpPushUI()}}
+
 /* ---------- الأحداث ---------- */
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let b;
+  if(b=t.closest('[data-jp-push]')){e.preventDefault();e.stopImmediatePropagation();pushClick(b);return}
+  if(t.closest('[data-jc-pbx]')){ls.set('jc_pb_x',Date.now()+3*864e5);drawPushBar();return}
   if(b=t.closest('[data-jc-drug]')){e.preventDefault();run(()=>nearby([b.dataset.jcDrug,b.dataset.jcStrength].filter(Boolean).join(' ')),x=>toast(x.message))();return}
   if(t.closest('[data-jc-find]')){e.preventDefault();location.hash='search';setTimeout(()=>{const q=document.getElementById('q');q&&q.focus()},120);toast(L('ابحث عن الدواء وافتحه، بعدين اضغط «اسأل صيدلية قريبة»','Find the medicine, open it, then tap “Ask a nearby pharmacy”'));return}
   if(t.closest('[data-jp1-pharmacy]')){e.preventDefault();window.jpProfileMode?.('ph');return}
@@ -12548,7 +12670,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
 const onRoute=()=>{const h=location.hash;if(h.startsWith('#chats'))setTimeout(renderChats,0);else if(C.on)stopAll()};
 addEventListener('hashchange',onRoute);
 addEventListener('load',onRoute);onRoute();
-window.jpConnectAuthChanged=()=>{closeSheet();stopAll();Object.assign(PS,{uid:null,app:undefined,pharm:undefined,members:null,t:0});setTimeout(()=>{if(location.hash.startsWith('#chats'))renderChats();const h=document.getElementById('jcPharm');if(h)window.jcPharm(h)},50)};
+let lastUid;window.jpConnectAuthChanged=()=>{const nu=cur()?.uid||null;if(nu===lastUid)return;lastUid=nu;setTimeout(()=>window.jpPushSilent?.(),2500);closeSheet();stopAll();Object.assign(PS,{uid:null,app:undefined,pharm:undefined,members:null,t:0});setTimeout(()=>{if(location.hash.startsWith('#chats'))renderChats();const h=document.getElementById('jcPharm');if(h)window.jcPharm(h)},50)};
 new MutationObserver(()=>{if(location.hash.startsWith('#chats')){stopAll();const p=page();if(p)p.innerHTML='';C.uid=null;renderChats()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 
@@ -12668,8 +12790,72 @@ new MutationObserver(()=>{if(built)paintStatic()}).observe(document.documentElem
 </script>
 <script id="jp-phase1-js">(()=>{const ar=()=>document.documentElement.lang!=='en';function labels(){document.querySelectorAll('[data-jp1-ar]').forEach(e=>e.textContent=ar()?e.dataset.jp1Ar:e.dataset.jp1En);const b=document.querySelector('.bn [data-go="tools"]');if(b&&location.hash==='#reminders')b.setAttribute('aria-current','page')}document.addEventListener('click',e=>{const b=e.target.closest('[data-jp1-jump],[data-jp1-pharmacy]');if(!b)return;if(b.hasAttribute('data-jp1-pharmacy')){return}const ids={meds:'pfMeds',allergy:'pfAl',conditions:'pfCond',review:'pfRev'};const section=document.getElementById(ids[b.dataset.jp1Jump]);if(section){section.scrollIntoView({behavior:'smooth',block:'start'});section.classList.add('pf-flash');setTimeout(()=>section.classList.remove('pf-flash'),1200)}});window.addEventListener('hashchange',()=>setTimeout(labels,0));new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labels()})();</script>
 <script>
-window.jpEnablePush=async function(){const fb=window.jpConnectFB;if(!fb?.auth.currentUser)throw Error('سجل الدخول أولاً');const m=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');if(!await m.isSupported())throw Error('الإشعارات غير مدعومة هنا. على iPhone أضف الموقع للشاشة الرئيسية.');if(await Notification.requestPermission()!=='granted')throw Error('لم يتم السماح بالإشعارات');const reg=await navigator.serviceWorker.register('/firebase-messaging-sw.js',{scope:'/fcm-push/'});const token=await m.getToken(m.getMessaging(fb.app),{vapidKey:'BMA7YsQh54vvBkkJ1WVLya_uTEW21B2GCzwcqCiPkHxUh-Ia2BrpI7UZv8eEW20JcoUR--NnHkV-TRhLYMn65zY',serviceWorkerRegistration:reg});if(!token)throw Error('تعذر إنشاء رمز الإشعارات');const {Fs:f,db:d}=fb;await f.setDoc(f.doc(d,'users',fb.auth.currentUser.uid,'private','push'),{token,updatedAt:f.serverTimestamp()});return token};
-document.addEventListener('click',async e=>{if(!e.target.closest('[data-jp-push]'))return;try{await window.jpEnablePush();alert(document.documentElement.lang==='en'?'Device registered. Notifications are in beta.':'تم تفعيل إشعارات الرسائل على هذا الجهاز (تجريبي).')}catch(x){alert(x.message)}});
+(()=>{
+/* ===== إشعارات الرسائل (FCM) ===== */
+const L=(a,b)=>document.documentElement.lang==='en'?b:a;
+const VAPID='BMA7YsQh54vvBkkJ1WVLya_uTEW21B2GCzwcqCiPkHxUh-Ia2BrpI7UZv8eEW20JcoUR--NnHkV-TRhLYMn65zY';
+const SDK='https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
+const SW='/firebase-messaging-sw.js',SCOPE='/fcm-push/';
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const uid=()=>window.jpConnectFB?.auth?.currentUser?.uid||'';
+const KEY=()=>'jp_push_'+uid();
+const lsG=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
+let fgBound=false,busy=null;
+
+/* الحالة: on | off | denied | ios (لازم تثبيت) | unsupported */
+window.jpPushState=()=>{
+  if(isIOS&&!standalone())return 'ios';
+  if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return 'unsupported';
+  if(Notification.permission==='denied')return 'denied';
+  return Notification.permission==='granted'&&lsG(KEY())?'on':'off'};
+
+async function swReady(){const reg=await navigator.serviceWorker.register(SW,{scope:SCOPE});
+  if(!reg.active){const w=reg.installing||reg.waiting;if(w)await new Promise(r=>{const t=setTimeout(r,10000);w.addEventListener('statechange',()=>{if(w.state==='activated'){clearTimeout(t);r()}})})}
+  return reg}
+
+async function register(ask){
+  const fb=window.jpConnectFB,u=fb?.auth?.currentUser;
+  if(!u)throw Error(L('سجّل دخول أول','Please sign in first'));
+  const st=window.jpPushState();
+  if(st==='ios')throw Object.assign(Error('ios'),{code:'ios'});
+  if(st==='unsupported')throw Object.assign(Error('unsupported'),{code:'unsupported'});
+  if(st==='denied')throw Object.assign(Error('denied'),{code:'denied'});
+  if(Notification.permission!=='granted'){if(!ask)return null;const p=await Notification.requestPermission();if(p!=='granted')throw Object.assign(Error(p),{code:p==='denied'?'denied':'dismissed'})}
+  const m=await import(SDK);
+  if(!await m.isSupported())throw Object.assign(Error('unsupported'),{code:'unsupported'});
+  const reg=await swReady(),msg=m.getMessaging(fb.app);
+  const token=await m.getToken(msg,{vapidKey:VAPID,serviceWorkerRegistration:reg});
+  if(!token)throw Error(L('ما قدرنا نفعّل الإشعارات، جرّب كمان مرة','Could not enable notifications, try again'));
+  if(lsG(KEY())!==token||ask){const {Fs:f,db:d}=fb;await f.setDoc(f.doc(d,'users',u.uid,'private','push'),{token,updatedAt:f.serverTimestamp()})}
+  lsS(KEY(),token);
+  if(!fgBound){fgBound=true;m.onMessage(msg,p=>foreground(p.data||{}))}
+  window.jpPushUI?.();
+  return token}
+
+/* إشعار والصفحة مفتوحة: شريط داخل الموقع */
+function foreground(d){const id=d.chatId||'';
+  if(id&&decodeURIComponent(location.hash)==='#chats/'+id&&document.visibilityState==='visible')return;
+  document.querySelector('.jp-pbar')?.remove();
+  const b=document.createElement('button');b.type='button';b.className='jp-pbar';
+  b.innerHTML=`<span aria-hidden="true">💬</span><span><b></b><small></small></span>`;
+  b.querySelector('b').textContent=d.title||L('رسالة جديدة','New message');b.querySelector('small').textContent=d.body||'';
+  b.onclick=()=>{b.remove();location.hash=id?'chats/'+encodeURIComponent(id):'chats'};
+  document.body.append(b);try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}
+  setTimeout(()=>b.remove(),7000);
+  if(document.visibilityState!=='visible')navigator.serviceWorker.getRegistration(SCOPE).then(r=>r&&r.showNotification(b.querySelector('b').textContent,{body:d.body||'',icon:'/apple-touch-icon.png',badge:'/favicon-48.png',tag:'chat-'+id,data:{url:'/#chats/'+id}})).catch(()=>{})}
+
+/* لما المستخدم يضغط على الإشعار والموقع مفتوح */
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const x=e.data;if(x&&x.type==='jp-open'&&typeof x.hash==='string')location.hash=x.hash})}catch(_){}
+
+/* تجربة إشعار على نفس الجهاز */
+window.jpPushTest=async()=>{const r=await swReady();await r.showNotification(L('تجربة ✅','Test ✅'),{body:L('هيك رح يوصلك الإشعار لما تجيك رسالة.','This is how new messages will appear.'),icon:'/apple-touch-icon.png',badge:'/favicon-48.png',tag:'jp-test',data:{url:'/#chats'}})};
+window.jpPushOff=async()=>{try{const fb=window.jpConnectFB,u=fb?.auth?.currentUser;if(u){const {Fs:f,db:d}=fb;await f.deleteDoc(f.doc(d,'users',u.uid,'private','push'))}}catch(_){}lsS(KEY(),null);try{const r=await navigator.serviceWorker.getRegistration(SCOPE);const s=await r?.pushManager.getSubscription();await s?.unsubscribe()}catch(_){}window.jpPushUI?.()};
+window.jpEnablePush=()=>(busy=busy||register(true).finally(()=>{busy=null}));
+/* تحديث الرمز بصمت عند كل دخول (الرموز بتتغيّر مع الوقت) */
+window.jpPushSilent=()=>{if(!uid()||!lsG(KEY())||!('Notification' in window)||Notification.permission!=='granted')return;register(false).catch(e=>console.warn('push refresh',e))};
+setTimeout(()=>window.jpPushSilent(),5000);
+})();
 
 </script></body>
 </html>
