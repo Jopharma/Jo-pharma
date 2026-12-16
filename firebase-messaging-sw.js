@@ -1,17 +1,10 @@
-
-importScripts(
-  'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
-  'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'
-);
-
-firebase.initializeApp({
-  apiKey: "AIzaSyATuGEENoUzVnxKzL32qfEki4W4kcndDDw",
-  authDomain: "jopjarma1.firebaseapp.com",
-  projectId: "jopjarma1",
-  storageBucket: "jopjarma1.firebasestorage.app",
-  messagingSenderId: "28745160540",
-  appId: "1:28745160540:web:c0afce9464f26fc8019399",
-  measurementId: "G-Q83X52PF8F"
-});
-
-firebase.messaging();
+/* FCM worker is separate from /sw.js. Data-only payloads are recommended. */
+'use strict';
+self.addEventListener('notificationclick',e=>{const d=e.notification.data||{};if(d.jpDose){e.stopImmediatePropagation();e.notification.close();e.waitUntil((async()=>{if(d.uid!==await binding('readonly'))return;const target=new URL('/#reminders',self.location.origin);for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){if(new URL(c.url).origin!==target.origin)continue;try{await c.navigate(target.href);await c.focus();return}catch{}}await self.clients.openWindow(target.href)})());return;}if(!d.jpChat&&!String(e.notification.tag||'').startsWith('chat-')&&e.notification.tag!=='jp-test')return;e.stopImmediatePropagation();e.notification.close();e.waitUntil((async()=>{const id=typeof d.chatId==='string'&&/^[\w-]{1,300}$/.test(d.chatId)?d.chatId:'';let hash='#chats'+(id?'/'+encodeURIComponent(id):'');if(!id&&typeof d.url==='string'&&/^\/#chats(?:\/[\w%-]{1,500})?$/.test(d.url))hash=d.url.slice(1);const target=new URL('/'+hash,self.location.origin);for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){if(new URL(c.url).origin!==target.origin)continue;try{await c.navigate(target.href);await c.focus();return}catch{}}await self.clients.openWindow(target.href)})())});
+function binding(mode,value){return new Promise((resolve,reject)=>{const r=indexedDB.open('jp-fcm-owner',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,t=db.transaction('kv',mode),store=t.objectStore('kv');let result;const q=mode==='readonly'?store.get('uid'):store.put(value,'uid');q.onsuccess=()=>{result=q.result};t.oncomplete=()=>{db.close();resolve(result)};t.onerror=()=>{db.close();reject(t.error)}}})}
+self.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='jp-fcm-bind'||typeof d.uid!=='string'||d.uid.length>128)return;try{if(new URL(e.source.url).origin!==self.location.origin)return}catch{return}e.waitUntil(binding('readwrite',d.uid))});
+importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+firebase.initializeApp({apiKey:'AIzaSyATuGEENoUzVnxKzL32qfEki4W4kcndDDw',authDomain:'jopjarma1.firebaseapp.com',projectId:'jopjarma1',storageBucket:'jopjarma1.firebasestorage.app',messagingSenderId:'28745160540',appId:'1:28745160540:web:c0afce9464f26fc8019399',measurementId:'G-Q83X52PF8F'});
+const messaging=firebase.messaging();
+messaging.onBackgroundMessage(async payload=>{if(payload.notification)return; // SDK auto-displays notification payloads; server must use data-only for privacy.
+ const d=payload.data||{},uid=await binding('readonly');if(!uid||d.recipientUid!==uid)return;if(d.type==='dose'){await self.registration.showNotification('حان موعد جرعتك · Time for your dose',{body:'راجع منبّهاتك · Review reminders',icon:'/icon-192.png',badge:'/favicon-48.png',tag:'jp-dose-'+String(d.at||''),data:{jpDose:true,uid}});return;}const id=typeof d.chatId==='string'&&/^[\w-]{1,300}$/.test(d.chatId)?d.chatId:'';if(!id)return;await self.registration.showNotification('Jo Pharma',{body:'لديك رسالة جديدة · New message',icon:'/icon-192.png',badge:'/favicon-48.png',tag:'chat-'+id,data:{jpChat:true,chatId:id}})});

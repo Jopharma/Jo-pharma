@@ -1,0 +1,11 @@
+/* Only the new authenticated Connect operations use this base; Tiryak API stays untouched. */
+(function(root){'use strict';
+const BASE='https://jopharma-api-b2gzhehtaghnf0bm.eastasia-01.azurewebsites.net/api';
+const names=new Set(['jpSendPrescription','jpReadPrescription','jpDeleteMessage','jpScheduleDose','jpSetAdmin']);
+function endpoint(name){if(!names.has(name))throw Error('Unknown operation');return BASE+'/connect/'+name}
+async function credentials(fb){const u=fb.auth.currentUser;if(!u)throw Error('Sign in first');const token=await u.getIdToken();if(fb.auth.currentUser?.uid!==u.uid)throw Error('Account changed');return {u,token}}
+function result(status,j){if(status>=200&&status<300&&j&&Object.prototype.hasOwnProperty.call(j,'result'))return j.result;throw Error(j?.error?.status||'Azure operation failed')}
+async function call(fb,name,data){const {u,token}=await credentials(fb);const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);try{const r=await fetch(endpoint(name),{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({data}),cache:'no-store',credentials:'omit',signal:controller.signal});const j=await r.json();if(fb.auth.currentUser?.uid!==u.uid)throw Error('Account changed');return result(r.status,j)}finally{clearTimeout(timer)}}
+async function upload(fb,data,progress){const {u,token}=await credentials(fb);return new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('POST',endpoint('jpSendPrescription'));xhr.timeout=90000;xhr.setRequestHeader('Content-Type','application/json');xhr.setRequestHeader('Authorization','Bearer '+token);xhr.upload.onprogress=e=>{if(e.lengthComputable)progress(Math.min(100,Math.round(e.loaded/e.total*100)))};xhr.upload.onload=()=>progress(100);xhr.onload=()=>{try{if(fb.auth.currentUser?.uid!==u.uid)throw Error('Account changed');resolve(result(xhr.status,JSON.parse(xhr.responseText)))}catch(e){reject(e)}};xhr.onerror=xhr.ontimeout=xhr.onabort=()=>reject(Error('Upload interrupted'));xhr.send(JSON.stringify({data}))})}
+const api={endpoint,result,call,upload};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.JPAzure=api;
+})(typeof window!=='undefined'?window:globalThis);
