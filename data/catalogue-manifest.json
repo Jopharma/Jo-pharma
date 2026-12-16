@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "file": "/data/medicines-38bcd38a46798d56.json",
+  "sha256": "38bcd38a46798d5660815b34925f0edbd3b1bf33d169e0135f3bfc8795e07a46",
+  "bytes": 4236217,
+  "legacyRecords": 6353,
+  "registryRows": 7954,
+  "expectedMergedRecords": 11969
+}
