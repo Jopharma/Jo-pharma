@@ -1,84 +1,1700 @@
 {
- "schema": 1,
- "review": {"status": "draft", "ar": "محتوى تعليمي أعدّه Jo Pharma من إرشادات منشورة، وبانتظار مراجعة صيدلاني مرخّص قبل اعتباره مُراجَعاً علمياً. الحالات افتراضية ولا تخص مرضى حقيقيين.", "en": "Educational content prepared by Jo Pharma from published guidance, pending review by a licensed pharmacist. Cases are fictional, not real patients."},
- "cases": [
-  {"id":"c-warf-nsaid","level":1,"spec":"cardio","specN":["القلب ومضادات التخثر","Cardiology & anticoagulation"],
-   "patient":{"ar":"رجل، 67 سنة","en":"Man, 67"},
-   "complaint":{"ar":"يطلب أقراص إيبوبروفين لألم أسفل الظهر منذ 3 أيام بعد حمل أغراض ثقيلة.","en":"Asks for ibuprofen tablets for low back pain for 3 days after lifting heavy items."},
-   "history":{"ar":"رجفان أذيني. لا خدر ولا ضعف في الساقين ولا تغيّر في التبول أو التبرز ولا حرارة.","en":"Atrial fibrillation. No numbness, leg weakness, bladder/bowel change or fever."},
-   "meds":{"ar":"وارفارين يومياً، بيسوبرولول","en":"Warfarin daily, bisoprolol"},
-   "q":{"ar":"ما التصرف الأنسب؟","en":"What is the most appropriate action?"},
-   "opts":[
-    {"ok":true,"ar":"أتجنّب مضادات الالتهاب (NSAIDs) وأقترح الباراسيتامول بالجرعة الصحيحة مع نصائح الحركة والحرارة، وأوضّح علامات تستدعي مراجعة الطبيب.","en":"Avoid NSAIDs; suggest paracetamol at the correct dose with activity/heat advice, and explain red flags needing a doctor."},
-    {"ar":"أصرف الإيبوبروفين لأنه لمدة قصيرة فقط.","en":"Dispense ibuprofen because it is only short-term.","why":{"ar":"حتى الاستعمال القصير يرفع خطر النزيف مع الوارفارين.","en":"Even short use raises bleeding risk with warfarin."}},
-    {"ar":"أصرف الأسبرين بدلاً منه لأنه أخف.","en":"Give aspirin instead as it is milder.","why":{"ar":"الأسبرين يزيد خطر النزيف مع الوارفارين أيضاً.","en":"Aspirin also increases bleeding risk with warfarin."}},
-    {"ar":"أنصحه بإيقاف الوارفارين أثناء تناول المسكن.","en":"Advise stopping warfarin while taking the painkiller.","why":{"ar":"لا يوقف الصيدلي مضاد التخثر؛ إيقافه يرفع خطر الجلطة.","en":"A pharmacist does not stop anticoagulation; stopping raises stroke risk."}}],
-   "explain":{"ar":"مضادات الالتهاب غير الستيرويدية تزيد خطر النزيف مع الوارفارين. الباراسيتامول هو المسكن المفضّل عادةً، مع متابعة INR إذا استُخدم بانتظام. علامات تستدعي التحويل: ضعف أو خدر في الساقين، تغيّر في التحكم بالبول أو البراز، حرارة، أو ألم بعد إصابة قوية.","en":"NSAIDs increase bleeding risk with warfarin. Paracetamol is usually preferred, with INR monitoring if used regularly. Refer if there is leg weakness/numbness, bladder or bowel change, fever, or pain after major trauma."},
-   "src":"NHS — Warfarin: taking with other painkillers"},
-  {"id":"c-simva-clari","level":2,"spec":"inf","specN":["العدوى","Infections"],
-   "patient":{"ar":"امرأة، 58 سنة","en":"Woman, 58"},
-   "complaint":{"ar":"وصفة جديدة: كلاريثرومايسين 500 ملغ مرتين يومياً لمدة 7 أيام لالتهاب في الصدر.","en":"New prescription: clarithromycin 500 mg twice daily for 7 days for a chest infection."},
-   "history":{"ar":"ارتفاع الكوليسترول.","en":"High cholesterol."},
-   "meds":{"ar":"سيمفاستاتين 40 ملغ مساءً","en":"Simvastatin 40 mg at night"},
-   "q":{"ar":"ما المشكلة وما التصرف؟","en":"What is the issue and what should you do?"},
-   "opts":[
-    {"ok":true,"ar":"الجمع ممنوع لخطر تلف العضلات؛ أتواصل مع الطبيب لاقتراح إيقاف السيمفاستاتين مؤقتاً خلال المضاد أو اختيار مضاد بديل.","en":"Contraindicated due to muscle-damage risk; contact the prescriber to pause simvastatin during the course or choose another antibiotic."},
-    {"ar":"لا مشكلة؛ أصرف الوصفة كما هي.","en":"No problem; dispense as written.","why":{"ar":"الكلاريثرومايسين يثبط CYP3A4 ويرفع مستوى السيمفاستاتين بشدة.","en":"Clarithromycin inhibits CYP3A4 and greatly raises simvastatin levels."}},
-    {"ar":"أنصحها بأخذ السيمفاستاتين صباحاً بدل المساء.","en":"Advise taking simvastatin in the morning instead.","why":{"ar":"تغيير التوقيت لا يمنع التداخل.","en":"Changing the timing does not prevent the interaction."}},
-    {"ar":"أخفّض جرعة المضاد إلى مرة يومياً.","en":"Halve the antibiotic to once daily.","why":{"ar":"تعديل الجرعة ليس من صلاحية الصيدلي هنا ولا يحل المشكلة.","en":"Changing the dose is not the pharmacist's call here and does not solve it."}}],
-   "explain":{"ar":"مثبطات CYP3A4 القوية مثل الكلاريثرومايسين ترفع تركيز السيمفاستاتين وتزيد خطر اعتلال العضلات وانحلالها؛ لذلك يُمنع الجمع. الحل يكون بالتنسيق مع الطبيب.","en":"Strong CYP3A4 inhibitors like clarithromycin raise simvastatin levels and the risk of myopathy/rhabdomyolysis, so the combination is contraindicated. Coordinate with the prescriber."},
-   "src":"Simvastatin SmPC / NHS — Simvastatin"},
-  {"id":"c-chest-pain","level":1,"spec":"triage","specN":["الفرز والإحالة","Triage & referral"],
-   "patient":{"ar":"رجل، 60 سنة، مدخن","en":"Man, 60, smoker"},
-   "complaint":{"ar":"يطلب مضاداً للحموضة: «حرقة بالصدر لما أطلع الدرج وبتروح لما أرتاح».","en":"Asks for an antacid: 'Burning in my chest when I climb stairs, it goes when I rest.'"},
-   "history":{"ar":"ضغط مرتفع.","en":"High blood pressure."},
-   "meds":{"ar":"أملوديبين","en":"Amlodipine"},
-   "q":{"ar":"ما التصرف الأنسب؟","en":"What is the most appropriate action?"},
-   "opts":[
-    {"ok":true,"ar":"أعتبرها علامة خطر لألم قلبي محتمل ولا أكتفي بمضاد الحموضة؛ أحوّله للطبيب بشكل عاجل، وللطوارئ فوراً إذا كان الألم مستمراً الآن أو شديداً.","en":"Treat it as a red flag for possible cardiac pain; do not just sell an antacid. Refer urgently, and to emergency now if pain is ongoing or severe."},
-    {"ar":"أصرف مضاد الحموضة وأطلب منه العودة بعد أسبوعين.","en":"Sell the antacid and review in two weeks.","why":{"ar":"ألم مرتبط بالجهد ويزول بالراحة قد يكون ذبحة صدرية.","en":"Pain on exertion relieved by rest may be angina."}},
-    {"ar":"أصرف أوميبرازول لمدة شهر.","en":"Supply omeprazole for a month.","why":{"ar":"تأخير التشخيص القلبي خطير.","en":"Delaying cardiac assessment is dangerous."}},
-    {"ar":"أنصحه بالتوقف عن صعود الدرج.","en":"Advise him to avoid stairs.","why":{"ar":"لا يعالج السبب ويؤخر الإحالة.","en":"Does not address the cause and delays referral."}}],
-   "explain":{"ar":"ألم أو انزعاج بالصدر يظهر مع الجهد ويخف بالراحة لدى شخص لديه عوامل خطورة (العمر، التدخين، الضغط) يحتاج تقييماً طبياً عاجلاً لاحتمال الذبحة الصدرية.","en":"Exertional chest discomfort relieved by rest in someone with risk factors (age, smoking, hypertension) needs urgent medical assessment for possible angina."},
-   "src":"NHS — Angina; NICE CKS chest pain"},
-  {"id":"c-para-dup","level":1,"spec":"otc","specN":["أدوية بدون وصفة","OTC"],
-   "patient":{"ar":"امرأة، 35 سنة","en":"Woman, 35"},
-   "complaint":{"ar":"تشتري دواء رشح مركّباً، وتقول إنها تأخذ أيضاً باراسيتامول 500 ملغ قرصين كل 6 ساعات للصداع.","en":"Buying a combination cold remedy; she also takes paracetamol 500 mg, two tablets every 6 hours for headache."},
-   "history":{"ar":"لا أمراض مزمنة.","en":"No chronic conditions."},
-   "meds":{"ar":"باراسيتامول","en":"Paracetamol"},
-   "q":{"ar":"ما أهم نقطة في الإرشاد؟","en":"What is the key counselling point?"},
-   "opts":[
-    {"ok":true,"ar":"أتحقق من مكوّنات دواء الرشح؛ إذا احتوى باراسيتامول فلا تجمعه مع أقراصها حتى لا تتجاوز الحد اليومي، وأقترح بديلاً بلا باراسيتامول أو الاكتفاء بأحدهما.","en":"Check the cold remedy's ingredients; if it contains paracetamol, she must not take both, to avoid exceeding the daily limit. Suggest a paracetamol-free option or one product only."},
-    {"ar":"لا مشكلة لأن دواء الرشح للأنف فقط.","en":"No issue since the cold remedy is for the nose.","why":{"ar":"كثير من أدوية الرشح المركبة تحتوي باراسيتامول.","en":"Many combination cold remedies contain paracetamol."}},
-    {"ar":"أنصحها بزيادة الماء فقط.","en":"Just advise more water.","why":{"ar":"يتجاهل خطر تكرار المادة الفعالة.","en":"Ignores the duplicate-ingredient risk."}},
-    {"ar":"أنصحها بأخذ القرصين كل 4 ساعات بدل 6.","en":"Tell her to take two tablets every 4 hours instead.","why":{"ar":"يرفع خطر تجاوز الجرعة القصوى.","en":"Raises the risk of exceeding the maximum dose."}}],
-   "explain":{"ar":"الجرعة الزائدة من الباراسيتامول قد تضر الكبد بشدة، وتكرار المادة الفعالة بين منتجين مختلفين سبب شائع للجرعات الزائدة غير المقصودة.","en":"Paracetamol overdose can seriously harm the liver; the same ingredient in two products is a common cause of accidental overdose."},
-   "src":"NHS — Paracetamol for adults"},
-  {"id":"c-aspirin-child","level":1,"spec":"peds","specN":["الأطفال","Paediatrics"],
-   "patient":{"ar":"طفل، سنتان (يحضر مع والده)","en":"Child, 2 (with father)"},
-   "complaint":{"ar":"الأب يطلب أسبرين لحرارة ابنه.","en":"Father asks for aspirin for his son's fever."},
-   "history":{"ar":"حرارة منذ يوم، يأكل ويشرب، نشيط.","en":"Fever for one day, eating and drinking, active."},
-   "meds":{"ar":"لا شيء","en":"None"},
-   "q":{"ar":"ما التصرف الصحيح؟","en":"What is the correct action?"},
-   "opts":[
-    {"ok":true,"ar":"لا أصرف الأسبرين لطفل دون 16 سنة؛ أقترح باراسيتامول أو إيبوبروفين للأطفال حسب العمر والوزن وتعليمات العبوة، وأوضح متى يراجع الطبيب.","en":"No aspirin under 16; suggest children's paracetamol or ibuprofen per age/weight and pack directions, and explain when to see a doctor."},
-    {"ar":"أصرف الأسبرين بنصف جرعة الكبار.","en":"Give aspirin at half the adult dose.","why":{"ar":"الأسبرين ممنوع للأطفال دون 16 بسبب خطر متلازمة راي.","en":"Aspirin is not for under-16s because of Reye's syndrome risk."}},
-    {"ar":"أصرف مضاداً حيوياً احتياطياً.","en":"Supply an antibiotic just in case.","why":{"ar":"معظم الحرارة سببها فيروسي، والمضاد يحتاج تقييماً طبياً.","en":"Most fevers are viral; antibiotics need medical assessment."}},
-    {"ar":"أنصح بالكمادات الباردة جداً فقط.","en":"Recommend very cold compresses only.","why":{"ar":"الكمادات الباردة جداً غير مستحبة وقد تزعج الطفل.","en":"Very cold sponging is not recommended."}}],
-   "explain":{"ar":"لا يُعطى الأسبرين لمن هم دون 16 سنة (إلا بتوجيه طبي محدد) لارتباطه بمتلازمة راي النادرة والخطيرة.","en":"Aspirin is not given to under-16s (unless a doctor specifically advises) because of the rare but serious Reye's syndrome."},
-   "src":"NHS — Aspirin for pain relief; MHRA"},
-  {"id":"c-metformin-gi","level":2,"spec":"endo","specN":["السكري والغدد","Diabetes & endocrine"],
-   "patient":{"ar":"امرأة، 52 سنة","en":"Woman, 52"},
-   "complaint":{"ar":"بدأت الميتفورمين قبل 5 أيام وتشكو من غثيان وإسهال خفيف، وتسأل إن كان عليها إيقافه.","en":"Started metformin 5 days ago; mild nausea and diarrhoea; asks whether to stop it."},
-   "history":{"ar":"سكري من النوع الثاني مشخّص حديثاً.","en":"Newly diagnosed type 2 diabetes."},
-   "meds":{"ar":"ميتفورمين","en":"Metformin"},
-   "q":{"ar":"ما الإرشاد الأنسب؟","en":"What is the best advice?"},
-   "opts":[
-    {"ok":true,"ar":"أطمئنها أن هذه أعراض شائعة تخف غالباً خلال أسبوعين، وأنصح بأخذه مع الطعام، وأن تراجع طبيبها إذا استمرت أو اشتدت، دون إيقافه من تلقاء نفسها.","en":"Reassure that these are common and usually ease within a couple of weeks; take it with food; see her doctor if they persist or worsen, without stopping it herself."},
-    {"ar":"توقفي عنه فوراً.","en":"Stop it immediately.","why":{"ar":"إيقاف العلاج دون الطبيب غير مناسب لأعراض خفيفة ومتوقعة.","en":"Stopping without the doctor is not appropriate for mild, expected symptoms."}},
-    {"ar":"خذيه على معدة فارغة ليمتص أسرع.","en":"Take it on an empty stomach for faster absorption.","why":{"ar":"أخذه مع الطعام يقلل الأعراض الهضمية.","en":"Taking it with food reduces GI symptoms."}},
-    {"ar":"ضاعفي الجرعة لتتعود المعدة أسرع.","en":"Double the dose so the stomach adapts faster.","why":{"ar":"يزيد الأعراض وتعديل الجرعة للطبيب.","en":"Worsens symptoms; dose changes are for the doctor."}}],
-   "explain":{"ar":"الغثيان والإسهال وألم البطن من الأعراض الشائعة في بداية الميتفورمين وتخف عادةً بعد أسابيع، ويُؤخذ مع الطعام.","en":"Nausea, diarrhoea and tummy pain are common when starting metformin and usually ease after a couple of weeks; take it with food."},
-   "src":"NHS — Metformin"}
- ]
+  "schema": 1,
+  "review": {
+    "status": "draft",
+    "ar": "محتوى تعليمي أعدّه Jo Pharma من إرشادات منشورة، وبانتظار مراجعة صيدلاني مرخّص قبل اعتباره مُراجَعاً علمياً. الحالات افتراضية ولا تخص مرضى حقيقيين.",
+    "en": "Educational content prepared by Jo Pharma from published guidance, pending review by a licensed pharmacist. Cases are fictional, not real patients."
+  },
+  "cases": [
+    {
+      "id": "c-warf-nsaid",
+      "level": 1,
+      "spec": "cardio",
+      "specN": [
+        "القلب ومضادات التخثر",
+        "Cardiology & anticoagulation"
+      ],
+      "patient": {
+        "ar": "رجل، 67 سنة",
+        "en": "Man, 67"
+      },
+      "complaint": {
+        "ar": "يطلب أقراص إيبوبروفين لألم أسفل الظهر منذ 3 أيام بعد حمل أغراض ثقيلة.",
+        "en": "Asks for ibuprofen tablets for low back pain for 3 days after lifting heavy items."
+      },
+      "history": {
+        "ar": "رجفان أذيني. لا خدر ولا ضعف في الساقين ولا تغيّر في التبول أو التبرز ولا حرارة.",
+        "en": "Atrial fibrillation. No numbness, leg weakness, bladder/bowel change or fever."
+      },
+      "meds": {
+        "ar": "وارفارين يومياً، بيسوبرولول",
+        "en": "Warfarin daily, bisoprolol"
+      },
+      "q": {
+        "ar": "ما التصرف الأنسب؟",
+        "en": "What is the most appropriate action?"
+      },
+      "opts": [
+        {
+          "ok": true,
+          "ar": "أتجنّب مضادات الالتهاب (NSAIDs) وأقترح الباراسيتامول بالجرعة الصحيحة مع نصائح الحركة والحرارة، وأوضّح علامات تستدعي مراجعة الطبيب.",
+          "en": "Avoid NSAIDs; suggest paracetamol at the correct dose with activity/heat advice, and explain red flags needing a doctor."
+        },
+        {
+          "ar": "أصرف الإيبوبروفين لأنه لمدة قصيرة فقط.",
+          "en": "Dispense ibuprofen because it is only short-term.",
+          "why": {
+            "ar": "حتى الاستعمال القصير يرفع خطر النزيف مع الوارفارين.",
+            "en": "Even short use raises bleeding risk with warfarin."
+          }
+        },
+        {
+          "ar": "أصرف الأسبرين بدلاً منه لأنه أخف.",
+          "en": "Give aspirin instead as it is milder.",
+          "why": {
+            "ar": "الأسبرين يزيد خطر النزيف مع الوارفارين أيضاً.",
+            "en": "Aspirin also increases bleeding risk with warfarin."
+          }
+        },
+        {
+          "ar": "أنصحه بإيقاف الوارفارين أثناء تناول المسكن.",
+          "en": "Advise stopping warfarin while taking the painkiller.",
+          "why": {
+            "ar": "لا يوقف الصيدلي مضاد التخثر؛ إيقافه يرفع خطر الجلطة.",
+            "en": "A pharmacist does not stop anticoagulation; stopping raises stroke risk."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "مضادات الالتهاب غير الستيرويدية تزيد خطر النزيف مع الوارفارين. الباراسيتامول هو المسكن المفضّل عادةً، مع متابعة INR إذا استُخدم بانتظام. علامات تستدعي التحويل: ضعف أو خدر في الساقين، تغيّر في التحكم بالبول أو البراز، حرارة، أو ألم بعد إصابة قوية.",
+        "en": "NSAIDs increase bleeding risk with warfarin. Paracetamol is usually preferred, with INR monitoring if used regularly. Refer if there is leg weakness/numbness, bladder or bowel change, fever, or pain after major trauma."
+      },
+      "src": "NHS — Warfarin: taking with other painkillers"
+    },
+    {
+      "id": "c-simva-clari",
+      "level": 2,
+      "spec": "inf",
+      "specN": [
+        "العدوى",
+        "Infections"
+      ],
+      "patient": {
+        "ar": "امرأة، 58 سنة",
+        "en": "Woman, 58"
+      },
+      "complaint": {
+        "ar": "وصفة جديدة: كلاريثرومايسين 500 ملغ مرتين يومياً لمدة 7 أيام لالتهاب في الصدر.",
+        "en": "New prescription: clarithromycin 500 mg twice daily for 7 days for a chest infection."
+      },
+      "history": {
+        "ar": "ارتفاع الكوليسترول.",
+        "en": "High cholesterol."
+      },
+      "meds": {
+        "ar": "سيمفاستاتين 40 ملغ مساءً",
+        "en": "Simvastatin 40 mg at night"
+      },
+      "q": {
+        "ar": "ما المشكلة وما التصرف؟",
+        "en": "What is the issue and what should you do?"
+      },
+      "opts": [
+        {
+          "ok": true,
+          "ar": "الجمع ممنوع لخطر تلف العضلات؛ أتواصل مع الطبيب لاقتراح إيقاف السيمفاستاتين مؤقتاً خلال المضاد أو اختيار مضاد بديل.",
+          "en": "Contraindicated due to muscle-damage risk; contact the prescriber to pause simvastatin during the course or choose another antibiotic."
+        },
+        {
+          "ar": "لا مشكلة؛ أصرف الوصفة كما هي.",
+          "en": "No problem; dispense as written.",
+          "why": {
+            "ar": "الكلاريثرومايسين يثبط CYP3A4 ويرفع مستوى السيمفاستاتين بشدة.",
+            "en": "Clarithromycin inhibits CYP3A4 and greatly raises simvastatin levels."
+          }
+        },
+        {
+          "ar": "أنصحها بأخذ السيمفاستاتين صباحاً بدل المساء.",
+          "en": "Advise taking simvastatin in the morning instead.",
+          "why": {
+            "ar": "تغيير التوقيت لا يمنع التداخل.",
+            "en": "Changing the timing does not prevent the interaction."
+          }
+        },
+        {
+          "ar": "أخفّض جرعة المضاد إلى مرة يومياً.",
+          "en": "Halve the antibiotic to once daily.",
+          "why": {
+            "ar": "تعديل الجرعة ليس من صلاحية الصيدلي هنا ولا يحل المشكلة.",
+            "en": "Changing the dose is not the pharmacist's call here and does not solve it."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "مثبطات CYP3A4 القوية مثل الكلاريثرومايسين ترفع تركيز السيمفاستاتين وتزيد خطر اعتلال العضلات وانحلالها؛ لذلك يُمنع الجمع. الحل يكون بالتنسيق مع الطبيب.",
+        "en": "Strong CYP3A4 inhibitors like clarithromycin raise simvastatin levels and the risk of myopathy/rhabdomyolysis, so the combination is contraindicated. Coordinate with the prescriber."
+      },
+      "src": "Simvastatin SmPC / NHS — Simvastatin"
+    },
+    {
+      "id": "c-chest-pain",
+      "level": 1,
+      "spec": "triage",
+      "specN": [
+        "الفرز والإحالة",
+        "Triage & referral"
+      ],
+      "patient": {
+        "ar": "رجل، 60 سنة، مدخن",
+        "en": "Man, 60, smoker"
+      },
+      "complaint": {
+        "ar": "يطلب مضاداً للحموضة: «حرقة بالصدر لما أطلع الدرج وبتروح لما أرتاح».",
+        "en": "Asks for an antacid: 'Burning in my chest when I climb stairs, it goes when I rest.'"
+      },
+      "history": {
+        "ar": "ضغط مرتفع.",
+        "en": "High blood pressure."
+      },
+      "meds": {
+        "ar": "أملوديبين",
+        "en": "Amlodipine"
+      },
+      "q": {
+        "ar": "ما التصرف الأنسب؟",
+        "en": "What is the most appropriate action?"
+      },
+      "opts": [
+        {
+          "ok": true,
+          "ar": "أعتبرها علامة خطر لألم قلبي محتمل ولا أكتفي بمضاد الحموضة؛ أحوّله للطبيب بشكل عاجل، وللطوارئ فوراً إذا كان الألم مستمراً الآن أو شديداً.",
+          "en": "Treat it as a red flag for possible cardiac pain; do not just sell an antacid. Refer urgently, and to emergency now if pain is ongoing or severe."
+        },
+        {
+          "ar": "أصرف مضاد الحموضة وأطلب منه العودة بعد أسبوعين.",
+          "en": "Sell the antacid and review in two weeks.",
+          "why": {
+            "ar": "ألم مرتبط بالجهد ويزول بالراحة قد يكون ذبحة صدرية.",
+            "en": "Pain on exertion relieved by rest may be angina."
+          }
+        },
+        {
+          "ar": "أصرف أوميبرازول لمدة شهر.",
+          "en": "Supply omeprazole for a month.",
+          "why": {
+            "ar": "تأخير التشخيص القلبي خطير.",
+            "en": "Delaying cardiac assessment is dangerous."
+          }
+        },
+        {
+          "ar": "أنصحه بالتوقف عن صعود الدرج.",
+          "en": "Advise him to avoid stairs.",
+          "why": {
+            "ar": "لا يعالج السبب ويؤخر الإحالة.",
+            "en": "Does not address the cause and delays referral."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "ألم أو انزعاج بالصدر يظهر مع الجهد ويخف بالراحة لدى شخص لديه عوامل خطورة (العمر، التدخين، الضغط) يحتاج تقييماً طبياً عاجلاً لاحتمال الذبحة الصدرية.",
+        "en": "Exertional chest discomfort relieved by rest in someone with risk factors (age, smoking, hypertension) needs urgent medical assessment for possible angina."
+      },
+      "src": "NHS — Angina; NICE CKS chest pain"
+    },
+    {
+      "id": "c-para-dup",
+      "level": 1,
+      "spec": "otc",
+      "specN": [
+        "أدوية بدون وصفة",
+        "OTC"
+      ],
+      "patient": {
+        "ar": "امرأة، 35 سنة",
+        "en": "Woman, 35"
+      },
+      "complaint": {
+        "ar": "تشتري دواء رشح مركّباً، وتقول إنها تأخذ أيضاً باراسيتامول 500 ملغ قرصين كل 6 ساعات للصداع.",
+        "en": "Buying a combination cold remedy; she also takes paracetamol 500 mg, two tablets every 6 hours for headache."
+      },
+      "history": {
+        "ar": "لا أمراض مزمنة.",
+        "en": "No chronic conditions."
+      },
+      "meds": {
+        "ar": "باراسيتامول",
+        "en": "Paracetamol"
+      },
+      "q": {
+        "ar": "ما أهم نقطة في الإرشاد؟",
+        "en": "What is the key counselling point?"
+      },
+      "opts": [
+        {
+          "ok": true,
+          "ar": "أتحقق من مكوّنات دواء الرشح؛ إذا احتوى باراسيتامول فلا تجمعه مع أقراصها حتى لا تتجاوز الحد اليومي، وأقترح بديلاً بلا باراسيتامول أو الاكتفاء بأحدهما.",
+          "en": "Check the cold remedy's ingredients; if it contains paracetamol, she must not take both, to avoid exceeding the daily limit. Suggest a paracetamol-free option or one product only."
+        },
+        {
+          "ar": "لا مشكلة لأن دواء الرشح للأنف فقط.",
+          "en": "No issue since the cold remedy is for the nose.",
+          "why": {
+            "ar": "كثير من أدوية الرشح المركبة تحتوي باراسيتامول.",
+            "en": "Many combination cold remedies contain paracetamol."
+          }
+        },
+        {
+          "ar": "أنصحها بزيادة الماء فقط.",
+          "en": "Just advise more water.",
+          "why": {
+            "ar": "يتجاهل خطر تكرار المادة الفعالة.",
+            "en": "Ignores the duplicate-ingredient risk."
+          }
+        },
+        {
+          "ar": "أنصحها بأخذ القرصين كل 4 ساعات بدل 6.",
+          "en": "Tell her to take two tablets every 4 hours instead.",
+          "why": {
+            "ar": "يرفع خطر تجاوز الجرعة القصوى.",
+            "en": "Raises the risk of exceeding the maximum dose."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "الجرعة الزائدة من الباراسيتامول قد تضر الكبد بشدة، وتكرار المادة الفعالة بين منتجين مختلفين سبب شائع للجرعات الزائدة غير المقصودة.",
+        "en": "Paracetamol overdose can seriously harm the liver; the same ingredient in two products is a common cause of accidental overdose."
+      },
+      "src": "NHS — Paracetamol for adults"
+    },
+    {
+      "id": "c-aspirin-child",
+      "level": 1,
+      "spec": "peds",
+      "specN": [
+        "الأطفال",
+        "Paediatrics"
+      ],
+      "patient": {
+        "ar": "طفل، سنتان (يحضر مع والده)",
+        "en": "Child, 2 (with father)"
+      },
+      "complaint": {
+        "ar": "الأب يطلب أسبرين لحرارة ابنه.",
+        "en": "Father asks for aspirin for his son's fever."
+      },
+      "history": {
+        "ar": "حرارة منذ يوم، يأكل ويشرب، نشيط.",
+        "en": "Fever for one day, eating and drinking, active."
+      },
+      "meds": {
+        "ar": "لا شيء",
+        "en": "None"
+      },
+      "q": {
+        "ar": "ما التصرف الصحيح؟",
+        "en": "What is the correct action?"
+      },
+      "opts": [
+        {
+          "ok": true,
+          "ar": "لا أصرف الأسبرين لطفل دون 16 سنة؛ أقترح باراسيتامول أو إيبوبروفين للأطفال حسب العمر والوزن وتعليمات العبوة، وأوضح متى يراجع الطبيب.",
+          "en": "No aspirin under 16; suggest children's paracetamol or ibuprofen per age/weight and pack directions, and explain when to see a doctor."
+        },
+        {
+          "ar": "أصرف الأسبرين بنصف جرعة الكبار.",
+          "en": "Give aspirin at half the adult dose.",
+          "why": {
+            "ar": "الأسبرين ممنوع للأطفال دون 16 بسبب خطر متلازمة راي.",
+            "en": "Aspirin is not for under-16s because of Reye's syndrome risk."
+          }
+        },
+        {
+          "ar": "أصرف مضاداً حيوياً احتياطياً.",
+          "en": "Supply an antibiotic just in case.",
+          "why": {
+            "ar": "معظم الحرارة سببها فيروسي، والمضاد يحتاج تقييماً طبياً.",
+            "en": "Most fevers are viral; antibiotics need medical assessment."
+          }
+        },
+        {
+          "ar": "أنصح بالكمادات الباردة جداً فقط.",
+          "en": "Recommend very cold compresses only.",
+          "why": {
+            "ar": "الكمادات الباردة جداً غير مستحبة وقد تزعج الطفل.",
+            "en": "Very cold sponging is not recommended."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "لا يُعطى الأسبرين لمن هم دون 16 سنة (إلا بتوجيه طبي محدد) لارتباطه بمتلازمة راي النادرة والخطيرة.",
+        "en": "Aspirin is not given to under-16s (unless a doctor specifically advises) because of the rare but serious Reye's syndrome."
+      },
+      "src": "NHS — Aspirin for pain relief; MHRA"
+    },
+    {
+      "id": "c-metformin-gi",
+      "level": 2,
+      "spec": "endo",
+      "specN": [
+        "السكري والغدد",
+        "Diabetes & endocrine"
+      ],
+      "patient": {
+        "ar": "امرأة، 52 سنة",
+        "en": "Woman, 52"
+      },
+      "complaint": {
+        "ar": "بدأت الميتفورمين قبل 5 أيام وتشكو من غثيان وإسهال خفيف، وتسأل إن كان عليها إيقافه.",
+        "en": "Started metformin 5 days ago; mild nausea and diarrhoea; asks whether to stop it."
+      },
+      "history": {
+        "ar": "سكري من النوع الثاني مشخّص حديثاً.",
+        "en": "Newly diagnosed type 2 diabetes."
+      },
+      "meds": {
+        "ar": "ميتفورمين",
+        "en": "Metformin"
+      },
+      "q": {
+        "ar": "ما الإرشاد الأنسب؟",
+        "en": "What is the best advice?"
+      },
+      "opts": [
+        {
+          "ok": true,
+          "ar": "أطمئنها أن هذه أعراض شائعة تخف غالباً خلال أسبوعين، وأنصح بأخذه مع الطعام، وأن تراجع طبيبها إذا استمرت أو اشتدت، دون إيقافه من تلقاء نفسها.",
+          "en": "Reassure that these are common and usually ease within a couple of weeks; take it with food; see her doctor if they persist or worsen, without stopping it herself."
+        },
+        {
+          "ar": "توقفي عنه فوراً.",
+          "en": "Stop it immediately.",
+          "why": {
+            "ar": "إيقاف العلاج دون الطبيب غير مناسب لأعراض خفيفة ومتوقعة.",
+            "en": "Stopping without the doctor is not appropriate for mild, expected symptoms."
+          }
+        },
+        {
+          "ar": "خذيه على معدة فارغة ليمتص أسرع.",
+          "en": "Take it on an empty stomach for faster absorption.",
+          "why": {
+            "ar": "أخذه مع الطعام يقلل الأعراض الهضمية.",
+            "en": "Taking it with food reduces GI symptoms."
+          }
+        },
+        {
+          "ar": "ضاعفي الجرعة لتتعود المعدة أسرع.",
+          "en": "Double the dose so the stomach adapts faster.",
+          "why": {
+            "ar": "يزيد الأعراض وتعديل الجرعة للطبيب.",
+            "en": "Worsens symptoms; dose changes are for the doctor."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "الغثيان والإسهال وألم البطن من الأعراض الشائعة في بداية الميتفورمين وتخف عادةً بعد أسابيع، ويُؤخذ مع الطعام.",
+        "en": "Nausea, diarrhoea and tummy pain are common when starting metformin and usually ease after a couple of weeks; take it with food."
+      },
+      "src": "NHS — Metformin"
+    },
+    {
+      "id": "ac26-stroke",
+      "level": 1,
+      "spec": "triage",
+      "specN": [
+        "الفرز والإحالة",
+        "Triage & referral"
+      ],
+      "patient": {
+        "ar": "رجل 72 سنة",
+        "en": "Man, 72"
+      },
+      "complaint": {
+        "ar": "هبوط مفاجئ في زاوية الفم وصعوبة الكلام منذ 20 دقيقة.",
+        "en": "Sudden facial droop and slurred speech for 20 minutes."
+      },
+      "history": {
+        "ar": "ارتفاع ضغط الدم.",
+        "en": "Hypertension."
+      },
+      "meds": {
+        "ar": "أملوديبين",
+        "en": "Amlodipine"
+      },
+      "q": {
+        "ar": "ما الإجراء الأول؟",
+        "en": "First action?"
+      },
+      "opts": [
+        {
+          "ar": "طلب الإسعاف فوراً وتسجيل وقت بدء الأعراض.",
+          "en": "Call emergency services now and note symptom onset.",
+          "ok": true
+        },
+        {
+          "ar": "الانتظار حتى تزول الأعراض.",
+          "en": "Wait for symptoms to resolve.",
+          "why": {
+            "ar": "حتى الأعراض العابرة قد تعني سكتة.",
+            "en": "Transient symptoms may still indicate stroke."
+          }
+        },
+        {
+          "ar": "صرف مسكن ومراقبته في البيت.",
+          "en": "Give analgesia and observe at home.",
+          "why": {
+            "ar": "المسكن لا يعالج حالة عصبية طارئة.",
+            "en": "Analgesia does not address this emergency."
+          }
+        },
+        {
+          "ar": "يذهب وحده بسيارته.",
+          "en": "Have him drive himself.",
+          "why": {
+            "ar": "يحتاج نقلاً إسعافياً آمناً.",
+            "en": "Emergency transport is safer."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "علامات FAST تستدعي تقييماً طارئاً، حتى لو زالت سريعاً.",
+        "en": "FAST signs require emergency assessment even if they resolve."
+      },
+      "src": "https://www.nhs.uk/conditions/stroke/symptoms/"
+    },
+    {
+      "id": "ac26-anaphylaxis",
+      "level": 2,
+      "spec": "triage",
+      "specN": [
+        "الفرز والإحالة",
+        "Triage & referral"
+      ],
+      "patient": {
+        "ar": "امرأة 34 سنة",
+        "en": "Woman, 34"
+      },
+      "complaint": {
+        "ar": "تورم اللسان وصعوبة التنفس بعد دواء جديد.",
+        "en": "Tongue swelling and breathing difficulty after a new medicine."
+      },
+      "history": {
+        "ar": "بدأت الأعراض خلال دقائق.",
+        "en": "Symptoms began within minutes."
+      },
+      "meds": {
+        "ar": "مضاد حيوي جديد",
+        "en": "New antibiotic"
+      },
+      "q": {
+        "ar": "ما القرار الأنسب؟",
+        "en": "Best decision?"
+      },
+      "opts": [
+        {
+          "ar": "طلب الإسعاف فوراً واستخدام حاقن الأدرينالين إن كان متاحاً وفق تعليماته.",
+          "en": "Call emergency services now; use an adrenaline auto-injector if available as directed.",
+          "ok": true
+        },
+        {
+          "ar": "مضاد هيستامين فموي وحده.",
+          "en": "Oral antihistamine alone.",
+          "why": {
+            "ar": "لا يعالج تهديد مجرى الهواء.",
+            "en": "Does not address airway compromise."
+          }
+        },
+        {
+          "ar": "إعادة جرعة المضاد للتحقق.",
+          "en": "Repeat the antibiotic to confirm.",
+          "why": {
+            "ar": "قد يزيد التفاعل التحسسي.",
+            "en": "May worsen the reaction."
+          }
+        },
+        {
+          "ar": "إرسالها للمراجعة غداً.",
+          "en": "Arrange review tomorrow.",
+          "why": {
+            "ar": "التأخير خطر.",
+            "en": "Delay is dangerous."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "اشتباه بالتأق؛ الأولوية للإسعاف والأدرينالين المناسب وليس انتظار تحسن الطفح.",
+        "en": "Suspected anaphylaxis: emergency care and appropriate adrenaline take priority."
+      },
+      "src": "https://www.nhs.uk/conditions/anaphylaxis/"
+    },
+    {
+      "id": "ac26-hypo-conscious",
+      "level": 1,
+      "spec": "endo",
+      "specN": [
+        "السكري والغدد",
+        "Diabetes & endocrine"
+      ],
+      "patient": {
+        "ar": "رجل 49 سنة",
+        "en": "Man, 49"
+      },
+      "complaint": {
+        "ar": "رجفة وتعرق، سكر 58 mg/dL، واعٍ ويبلع بأمان.",
+        "en": "Tremor, sweating, glucose 58 mg/dL; awake and able to swallow."
+      },
+      "history": {
+        "ar": "سكري على الإنسولين، تأخرت وجبته.",
+        "en": "Insulin-treated diabetes; meal delayed."
+      },
+      "meds": {
+        "ar": "إنسولين",
+        "en": "Insulin"
+      },
+      "q": {
+        "ar": "كيف تبدأ التدخل؟",
+        "en": "How should care begin?"
+      },
+      "opts": [
+        {
+          "ar": "سكر سريع الامتصاص ثم إعادة القياس خلال 10–15 دقيقة.",
+          "en": "Fast-acting carbohydrate then recheck in 10–15 minutes.",
+          "ok": true
+        },
+        {
+          "ar": "جرعة إنسولين إضافية.",
+          "en": "Extra insulin.",
+          "why": {
+            "ar": "تزيد الهبوط.",
+            "en": "Worsens hypoglycaemia."
+          }
+        },
+        {
+          "ar": "ماء فقط.",
+          "en": "Water only.",
+          "why": {
+            "ar": "لا يرفع السكر بسرعة.",
+            "en": "Does not promptly raise glucose."
+          }
+        },
+        {
+          "ar": "انتظار ساعة بلا تدخل.",
+          "en": "Wait an hour without treatment.",
+          "why": {
+            "ar": "قد تتفاقم الأعراض.",
+            "en": "Symptoms may worsen."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "يعالج هبوط السكر سريعاً عند القدرة على البلع، ثم يعاد القياس ويكرر العلاج عند استمرار الهبوط.",
+        "en": "Treat hypoglycaemia promptly when swallowing is safe; recheck and repeat if still low."
+      },
+      "src": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+    },
+    {
+      "id": "ac26-hypo-unconscious",
+      "level": 3,
+      "spec": "endo",
+      "specN": [
+        "السكري والغدد",
+        "Diabetes & endocrine"
+      ],
+      "patient": {
+        "ar": "امرأة 63 سنة",
+        "en": "Woman, 63"
+      },
+      "complaint": {
+        "ar": "فاقدة الوعي مع اشتباه هبوط سكر شديد.",
+        "en": "Unconscious with suspected severe hypoglycaemia."
+      },
+      "history": {
+        "ar": "تستخدم الإنسولين ولا يتوفر غلوكاغون.",
+        "en": "Uses insulin; no glucagon available."
+      },
+      "meds": {
+        "ar": "إنسولين",
+        "en": "Insulin"
+      },
+      "q": {
+        "ar": "ما التدخل الآمن؟",
+        "en": "Safest response?"
+      },
+      "opts": [
+        {
+          "ar": "طلب الإسعاف فوراً، وعدم إعطاء شيء بالفم، ومتابعة التنفس.",
+          "en": "Call emergency services, give nothing orally and monitor breathing.",
+          "ok": true
+        },
+        {
+          "ar": "إعطاء عصير بالفم.",
+          "en": "Give juice orally.",
+          "why": {
+            "ar": "خطر الاختناق.",
+            "en": "Aspiration risk."
+          }
+        },
+        {
+          "ar": "إعطاء إنسولين سريع.",
+          "en": "Give rapid insulin.",
+          "why": {
+            "ar": "قد يزيد الهبوط.",
+            "en": "May deepen hypoglycaemia."
+          }
+        },
+        {
+          "ar": "تركها وحدها حتى تستيقظ.",
+          "en": "Leave her alone until awake.",
+          "why": {
+            "ar": "تحتاج مراقبة وإسعافاً.",
+            "en": "Needs monitoring and emergency care."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "فقد الوعي يمنع العلاج الفموي. عند التنفس الطبيعي توضع في وضع الإفاقة مع اتباع تعليمات الإسعاف.",
+        "en": "Unconsciousness prevents safe oral treatment. If breathing normally, use the recovery position and follow emergency advice."
+      },
+      "src": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+    },
+    {
+      "id": "ac26-dka",
+      "level": 2,
+      "spec": "endo",
+      "specN": [
+        "السكري والغدد",
+        "Diabetes & endocrine"
+      ],
+      "patient": {
+        "ar": "شاب 21 سنة",
+        "en": "Man, 21"
+      },
+      "complaint": {
+        "ar": "قيء وألم بطن وتنفس عميق ورائحة نفس فاكهية.",
+        "en": "Vomiting, abdominal pain, deep breathing and fruity breath."
+      },
+      "history": {
+        "ar": "سكري نوع أول؛ نسي جرعات.",
+        "en": "Type 1 diabetes; missed doses."
+      },
+      "meds": {
+        "ar": "إنسولين",
+        "en": "Insulin"
+      },
+      "q": {
+        "ar": "ما الأولوية؟",
+        "en": "Priority?"
+      },
+      "opts": [
+        {
+          "ar": "تقييم إسعافي فوري لاشتباه الحماض الكيتوني.",
+          "en": "Immediate emergency assessment for suspected DKA.",
+          "ok": true
+        },
+        {
+          "ar": "صرف مضاد قيء فقط.",
+          "en": "Supply an antiemetic alone.",
+          "why": {
+            "ar": "لا يعالج سبب الخطر.",
+            "en": "Does not address the danger."
+          }
+        },
+        {
+          "ar": "الانتظار للموعد الدوري.",
+          "en": "Wait for routine review.",
+          "why": {
+            "ar": "قد تتدهور الحالة سريعاً.",
+            "en": "Condition may deteriorate rapidly."
+          }
+        },
+        {
+          "ar": "اعتبارها نزلة معوية بسيطة.",
+          "en": "Assume simple gastroenteritis.",
+          "why": {
+            "ar": "علامات السكري والتنفس تستدعي الإحالة.",
+            "en": "Diabetes and breathing signs require referral."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "القيء والتنفس العميق مع نقص الإنسولين قد يشيران إلى DKA الذي يحتاج علاجاً في المستشفى.",
+        "en": "Vomiting and deep breathing with insulin deficiency suggest DKA requiring hospital care."
+      },
+      "src": "https://www.nhs.uk/conditions/diabetic-ketoacidosis/"
+    },
+    {
+      "id": "ac26-warfarin-missed",
+      "level": 2,
+      "spec": "cardio",
+      "specN": [
+        "القلب ومضادات التخثر",
+        "Cardiology & anticoagulation"
+      ],
+      "patient": {
+        "ar": "رجل 65 سنة",
+        "en": "Man, 65"
+      },
+      "complaint": {
+        "ar": "تذكر جرعة وارفارين الأمس صباح اليوم.",
+        "en": "Remembers yesterday’s warfarin dose this morning."
+      },
+      "history": {
+        "ar": "جرعة يومية مستقرة.",
+        "en": "Stable daily regimen."
+      },
+      "meds": {
+        "ar": "وارفارين",
+        "en": "Warfarin"
+      },
+      "q": {
+        "ar": "كيف يتصرف بالجرعة المنسية؟",
+        "en": "What about the missed dose?"
+      },
+      "opts": [
+        {
+          "ar": "يتجاوز الجرعة المنسية ويأخذ التالية بوقتها ويسجل النسيان.",
+          "en": "Skip the missed dose, take the next as scheduled and record the omission.",
+          "ok": true
+        },
+        {
+          "ar": "يضاعف الجرعة التالية.",
+          "en": "Double the next dose.",
+          "why": {
+            "ar": "يزيد احتمال النزف.",
+            "en": "Increases bleeding risk."
+          }
+        },
+        {
+          "ar": "يوقف الدواء أسبوعاً.",
+          "en": "Stop for a week.",
+          "why": {
+            "ar": "يزيد خطر الخثار.",
+            "en": "Increases thrombosis risk."
+          }
+        },
+        {
+          "ar": "يستبدله بأسبرين من تلقاء نفسه.",
+          "en": "Replace with aspirin independently.",
+          "why": {
+            "ar": "ليس بديلاً مكافئاً.",
+            "en": "Not an equivalent substitute."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "إذا لم يتذكر الوارفارين إلا في اليوم التالي، لا يعوضه بجرعة مضاعفة؛ يتواصل مع العيادة عند تكرر النسيان.",
+        "en": "A warfarin dose remembered the next day should not be doubled; contact the clinic for repeated omissions."
+      },
+      "src": "https://www.nhs.uk/medicines/anticoagulants/dosage/"
+    },
+    {
+      "id": "ac26-antibiotic-missed",
+      "level": 1,
+      "spec": "inf",
+      "specN": [
+        "العدوى",
+        "Infections"
+      ],
+      "patient": {
+        "ar": "طالبة 23 سنة",
+        "en": "Woman, 23"
+      },
+      "complaint": {
+        "ar": "نسيت جرعة مضاد حيوي وتذكرتها قبل الجرعة التالية بقليل.",
+        "en": "Forgot an antibiotic dose and remembered shortly before the next."
+      },
+      "history": {
+        "ar": "تعالج عدوى بوصفة؛ النشرة تنص على تجاوز الجرعة إذا اقتربت التالية.",
+        "en": "Prescribed for infection; leaflet says skip when next dose is near."
+      },
+      "meds": {
+        "ar": "نيتروفورانتوين",
+        "en": "Nitrofurantoin"
+      },
+      "q": {
+        "ar": "ما النصيحة؟",
+        "en": "Advice?"
+      },
+      "opts": [
+        {
+          "ar": "تجاوز المنسية واستكمال الجدول المعتاد دون مضاعفة.",
+          "en": "Skip the missed dose and resume the normal schedule without doubling.",
+          "ok": true
+        },
+        {
+          "ar": "تناول جرعتين معاً.",
+          "en": "Take two doses together.",
+          "why": {
+            "ar": "يزيد احتمال الأعراض الجانبية.",
+            "en": "Increases adverse-effect risk."
+          }
+        },
+        {
+          "ar": "إنهاء العلاج فوراً.",
+          "en": "End treatment now.",
+          "why": {
+            "ar": "لا مبرر لإنهاء الدورة بسبب جرعة واحدة.",
+            "en": "One omission does not justify ending therapy."
+          }
+        },
+        {
+          "ar": "مضاعفة كل جرعات اليوم.",
+          "en": "Double all doses today.",
+          "why": {
+            "ar": "خطأ في الجرعات.",
+            "en": "Dosing error."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "تتبع نشرة الدواء المحدد وتستكمل العلاج الموصوف، ولا تضاعف الجرعة المنسية.",
+        "en": "Follow the specific medicine leaflet and complete prescribed treatment without doubling."
+      },
+      "src": "https://www.nhs.uk/medicines/nitrofurantoin/"
+    },
+    {
+      "id": "ac26-uti-fever",
+      "level": 2,
+      "spec": "renal",
+      "specN": [
+        "الكلى والمسالك",
+        "Renal & urinary"
+      ],
+      "patient": {
+        "ar": "امرأة 39 سنة",
+        "en": "Woman, 39"
+      },
+      "complaint": {
+        "ar": "حرقة بول مع حرارة وقشعريرة وألم الخاصرة.",
+        "en": "Dysuria with fever, chills and flank pain."
+      },
+      "history": {
+        "ar": "الأعراض منذ يومين.",
+        "en": "Symptoms for two days."
+      },
+      "meds": {
+        "ar": "لا يوجد",
+        "en": "None reported"
+      },
+      "q": {
+        "ar": "ما التصرف المناسب؟",
+        "en": "Appropriate action?"
+      },
+      "opts": [
+        {
+          "ar": "إحالة عاجلة في اليوم نفسه لاحتمال عدوى الكلية، وتصعيد للطوارئ إذا تدهورت.",
+          "en": "Urgent same-day assessment for possible kidney infection; emergency care if deteriorating.",
+          "ok": true
+        },
+        {
+          "ar": "مسكن فقط دون متابعة.",
+          "en": "Analgesic alone with no follow-up.",
+          "why": {
+            "ar": "قد يؤخر علاج عدوى علوية.",
+            "en": "May delay treatment of upper UTI."
+          }
+        },
+        {
+          "ar": "انتظار أسبوع.",
+          "en": "Wait a week.",
+          "why": {
+            "ar": "الحمى وألم الخاصرة علامات إنذار.",
+            "en": "Fever and flank pain are red flags."
+          }
+        },
+        {
+          "ar": "استخدام مضاد متبقٍ في المنزل.",
+          "en": "Use leftover antibiotics.",
+          "why": {
+            "ar": "قد لا يكون مناسباً للعدوى.",
+            "en": "May be inappropriate."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "علامات العدوى البولية العلوية تستدعي تقييماً عاجلاً لا الاكتفاء بتدبير التهاب مثانة بسيط.",
+        "en": "Features of upper UTI require urgent assessment rather than simple cystitis self-care."
+      },
+      "src": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+    },
+    {
+      "id": "ac26-mtx-weekly",
+      "level": 3,
+      "spec": "bone",
+      "specN": [
+        "العظام والروماتيزم",
+        "Bone & rheumatology"
+      ],
+      "patient": {
+        "ar": "امرأة 56 سنة",
+        "en": "Woman, 56"
+      },
+      "complaint": {
+        "ar": "وصفة ميثوتريكسات جديدة مكتوب عليها يومياً لالتهاب المفاصل الروماتويدي.",
+        "en": "New methotrexate prescription says daily for rheumatoid arthritis."
+      },
+      "history": {
+        "ar": "لا يوجد استطباب أورام.",
+        "en": "No cancer indication."
+      },
+      "meds": {
+        "ar": "ميثوتريكسات",
+        "en": "Methotrexate"
+      },
+      "q": {
+        "ar": "ما مسؤولية الصيدلي؟",
+        "en": "Pharmacist’s responsibility?"
+      },
+      "opts": [
+        {
+          "ar": "إيقاف عملية الصرف والتحقق من الطبيب؛ الجرعة المعتادة للروماتويد أسبوعية.",
+          "en": "Pause dispensing and verify with prescriber; usual rheumatoid arthritis regimen is weekly.",
+          "ok": true
+        },
+        {
+          "ar": "صرفها حسب المكتوب دون تحقق.",
+          "en": "Dispense as written without checking.",
+          "why": {
+            "ar": "خطر تسمم بسبب تكرار الجرعة.",
+            "en": "Risk of toxicity from excessive frequency."
+          }
+        },
+        {
+          "ar": "تقسيمها على أيام الأسبوع ذاتياً.",
+          "en": "Split across the week independently.",
+          "why": {
+            "ar": "لا يجوز تعديل الوصفة دون تحقق.",
+            "en": "Do not alter prescription without verification."
+          }
+        },
+        {
+          "ar": "إعطاء جرعة إضافية مع حمض الفوليك.",
+          "en": "Give extra methotrexate with folic acid.",
+          "why": {
+            "ar": "الفوليك لا يبرر خطأ التكرار.",
+            "en": "Folic acid does not justify a frequency error."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "الميثوتريكسات للأمراض الالتهابية عادة أسبوعي، وأخطاء التكرار اليومية خطرة. إذا أخذ جرعات زائدة يلزم تقييم عاجل.",
+        "en": "Inflammatory-disease methotrexate is usually weekly; daily frequency errors are dangerous. Excess doses require urgent assessment."
+      },
+      "src": "https://www.nhs.uk/medicines/methotrexate/"
+    },
+    {
+      "id": "ac26-mtx-trim",
+      "level": 3,
+      "spec": "safety",
+      "specN": [
+        "السلامة الدوائية",
+        "Medication safety"
+      ],
+      "patient": {
+        "ar": "رجل 62 سنة",
+        "en": "Man, 62"
+      },
+      "complaint": {
+        "ar": "وصفة تريميثوبريم جديدة أثناء علاج الميثوتريكسات.",
+        "en": "New trimethoprim prescription during methotrexate treatment."
+      },
+      "history": {
+        "ar": "روماتويد.",
+        "en": "Rheumatoid arthritis."
+      },
+      "meds": {
+        "ar": "ميثوتريكسات أسبوعياً",
+        "en": "Weekly methotrexate"
+      },
+      "q": {
+        "ar": "ما الخطوة قبل الصرف؟",
+        "en": "Step before dispensing?"
+      },
+      "opts": [
+        {
+          "ar": "التواصل مع الواصف لتجنب الجمع بسبب خطر كبت نخاع العظم.",
+          "en": "Contact prescriber to avoid combination due to bone-marrow suppression risk.",
+          "ok": true
+        },
+        {
+          "ar": "صرفهما دون سؤال.",
+          "en": "Dispense both without checking.",
+          "why": {
+            "ar": "التداخل مهم سريرياً.",
+            "en": "Clinically important interaction."
+          }
+        },
+        {
+          "ar": "فصل الدواءين ساعتين فقط.",
+          "en": "Separate by two hours only.",
+          "why": {
+            "ar": "الفصل لا يزيل خطر الكبت.",
+            "en": "Spacing does not remove marrow risk."
+          }
+        },
+        {
+          "ar": "زيادة الميثوتريكسات.",
+          "en": "Increase methotrexate.",
+          "why": {
+            "ar": "قد تزيد السمية.",
+            "en": "May increase toxicity."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "تريميثوبريم أو كوتريموكسازول مع الميثوتريكسات قد يزيدان سمية الدم؛ يلزم بديل أو خطة مختصة.",
+        "en": "Trimethoprim or co-trimoxazole with methotrexate increases haematological toxicity risk; seek an alternative or specialist plan."
+      },
+      "src": "https://sps.nhs.uk/articles/managing-interactions-with-methotrexate/"
+    },
+    {
+      "id": "ac26-lithium",
+      "level": 3,
+      "spec": "psych",
+      "specN": [
+        "الصحة النفسية",
+        "Mental health"
+      ],
+      "patient": {
+        "ar": "رجل 44 سنة",
+        "en": "Man, 44"
+      },
+      "complaint": {
+        "ar": "قيء وإسهال ورعاش خشن وصعوبة اتزان.",
+        "en": "Vomiting, diarrhoea, coarse tremor and poor balance."
+      },
+      "history": {
+        "ar": "اضطراب ثنائي القطب.",
+        "en": "Bipolar disorder."
+      },
+      "meds": {
+        "ar": "ليثيوم",
+        "en": "Lithium"
+      },
+      "q": {
+        "ar": "ما الإجراء؟",
+        "en": "Action?"
+      },
+      "opts": [
+        {
+          "ar": "اشتباه سمية الليثيوم؛ حجب الجرعة التالية وطلب تقييم عاجل ومستوى الليثيوم.",
+          "en": "Suspect lithium toxicity; withhold next dose and obtain urgent assessment and lithium level.",
+          "ok": true
+        },
+        {
+          "ar": "رفع الجرعة بسبب الرعاش.",
+          "en": "Increase dose because of tremor.",
+          "why": {
+            "ar": "قد يزيد السمية.",
+            "en": "May worsen toxicity."
+          }
+        },
+        {
+          "ar": "صرف مضاد إسهال فقط.",
+          "en": "Supply antidiarrhoeal only.",
+          "why": {
+            "ar": "يتجاهل علامات سمية عصبية.",
+            "en": "Ignores neurological toxicity signs."
+          }
+        },
+        {
+          "ar": "مراجعة بعد شهر.",
+          "en": "Review in a month.",
+          "why": {
+            "ar": "التأخير غير آمن.",
+            "en": "Unsafe delay."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "الأعراض الهضمية والعصبية أثناء الليثيوم تستدعي حجب الدواء والتقييم العاجل بما فيه وظائف الكلى ومستوى الليثيوم.",
+        "en": "GI and neurological symptoms on lithium warrant withholding treatment and urgent assessment including renal function and lithium level."
+      },
+      "src": "https://sps.nhs.uk/monitorings/lithium-monitoring/"
+    },
+    {
+      "id": "ac26-alendronate",
+      "level": 1,
+      "spec": "bone",
+      "specN": [
+        "العظام والروماتيزم",
+        "Bone & rheumatology"
+      ],
+      "patient": {
+        "ar": "امرأة 70 سنة",
+        "en": "Woman, 70"
+      },
+      "complaint": {
+        "ar": "تأخذ أليندرونات مع الإفطار ثم تستلقي.",
+        "en": "Takes alendronate with breakfast then lies down."
+      },
+      "history": {
+        "ar": "هشاشة عظام.",
+        "en": "Osteoporosis."
+      },
+      "meds": {
+        "ar": "أليندرونات فموي",
+        "en": "Oral alendronate"
+      },
+      "q": {
+        "ar": "أي إرشاد صحيح؟",
+        "en": "Which counselling is correct?"
+      },
+      "opts": [
+        {
+          "ar": "صباحاً قبل الطعام بماء عادي والبقاء منتصبة 30 دقيقة على الأقل وفق النشرة.",
+          "en": "Take in the morning before food with plain water and remain upright for at least 30 minutes as directed.",
+          "ok": true
+        },
+        {
+          "ar": "مع الحليب قبل النوم.",
+          "en": "With milk at bedtime.",
+          "why": {
+            "ar": "يؤثر الطعام والوضع على السلامة والامتصاص.",
+            "en": "Food and posture affect absorption and safety."
+          }
+        },
+        {
+          "ar": "الاستلقاء فوراً.",
+          "en": "Lie down immediately.",
+          "why": {
+            "ar": "يزيد خطر تهيج المريء.",
+            "en": "Increases oesophageal irritation risk."
+          }
+        },
+        {
+          "ar": "مضغ القرص العادي.",
+          "en": "Chew the standard tablet.",
+          "why": {
+            "ar": "تتبع تعليمات الشكل الصيدلاني.",
+            "en": "Follow formulation instructions."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "التوقيت والماء والوضع المنتصب يقللون مشكلات المريء ويحسنون الامتصاص.",
+        "en": "Timing, water and upright posture reduce oesophageal problems and support absorption."
+      },
+      "src": "https://www.nhs.uk/medicines/alendronic-acid/how-and-when-to-take-alendronic-acid/"
+    },
+    {
+      "id": "ac26-asthma-control",
+      "level": 2,
+      "spec": "resp",
+      "specN": [
+        "الجهاز التنفسي",
+        "Respiratory"
+      ],
+      "patient": {
+        "ar": "شاب 19 سنة",
+        "en": "Man, 19"
+      },
+      "complaint": {
+        "ar": "يطلب بخاخ سالبوتامول جديداً ويستخدمه يومياً.",
+        "en": "Requests salbutamol refill and uses it daily."
+      },
+      "history": {
+        "ar": "ربو، لا ضيق نفس حالياً.",
+        "en": "Asthma, no current breathlessness."
+      },
+      "meds": {
+        "ar": "سالبوتامول",
+        "en": "Salbutamol"
+      },
+      "q": {
+        "ar": "ما الإرشاد المناسب؟",
+        "en": "Appropriate advice?"
+      },
+      "opts": [
+        {
+          "ar": "مراجعة خطة الربو سريعاً مع الطبيب وتقنية البخاخ؛ الاستخدام المتكرر علامة ضعف السيطرة.",
+          "en": "Promptly review asthma plan and inhaler technique; frequent use suggests poor control.",
+          "ok": true
+        },
+        {
+          "ar": "اعتبار الاستخدام اليومي دليلاً على السيطرة الجيدة.",
+          "en": "Treat daily use as good control.",
+          "why": {
+            "ar": "قد يدل على العكس.",
+            "en": "May indicate the opposite."
+          }
+        },
+        {
+          "ar": "إيقاف جميع البخاخات.",
+          "en": "Stop all inhalers.",
+          "why": {
+            "ar": "ليس آمناً دون خطة.",
+            "en": "Unsafe without a plan."
+          }
+        },
+        {
+          "ar": "مضاعفة الاستخدام بلا تقييم.",
+          "en": "Increase use without assessment.",
+          "why": {
+            "ar": "لا يعالج ضعف السيطرة الأساسي.",
+            "en": "Does not address underlying poor control."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "تكرار الحاجة للسالبوتامول يستدعي مراجعة العلاج الوقائي والسيطرة على الربو.",
+        "en": "Frequent salbutamol need warrants review of preventive treatment and asthma control."
+      },
+      "src": "https://www.nhs.uk/medicines/salbutamol-inhaler/about-salbutamol-inhalers/"
+    },
+    {
+      "id": "ac26-statin-muscle",
+      "level": 2,
+      "spec": "cardio",
+      "specN": [
+        "القلب ومضادات التخثر",
+        "Cardiology & anticoagulation"
+      ],
+      "patient": {
+        "ar": "رجل 61 سنة",
+        "en": "Man, 61"
+      },
+      "complaint": {
+        "ar": "ألم عضلي غير مفسر مستمر منذ بدء الستاتين.",
+        "en": "Persistent unexplained muscle pain after starting a statin."
+      },
+      "history": {
+        "ar": "لا إصابة ولا تمرين حديث.",
+        "en": "No recent injury or exercise."
+      },
+      "meds": {
+        "ar": "أتورفاستاتين",
+        "en": "Atorvastatin"
+      },
+      "q": {
+        "ar": "ما الخطوة الأنسب؟",
+        "en": "Best next step?"
+      },
+      "opts": [
+        {
+          "ar": "التواصل مع الطبيب لتقييم الأعراض وCK حسب الحاجة؛ إحالة عاجلة إذا كانت شديدة.",
+          "en": "Contact clinician for symptom assessment and CK if indicated; urgent referral if severe.",
+          "ok": true
+        },
+        {
+          "ar": "رفع الجرعة.",
+          "en": "Increase dose.",
+          "why": {
+            "ar": "قد يزيد الأعراض.",
+            "en": "May worsen symptoms."
+          }
+        },
+        {
+          "ar": "تجاهل الألم كلياً.",
+          "en": "Ignore pain entirely.",
+          "why": {
+            "ar": "قد يكون أثراً دوائياً.",
+            "en": "May be an adverse effect."
+          }
+        },
+        {
+          "ar": "تبديل الدواء تلقائياً دون تقييم.",
+          "en": "Switch without assessment.",
+          "why": {
+            "ar": "يحتاج السبب إلى تقييم.",
+            "en": "Cause needs assessment."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "الأعراض العضلية غير المفسرة تستدعي تقييم الستاتين، وقد يشمل فحص CK.",
+        "en": "Unexplained muscle symptoms warrant statin assessment, potentially including CK."
+      },
+      "src": "https://sps.nhs.uk/monitorings/statins-monitoring/"
+    },
+    {
+      "id": "ac26-isotretinoin",
+      "level": 3,
+      "spec": "derm",
+      "specN": [
+        "الجلدية والحمل",
+        "Dermatology & pregnancy"
+      ],
+      "patient": {
+        "ar": "امرأة 25 سنة",
+        "en": "Woman, 25"
+      },
+      "complaint": {
+        "ar": "تطلب إعادة صرف إيزوتريتينوين وتقول إن اختبار الحمل إيجابي.",
+        "en": "Requests isotretinoin refill and reports a positive pregnancy test."
+      },
+      "history": {
+        "ar": "علاج حب شباب شديد.",
+        "en": "Severe acne treatment."
+      },
+      "meds": {
+        "ar": "إيزوتريتينوين فموي",
+        "en": "Oral isotretinoin"
+      },
+      "q": {
+        "ar": "ما الأولوية؟",
+        "en": "Priority?"
+      },
+      "opts": [
+        {
+          "ar": "عدم الصرف؛ إيقاف الاستخدام والتواصل العاجل مع الواصف المختص.",
+          "en": "Do not dispense; stop use and urgently contact the specialist prescriber.",
+          "ok": true
+        },
+        {
+          "ar": "الاستمرار حتى الموعد القادم.",
+          "en": "Continue until next appointment.",
+          "why": {
+            "ar": "خطر شديد على الجنين.",
+            "en": "Serious fetal risk."
+          }
+        },
+        {
+          "ar": "خفض الجرعة للنصف.",
+          "en": "Halve the dose.",
+          "why": {
+            "ar": "لا يجعل الاستخدام آمناً في الحمل.",
+            "en": "Does not make pregnancy use safe."
+          }
+        },
+        {
+          "ar": "الاكتفاء بفيتامينات الحمل.",
+          "en": "Only add prenatal vitamins.",
+          "why": {
+            "ar": "لا يمنع خطر الدواء.",
+            "en": "Does not prevent the medicine risk."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "الإيزوتريتينوين الفموي ممنوع في الحمل بسبب خطر أذية الجنين؛ يلزم تقييم متخصص عاجل.",
+        "en": "Oral isotretinoin is contraindicated in pregnancy due to fetal harm; urgent specialist assessment is needed."
+      },
+      "src": "https://www.nhs.uk/medicines/isotretinoin-roaccutane/"
+    },
+    {
+      "id": "ac26-levothyroxine",
+      "level": 1,
+      "spec": "endo",
+      "specN": [
+        "السكري والغدد",
+        "Diabetes & endocrine"
+      ],
+      "patient": {
+        "ar": "امرأة 37 سنة",
+        "en": "Woman, 37"
+      },
+      "complaint": {
+        "ar": "تريد مضاعفة ليفوثيروكسين بعد أن نسيت جرعة واقترب موعد التالية.",
+        "en": "Wants to double levothyroxine after a missed dose close to the next."
+      },
+      "history": {
+        "ar": "قصور درقي مستقر.",
+        "en": "Stable hypothyroidism."
+      },
+      "meds": {
+        "ar": "ليفوثيروكسين",
+        "en": "Levothyroxine"
+      },
+      "q": {
+        "ar": "ماذا تنصح؟",
+        "en": "Advice?"
+      },
+      "opts": [
+        {
+          "ar": "تجاوز المنسية عند قرب التالية، وعدم أخذ جرعتين معاً وفق النشرة.",
+          "en": "Skip when the next dose is close; do not take two together, following leaflet.",
+          "ok": true
+        },
+        {
+          "ar": "مضاعفة الجرعة دائماً.",
+          "en": "Always double.",
+          "why": {
+            "ar": "ليس الإرشاد المعتاد للجرعة المنسية.",
+            "en": "Not standard missed-dose advice."
+          }
+        },
+        {
+          "ar": "إيقاف العلاج نهائياً.",
+          "en": "Stop permanently.",
+          "why": {
+            "ar": "يحتاج علاجاً مستمراً حسب الوصفة.",
+            "en": "Prescribed ongoing therapy is needed."
+          }
+        },
+        {
+          "ar": "إضافة دواء للدرقية بلا مراجعة.",
+          "en": "Add another thyroid drug.",
+          "why": {
+            "ar": "لا داعي لتغيير العلاج بسبب نسيان واحد.",
+            "en": "One omission does not justify a new medicine."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "تعليمات الجرعة المنسية تعتمد على الدواء المحدد؛ لا تضاعف ليفوثيروكسين تلقائياً.",
+        "en": "Missed-dose instructions are medicine-specific; do not automatically double levothyroxine."
+      },
+      "src": "https://www.nhs.uk/medicines/levothyroxine/"
+    },
+    {
+      "id": "ac26-metformin-missed",
+      "level": 1,
+      "spec": "endo",
+      "specN": [
+        "السكري والغدد",
+        "Diabetes & endocrine"
+      ],
+      "patient": {
+        "ar": "رجل 50 سنة",
+        "en": "Man, 50"
+      },
+      "complaint": {
+        "ar": "نسي ميتفورمين ويريد جرعتين مع العشاء.",
+        "en": "Missed metformin and wants two doses at dinner."
+      },
+      "history": {
+        "ar": "سكري نوع ثاني.",
+        "en": "Type 2 diabetes."
+      },
+      "meds": {
+        "ar": "ميتفورمين",
+        "en": "Metformin"
+      },
+      "q": {
+        "ar": "ما النصيحة الصحيحة؟",
+        "en": "Correct advice?"
+      },
+      "opts": [
+        {
+          "ar": "تجاوز الجرعة المنسية والاستمرار في الموعد المعتاد دون مضاعفة.",
+          "en": "Skip the missed dose and continue usual schedule without doubling.",
+          "ok": true
+        },
+        {
+          "ar": "أخذ جرعتين معاً.",
+          "en": "Take both together.",
+          "why": {
+            "ar": "يزيد خطر الأعراض الجانبية.",
+            "en": "Increases adverse-effect risk."
+          }
+        },
+        {
+          "ar": "إيقاف الدواء أسبوعاً.",
+          "en": "Stop for a week.",
+          "why": {
+            "ar": "قد يضعف السيطرة على السكر.",
+            "en": "May worsen glucose control."
+          }
+        },
+        {
+          "ar": "استبداله بإنسولين من تلقاء نفسه.",
+          "en": "Independently replace with insulin.",
+          "why": {
+            "ar": "تغيير غير آمن دون خطة.",
+            "en": "Unsafe change without a plan."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "لا تعوض جرعة الميتفورمين المنسية بجرعة مضاعفة.",
+        "en": "Do not compensate for a missed metformin dose by doubling."
+      },
+      "src": "https://www.nhs.uk/medicines/metformin/"
+    },
+    {
+      "id": "ac26-para-excess",
+      "level": 2,
+      "spec": "otc",
+      "specN": [
+        "أدوية بدون وصفة",
+        "OTC"
+      ],
+      "patient": {
+        "ar": "رجل 29 سنة",
+        "en": "Man, 29"
+      },
+      "complaint": {
+        "ar": "أخذ كمية تتجاوز الجرعة المكتوبة من باراسيتامول مع مستحضر زكام، ويشعر أنه بخير.",
+        "en": "Took more than labelled paracetamol dose plus cold medicine; feels well."
+      },
+      "history": {
+        "ar": "لا أعراض حالياً.",
+        "en": "Currently asymptomatic."
+      },
+      "meds": {
+        "ar": "باراسيتامول ومستحضر مركب",
+        "en": "Paracetamol and combination product"
+      },
+      "q": {
+        "ar": "ما القرار؟",
+        "en": "Decision?"
+      },
+      "opts": [
+        {
+          "ar": "طلب تقييم طبي عاجل مع إحضار العبوات وتحديد الكميات والتوقيت.",
+          "en": "Seek urgent medical assessment with packs, quantities and timing.",
+          "ok": true
+        },
+        {
+          "ar": "الانتظار حتى ألم الكبد.",
+          "en": "Wait for liver pain.",
+          "why": {
+            "ar": "قد تتأخر علامات السمية.",
+            "en": "Toxicity signs can be delayed."
+          }
+        },
+        {
+          "ar": "أخذ جرعة أخرى.",
+          "en": "Take another dose.",
+          "why": {
+            "ar": "قد يزيد التعرض.",
+            "en": "May increase exposure."
+          }
+        },
+        {
+          "ar": "طمأنته لغياب الأعراض.",
+          "en": "Reassure because asymptomatic.",
+          "why": {
+            "ar": "غياب الأعراض لا يستبعد الخطر.",
+            "en": "No symptoms does not exclude harm."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "تجاوز الجرعة يستلزم المشورة الطبية العاجلة حتى دون أعراض بسبب خطر الأذية الكبدية.",
+        "en": "Exceeding the dose requires urgent medical advice even without symptoms because of liver injury risk."
+      },
+      "src": "https://www.nhs.uk/medicines/paracetamol-for-adults/"
+    },
+    {
+      "id": "ac26-meningitis",
+      "level": 2,
+      "spec": "triage",
+      "specN": [
+        "الفرز والإحالة",
+        "Triage & referral"
+      ],
+      "patient": {
+        "ar": "شاب 20 سنة",
+        "en": "Man, 20"
+      },
+      "complaint": {
+        "ar": "حمى وصداع شديد وتيبس الرقبة وتشوش.",
+        "en": "Fever, severe headache, neck stiffness and confusion."
+      },
+      "history": {
+        "ar": "تفاقم سريع.",
+        "en": "Rapid deterioration."
+      },
+      "meds": {
+        "ar": "لا يوجد",
+        "en": "None reported"
+      },
+      "q": {
+        "ar": "ما التصرف؟",
+        "en": "Action?"
+      },
+      "opts": [
+        {
+          "ar": "إحالة إسعافية فورية لاشتباه التهاب السحايا.",
+          "en": "Immediate emergency referral for suspected meningitis.",
+          "ok": true
+        },
+        {
+          "ar": "صرف مسكن ثم العودة غداً.",
+          "en": "Give analgesic and return tomorrow.",
+          "why": {
+            "ar": "يؤخر تقييم حالة خطرة.",
+            "en": "Delays serious-condition assessment."
+          }
+        },
+        {
+          "ar": "انتظار ظهور طفح.",
+          "en": "Wait for a rash.",
+          "why": {
+            "ar": "قد لا يظهر الطفح.",
+            "en": "Rash may be absent."
+          }
+        },
+        {
+          "ar": "افتراض صداع توتري.",
+          "en": "Assume tension headache.",
+          "why": {
+            "ar": "الحمى والتيبس والتشوش علامات إنذار.",
+            "en": "Fever, stiffness and confusion are red flags."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "اشتباه التهاب السحايا لا ينتظر اكتمال جميع العلامات أو ظهور طفح.",
+        "en": "Suspected meningitis does not require every sign or a rash before emergency assessment."
+      },
+      "src": "https://www.nhs.uk/conditions/meningitis/"
+    },
+    {
+      "id": "ac26-dehydration",
+      "level": 2,
+      "spec": "triage",
+      "specN": [
+        "الفرز والإحالة",
+        "Triage & referral"
+      ],
+      "patient": {
+        "ar": "امرأة 78 سنة",
+        "en": "Woman, 78"
+      },
+      "complaint": {
+        "ar": "إسهال ودوخة مستمرة عند الوقوف وقلة البول.",
+        "en": "Diarrhoea, persistent standing dizziness and reduced urine."
+      },
+      "history": {
+        "ar": "لا تستطيع تعويض السوائل جيداً.",
+        "en": "Unable to adequately replace fluids."
+      },
+      "meds": {
+        "ar": "لا معلومات مؤكدة",
+        "en": "Unknown"
+      },
+      "q": {
+        "ar": "ما القرار الأنسب؟",
+        "en": "Best decision?"
+      },
+      "opts": [
+        {
+          "ar": "تقييم طبي عاجل لاحتمال جفاف مهم مع مراجعة الأدوية.",
+          "en": "Urgent medical assessment for significant dehydration and medication review.",
+          "ok": true
+        },
+        {
+          "ar": "صرف مضاد إسهال فقط.",
+          "en": "Antidiarrhoeal alone.",
+          "why": {
+            "ar": "لا يعالج الجفاف المهم.",
+            "en": "Does not address significant dehydration."
+          }
+        },
+        {
+          "ar": "تأجيل التقييم أسبوعاً.",
+          "en": "Delay assessment a week.",
+          "why": {
+            "ar": "يزيد خطر المضاعفات.",
+            "en": "Increases complication risk."
+          }
+        },
+        {
+          "ar": "منع السوائل.",
+          "en": "Restrict all fluids.",
+          "why": {
+            "ar": "قد يزيد الجفاف.",
+            "en": "May worsen dehydration."
+          }
+        }
+      ],
+      "explain": {
+        "ar": "قلة البول والدوخة المستمرة مع فقد السوائل تستدعي تقييماً عاجلاً، خصوصاً لدى كبار السن.",
+        "en": "Reduced urine and persistent dizziness with fluid loss warrant urgent assessment, especially in older adults."
+      },
+      "src": "https://www.nhs.uk/conditions/dehydration/"
+    }
+  ]
 }
