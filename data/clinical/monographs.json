@@ -1,0 +1,77 @@
+{
+ "schema": 1,
+ "about": {
+  "ar": "ملخصات مُعاد صياغتها ومترجمة من صفحات الأدوية في موقع NHS (هيئة الصحة الوطنية البريطانية). لا نستنتج نسب شيوع غير مذكورة في المصدر. «شائعة» = مذكورة كأعراض شائعة في المصدر.",
+  "en": "Paraphrased and translated summaries of NHS medicines pages. We never infer frequencies the source does not state. 'Common' = listed as common side effects by the source.",
+  "emergencyJO": "911",
+  "checkedOn": "2026-12-15",
+  "reviewStatus": "pending-pharmacist-review"
+ },
+ "items": [
+  {"key":"paracetamol","match":["paracetamol","acetaminophen"],
+   "source":{"name":"NHS — Paracetamol for adults","url":"https://www.nhs.uk/medicines/paracetamol-for-adults/","reviewed":"2026-03-24"},
+   "common":[],
+   "commonNote":{"ar":"نادراً ما يسبب أعراضاً جانبية عند تناوله بالجرعة الصحيحة.","en":"Very rarely causes side effects when taken correctly."},
+   "serious":[
+    {"ar":"اصفرار الجلد أو بياض العينين أو غثيان مستمر (قد يدل على مشكلة في الكبد)","en":"Yellow skin or whites of the eyes, or ongoing sickness (possible liver problem)","act":"doctor"},
+    {"ar":"كدمات بسهولة أو نزيف متكرر من الأنف","en":"Bruising easily or frequent nosebleeds","act":"doctor"},
+    {"ar":"تورّم الحلق أو اللسان، طفح جلدي مرتفع مع حكة، صعوبة في التنفس (حساسية شديدة)","en":"Swollen throat or tongue, raised itchy rash, difficulty breathing (severe allergy)","act":"urgent"}],
+   "overdose":{"ar":"إذا تناولت أكثر من الجرعة المكتوبة على العبوة اطلب المساعدة الطبية فوراً حتى لو شعرت أنك بخير.","en":"If you took more than the pack says, get medical help straight away even if you feel well."},
+   "food":{"withFood":"any","alcohol":"ok","notes":[{"ar":"يمكن تناوله مع الطعام أو بدونه.","en":"Can be taken with or without food."},{"ar":"قد لا يناسب من يشرب الكحول بكثرة أو بانتظام؛ استشر الصيدلاني.","en":"May not suit people who drink heavily or regularly; ask your pharmacist."}]}},
+  {"key":"ibuprofen","match":["ibuprofen"],
+   "source":{"name":"NHS — Ibuprofen for adults","url":"https://www.nhs.uk/medicines/ibuprofen-for-adults/","reviewed":"2025-08-27"},
+   "common":[{"ar":"عسر هضم وألم في المعدة","en":"Indigestion and stomach ache"},{"ar":"غثيان أو تقيؤ","en":"Feeling or being sick"},{"ar":"صداع","en":"Headache"},{"ar":"طفح جلدي","en":"Rash"},{"ar":"دوخة","en":"Dizziness"},{"ar":"إسهال أو إمساك","en":"Diarrhoea or constipation"}],
+   "commonNote":{"ar":"الجل والبخاخ الموضعي يسببان أعراضاً جانبية أقل.","en":"Gel and spray cause fewer side effects."},
+   "serious":[
+    {"ar":"ألم في البطن، شحوب، قيء دم، أو براز أسود كالقطران (قرحة أو نزيف داخلي)","en":"Tummy pain, pale skin, vomiting blood, or black tar-like poo (ulcer or internal bleeding)","act":"doctor"},
+    {"ar":"ضيق نفس، دم في البول، أو تورم الكاحلين والقدمين واليدين (مشكلة في الكلى)","en":"Breathlessness, blood in urine, or swollen ankles, feet or hands (kidney problem)","act":"doctor"},
+    {"ar":"تورّم الحلق أو اللسان، طفح مع حكة، صعوبة في التنفس (حساسية شديدة)","en":"Swollen throat or tongue, itchy rash, difficulty breathing (severe allergy)","act":"urgent"}],
+   "food":{"withFood":"with","alcohol":"limit","notes":[{"ar":"يُفضّل تناول الأقراص والكبسولات مع الماء، مع الطعام أو بعده.","en":"Take tablets/capsules with water, ideally with or after food."},{"ar":"تجنّب الإكثار من الكحول لأنه يزيد خطر الأعراض الجانبية.","en":"Avoid drinking a lot of alcohol; it raises the risk of side effects."}]}},
+  {"key":"amoxicillin","match":["amoxicillin","amoxycillin"],"single":true,
+   "source":{"name":"NHS — Amoxicillin","url":"https://www.nhs.uk/medicines/amoxicillin/","reviewed":"2026-12-08"},
+   "common":[{"ar":"إسهال","en":"Diarrhoea"},{"ar":"غثيان","en":"Feeling sick"},{"ar":"طفح جلدي","en":"Rash"}],
+   "commonNote":{"ar":"قد يسبب دوخة لدى البعض؛ لا تقُد السيارة أو تستخدم آلات حتى تزول.","en":"Some people feel dizzy; do not drive or use machines until it passes."},
+   "serious":[
+    {"ar":"تفاعلات جلدية شديدة (تقرّحات أو تقشّر)","en":"Severe skin reactions (blistering or peeling)","act":"doctor"},
+    {"ar":"اصفرار الجلد أو العينين (مشكلة في الكبد)","en":"Yellow skin or eyes (liver problem)","act":"doctor"},
+    {"ar":"إسهال شديد أو دموي (التهاب القولون)","en":"Severe or bloody diarrhoea (colitis)","act":"doctor"},
+    {"ar":"تورّم الفم أو الحلق أو اللسان، صعوبة في التنفس، دوخة شديدة (حساسية شديدة)","en":"Swollen mouth, throat or tongue, difficulty breathing, severe dizziness (anaphylaxis)","act":"urgent"}],
+   "food":{"withFood":"any","alcohol":"ok","notes":[{"ar":"يمكن تناوله مع الطعام أو بدونه، والأكل والشرب كالمعتاد.","en":"Take with or without food; eat and drink as normal."}]}},
+  {"key":"metformin","match":["metformin"],"single":true,
+   "source":{"name":"NHS — Metformin","url":"https://www.nhs.uk/medicines/metformin/","reviewed":"2026-08-05"},
+   "common":[{"ar":"غثيان أو تقيؤ","en":"Feeling or being sick"},{"ar":"إسهال","en":"Diarrhoea"},{"ar":"ألم في البطن","en":"Tummy pain"},{"ar":"فقدان الشهية","en":"Loss of appetite"},{"ar":"تغيّر في الطعم","en":"Change in taste"},{"ar":"نقص فيتامين B12 (قد يسبب تعباً)","en":"Low vitamin B12 (can cause tiredness)"}],
+   "commonNote":{"ar":"معظمها يخف بعد أسبوعين تقريباً.","en":"Most ease after a couple of weeks."},
+   "serious":[
+    {"ar":"الحماض اللبني (زيادة الحمض في الدم): يحتاج مساعدة طارئة","en":"Lactic acidosis (too much acid in the blood): needs emergency help","act":"urgent"},
+    {"ar":"اصفرار الجلد أو العينين (التهاب الكبد)","en":"Yellow skin or eyes (hepatitis)","act":"doctor"},
+    {"ar":"تورّم الحلق أو اللسان، صعوبة في التنفس (حساسية شديدة)","en":"Swollen throat or tongue, difficulty breathing (anaphylaxis)","act":"urgent"}],
+   "food":{"withFood":"with","alcohol":"limit","notes":[{"ar":"يؤخذ عادةً مع الطعام.","en":"Usually taken with food."},{"ar":"قلّل الكحول لأنه يزيد خطر الأعراض الجانبية الخطيرة.","en":"Limit alcohol; it raises the risk of serious side effects."}]}},
+  {"key":"omeprazole","match":["omeprazole"],"single":true,
+   "source":{"name":"NHS — Omeprazole","url":"https://www.nhs.uk/medicines/omeprazole/","reviewed":"2025-09-17"},
+   "common":[{"ar":"صداع","en":"Headache"},{"ar":"ألم في المعدة","en":"Stomach pain"},{"ar":"غثيان أو تقيؤ","en":"Feeling or being sick"},{"ar":"إمساك أو إسهال","en":"Constipation or diarrhoea"},{"ar":"غازات","en":"Wind"}],
+   "serious":[
+    {"ar":"نقص فيتامين B12 (يزيد الخطر مع الاستخدام لسنة أو أكثر)","en":"Low vitamin B12 (higher risk with use for a year or more)","act":"doctor"},
+    {"ar":"ضعف العظام مع الاستخدام لمدة سنة أو أكثر","en":"Weakened bones with use for a year or more","act":"doctor"},
+    {"ar":"نوع من مرض الذئبة","en":"A type of lupus","act":"doctor"},
+    {"ar":"تورّم الحلق أو اللسان، صعوبة في التنفس (حساسية شديدة)","en":"Swollen throat or tongue, difficulty breathing (anaphylaxis)","act":"urgent"}],
+   "food":{"withFood":"any","alcohol":"avoid","notes":[{"ar":"يمكن تناوله مع الطعام أو بدونه، صباحاً في نفس الوقت يومياً (ومساءً إذا كانت الجرعة مرتين).","en":"With or without food, at the same time each morning (and evening if twice daily)."},{"ar":"يُفضّل تجنّب الكحول لأنه يزيد حموضة المعدة ويفاقم الأعراض.","en":"Best to avoid alcohol; it increases stomach acid and worsens symptoms."}]}},
+  {"key":"atorvastatin","match":["atorvastatin"],"single":true,
+   "source":{"name":"NHS — Atorvastatin","url":"https://www.nhs.uk/medicines/atorvastatin/","reviewed":"2026-06-23"},
+   "common":[{"ar":"صداع","en":"Headache"},{"ar":"دوخة","en":"Dizziness"},{"ar":"غثيان","en":"Feeling sick"},{"ar":"مشاكل هضمية (إمساك، إسهال، عسر هضم، غازات)","en":"Digestive problems (constipation, diarrhoea, indigestion, wind)"},{"ar":"آلام العضلات وتورّم المفاصل","en":"Muscle aches and swollen joints"},{"ar":"انسداد أو سيلان الأنف أو رعاف","en":"Blocked or runny nose, or nosebleeds"},{"ar":"مشاكل في النوم","en":"Sleep problems"}],
+   "serious":[
+    {"ar":"ألم أو ضعف عضلي غير مبرر (التهاب أو تلف العضلات)","en":"Unexplained muscle pain or weakness (muscle damage)","act":"doctor"},
+    {"ar":"اصفرار الجلد أو العينين (التهاب الكبد)","en":"Yellow skin or eyes (hepatitis)","act":"doctor"},
+    {"ar":"ألم شديد في أعلى البطن (التهاب البنكرياس)","en":"Severe upper tummy pain (pancreatitis)","act":"doctor"},
+    {"ar":"تورّم الحلق أو اللسان، صعوبة في التنفس (حساسية شديدة)","en":"Swollen throat or tongue, difficulty breathing (anaphylaxis)","act":"urgent"}],
+   "food":{"withFood":"any","alcohol":"limit","notes":[{"ar":"مرة يومياً بنفس الوقت، مع الطعام أو بدونه.","en":"Once a day at the same time, with or without food."},{"ar":"لا تشرب أكثر من كوب أو كوبين صغيرين من عصير الجريب فروت يومياً لأنه يزيد الأعراض الجانبية.","en":"No more than 1–2 small glasses of grapefruit juice a day; it increases side effects."},{"ar":"قلّل الكحول لأنه يزيد خطر مشاكل الكبد.","en":"Limit alcohol; it raises the risk of liver problems."}]}},
+  {"key":"amlodipine","match":["amlodipine"],"single":true,
+   "source":{"name":"NHS — Amlodipine","url":"https://www.nhs.uk/medicines/amlodipine/","reviewed":"2026-06-09"},
+   "common":[{"ar":"تورّم الكاحلين أو القدمين أو الساقين","en":"Swollen ankles, feet or legs"},{"ar":"صداع ودوخة ونعاس","en":"Headache, dizziness, sleepiness"},{"ar":"خفقان أو تسارع ضربات القلب","en":"Fast or pounding heartbeat"},{"ar":"احمرار الوجه أو الرقبة","en":"Flushed face or neck"},{"ar":"ألم في البطن وغثيان","en":"Tummy pain and feeling sick"},{"ar":"إمساك أو إسهال","en":"Constipation or diarrhoea"},{"ar":"تعب","en":"Tiredness"}],
+   "serious":[
+    {"ar":"ألم شديد مفاجئ في البطن لا يزول (التهاب البنكرياس)","en":"Sudden severe tummy pain that does not ease (pancreatitis)","act":"doctor"},
+    {"ar":"تقرّحات مؤلمة أو تقشّر الجلد","en":"Painful blistering sores or peeling skin","act":"urgent"},
+    {"ar":"نوبة قلبية (نادرة جداً)","en":"Heart attack (very rare)","act":"urgent"},
+    {"ar":"تورّم الحلق أو اللسان، صعوبة في التنفس (حساسية شديدة)","en":"Swollen throat or tongue, difficulty breathing (anaphylaxis)","act":"urgent"}],
+   "food":{"withFood":"any","alcohol":"limit","notes":[{"ar":"تجنّب الجريب فروت وعصيره لأنه يزيد احتمال الأعراض الجانبية.","en":"Avoid grapefruit and grapefruit juice; they increase side effects."},{"ar":"قلّل الكحول لأنه قد يخفض الضغط أكثر من اللازم.","en":"Limit alcohol; it can lower blood pressure too much."},{"ar":"يؤخذ مرة يومياً بنفس الوقت، قبل الأكل أو بعده.","en":"Once a day at the same time, before or after food."}]}}
+ ]
+}
