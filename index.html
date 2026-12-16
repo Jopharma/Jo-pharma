@@ -1372,6 +1372,14 @@ body:has(#chats:not(.hidden)) #agFab{display:none!important}
 <script src="/unified-academy.js"></script>
 <style>.jp6-error{border:1px solid var(--bd);padding:16px;border-radius:12px;color:var(--tx);background:var(--card);display:grid;gap:10px}.jp6-error button{justify-self:start}</style>
 <link rel="stylesheet" href="/unified.css">
+<style id="jp-lite-motion-css">
+/* Independent decorative layer; no app or backend changes. */
+body{isolation:isolate}
+#jp-lite-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;background:radial-gradient(ellipse at 100% 0%,rgba(21,153,138,.08),transparent 48%),radial-gradient(ellipse at 0 100%,rgba(111,156,247,.08),transparent 48%)}
+#jp-lite-bg[hidden]{display:none!important}
+#jp-lite-bg canvas{display:block;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce),print{#jp-lite-bg{display:none!important}}
+</style>
 </head>
 <body><dialog id="jp2dialog" class="jp2-dialog" aria-label="Jo Pharma search"></dialog>
 <a class="skip" href="#main" data-i="skip"></a>
@@ -4936,5 +4944,27 @@ window.jpPushSilent=()=>{if(!uid()||!lsG(KEY())||!('Notification' in window)||No
 setTimeout(()=>window.jpPushSilent(),5000);
 })();
 
-</script></body>
+</script><script id="jp-lite-motion-js">
+(()=>{'use strict';
+if(document.getElementById('jp-lite-bg'))return;
+const layer=document.createElement('div');layer.id='jp-lite-bg';layer.hidden=true;layer.setAttribute('aria-hidden','true');
+const canvas=document.createElement('canvas');layer.append(canvas);document.body.prepend(layer);
+const ctx=canvas.getContext('2d');if(!ctx){layer.remove();return;}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:700px)');
+// Keep the effect on public landing/browsing screens only, not health or chat forms.
+const screens=['home','search','cats','diseases','herbs','tools','students'].map(id=>document.getElementById(id)).filter(Boolean);
+let W=1,H=1,points=[],waves=[],raf=0,last=0,enabled=false,pageActive=true;
+const pointer={x:0,y:0,until:0};const colors=['8,126,115','111,156,247','70,190,170'];
+function resize(){W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);const d=Math.min(devicePixelRatio||1,mobile.matches?1:1.25);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);points=Array.from({length:mobile.matches?12:24},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.42,vy:(Math.random()-.5)*.42,r:1.5+Math.random()*1.4,c:colors[i%3]}));waves=[];pointer.until=0;}
+function draw(now){raf=0;if(!enabled)return;raf=requestAnimationFrame(draw);const step=1000/(mobile.matches?24:30);if(last&&now-last<step-1)return;const dt=last?Math.min((now-last)/step,2):1;last=now;ctx.clearRect(0,0,W,H);const reach=mobile.matches?125:165;
+for(const p of points){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<0||p.x>W){p.vx*=-1;p.x=Math.max(0,Math.min(W,p.x));}if(p.y<0||p.y>H){p.vy*=-1;p.y=Math.max(0,Math.min(H,p.y));}}
+for(let i=0;i<points.length;i++){const a=points[i];for(let j=i+1;j<points.length;j++){const b=points[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<reach){ctx.strokeStyle=`rgba(${a.c},${.32*(1-d/reach)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}if(pointer.until>now){const d=Math.hypot(a.x-pointer.x,a.y-pointer.y);if(d<150){ctx.strokeStyle=`rgba(${a.c},${.36*(1-d/150)})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();}}ctx.fillStyle=`rgba(${a.c},.48)`;ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill();}
+for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.r+=4*dt;if(w.r>150){waves.splice(i,1);continue;}ctx.strokeStyle=`rgba(21,153,138,${.28*(1-w.r/150)})`;ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,Math.PI*2);ctx.stroke();}}
+function sync(){const next=pageActive&&!document.hidden&&!reduced.matches&&screens.some(s=>!s.classList.contains('hidden'));if(next===enabled)return;enabled=next;layer.hidden=!next;if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(next){resize();raf=requestAnimationFrame(draw);}else{points=[];waves=[];canvas.width=canvas.height=1;}}
+function point(e){if(!enabled)return;pointer.x=e.clientX;pointer.y=e.clientY;pointer.until=performance.now()+600;}
+window.addEventListener('pointermove',point,{passive:true});window.addEventListener('pointerdown',e=>{if(!enabled)return;point(e);if(waves.length>=2)waves.shift();waves.push({x:e.clientX,y:e.clientY,r:0});},{passive:true});
+window.addEventListener('resize',()=>{if(enabled)resize();},{passive:true});document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',()=>{pageActive=false;sync();});window.addEventListener('pageshow',()=>{pageActive=true;sync();});if(reduced.addEventListener)reduced.addEventListener('change',sync);else reduced.addListener(sync);const obs=new MutationObserver(sync);for(const screen of screens)obs.observe(screen,{attributes:true,attributeFilter:['class']});sync();
+})();
+</script>
+</body>
 </html>
