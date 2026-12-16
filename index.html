@@ -1366,12 +1366,12 @@ body:has(#chats:not(.hidden)) #agFab{display:none!important}
 <link rel="stylesheet" href="/phase5.css">
 <script src="/azure-connect.js"></script>
 <script src="/phase4-chat.js"></script>
-<script src="/phase5-academy.js?v=clinical74"></script>
+<script src="/phase5-academy.js?v=academy574"></script>
 <script src="/phase6-catalogue.js"></script>
-<script src="/unified-sync.js?v=clinical74"></script>
-<script src="/unified-academy.js?v=clinical74"></script>
+<script src="/unified-sync.js?v=academy574"></script>
+<script src="/unified-academy.js?v=academy574"></script>
 <style>.jp6-error{border:1px solid var(--bd);padding:16px;border-radius:12px;color:var(--tx);background:var(--card);display:grid;gap:10px}.jp6-error button{justify-self:start}</style>
-<link rel="stylesheet" href="/unified.css?v=clinical74">
+<link rel="stylesheet" href="/unified.css?v=academy574">
 <style id="jp-lite-motion-css">
 /* Independent decorative layer; no app or backend changes. */
 body{isolation:isolate}
@@ -2156,9 +2156,9 @@ window.JPClinicalLegacy={cases:CXD,actions:CXA,labels:CXAL};
 
 function qRender(){
   const box=document.getElementById('students');if(!box)return;
-  const tabs=[['home',LL('نظرة عامة','Overview')],['universities',LL('الجامعات','Universities')],['cx',LL('الحالات السريرية','Clinical cases')],['ref',LL('المراجع','References')],['calc',LL('الحاسبات','Calculators')]];
+  const tabs=[['home',LL('نظرة عامة','Overview')],['universities',LL('الجامعات','Universities')],['plans',LL('الخطة الدراسية','Study plan')],['smart',LL('الدراسة الذكية','Smart Study')],['cx',LL('الحالات السريرية','Clinical cases')],['ref',LL('المراجع','References')],['calc',LL('الحاسبات','Calculators')]];
   if(!tabs.some(x=>x[0]===QZ.tab))QZ.tab='home';
-  let h=`<h1>Jo Pharma Academy</h1><p class="sub">${LL('مساحتك للتعلم والتدريب الصيدلاني','Your pharmacy learning and practice space')}</p><div class="jp5-tabs" aria-label="Academy">${tabs.map(x=>`<button type="button" class="stb${QZ.tab===x[0]?' on':''}" data-stab="${x[0]}" aria-pressed="${QZ.tab===x[0]}"><b>${x[1]}</b></button>`).join('')}</div>`;
+  let h=`${QZ.tab==='home'?'':'<h1>Jo Pharma Academy</h1>'}<div class="jp5-tabs${QZ.tab==='home'?' jp26-hidden':''}" aria-label="Academy">${tabs.map(x=>`<button type="button" class="stb${QZ.tab===x[0]?' on':''}" data-stab="${x[0]}" aria-pressed="${QZ.tab===x[0]}"><b>${x[1]}</b></button>`).join('')}</div>`;
   if(QZ.tab==='ref'){h+=`<div class="note i">${LL('قيم استرشادية عامة؛ تختلف حسب المختبر والإرشادات والحالة.','General guide values; they vary by lab, guideline and patient.')}</div>`+REF.map(g=>`<details class="item"><summary>${g[0]}</summary><div class="d" style="overflow-x:auto"><table class="rt">${g[1].map(r=>`<tr><td><b>${r[0]}</b></td><td dir="auto">${r[1]}</td><td><small class="mut" dir="auto">${r[2]}</small></td></tr>`).join('')}</table></div></details>`).join('')}
   else if(QZ.tab==='calc'){h+=`<div class="note i">${LL('حاسبات مساعدة؛ تأكد دائمًا من الجرعة بالنشرة أو المرجع قبل الصرف.','Helper calculators; always verify doses against the leaflet or a reference.')}</div>`+CALC.map((c,ci)=>`<details class="item"><summary>${LL(c.t[0],c.t[1])}</summary><div class="d" data-calc="${ci}">${c.f.map(f=>`<label class="mut"><small>${LL(f[1],f[2])}</small></label>`+(f[4]?`<select name="${f[0]}" aria-label="${esc(LL(f[1],f[2]))}">${f[4].map(o=>`<option value="${o[0]}"${o[0]===f[3]?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input name="${f[0]}" aria-label="${esc(LL(f[1],f[2]))}" type="number" inputmode="decimal" step="any" min="0" value="${f[3]||''}">`)).join('')}<div class="out"></div></div></details>`).join('')}
   else h+='<div id="jp5-host"></div>';
