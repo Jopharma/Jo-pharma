@@ -1366,7 +1366,7 @@ body:has(#chats:not(.hidden)) #agFab{display:none!important}
 <link rel="stylesheet" href="/phase5.css">
 <script src="/azure-connect.js?v=news1"></script>
 <script src="/phase4-chat.js"></script>
-<script src="/university-admin.js?v=news1"></script>
+<script src="/university-admin.js?v=news2"></script>
 <script src="/phase5-academy.js?v=news1"></script>
 <script src="/phase6-catalogue.js"></script>
 <script src="/unified-sync.js?v=academy574"></script>
@@ -3160,7 +3160,7 @@ function renderAuthUI(){
   }
   const bl=$('#bellBtn');
   bl.innerHTML='<span aria-hidden="true">🔔</span><span id="bellN" class="bdg2 hidden"></span>';
-  bl.setAttribute('aria-label',ut('منبّهات الأدوية','Medicine reminders'));bl.title=ut('منبّهات الأدوية','Medicine reminders');
+  bl.setAttribute('aria-label',ut('إشعاراتي','My notifications'));bl.title=ut('إشعاراتي','My notifications');
   updateBadge();
 }
 function authHTML(mode){
@@ -3422,7 +3422,7 @@ function openInst(p){INSTP=p||(isIOS()?'i':'a');$('#instB').innerHTML=instHTML(I
 document.addEventListener('click',async e=>{
   const T=e.target,c=s=>T.closest&&T.closest(s);let x;
   if(c('#authBtn')){U.u?openAcct():openAuth('in');return}
-  if(c('#bellBtn')){goTab('reminders');return}
+  if(c('#bellBtn')){if(window.JPNews?.openInbox){window.JPNews.openInbox();return}goTab('reminders');return}
   if(c('[data-inst]')){e.preventDefault();openInst();return}
   if(x=c('[data-instp]')){openInst(x.dataset.instp);return}
   if(c('[data-instgo]')){try{DEFP&&DEFP.prompt()}catch{}return}
