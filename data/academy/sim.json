@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "review": {"status": "draft"},
+ "dims": {"info":["جمع المعلومات","Information gathering"],"red":["اكتشاف علامات الخطر","Red flags"],"ix":["اكتشاف التداخلات","Interactions"],"comm":["التواصل مع المريض","Communication"],"ref":["معرفة متى يُحوَّل للطبيب","Referral"],"adv":["الإرشاد الصيدلاني","Counselling"]},
+ "scenarios": [
+  {"id":"s-back-warf","title":["مسكّن لمريض على الوارفارين","A painkiller for a patient on warfarin"],"level":1,
+   "start":"n1",
+   "nodes":{
+    "n1":{"say":["صباح الخير، بدي حبوب قوية لوجع الضهر لو سمحت.","Morning, I need some strong pills for back pain please."],
+      "ch":[
+       {"t":["أسأله: مين المريض؟ من متى الوجع؟ كيف بلّش؟ وهل في أدوية ثانية بتاخدها؟","Ask: who is it for, since when, how it started, and any other medicines?"],"go":"n2","s":{"info":3,"comm":2}},
+       {"t":["أعطيه إيبوبروفين 400 مباشرة لأنه شائع.","Hand over ibuprofen 400 straight away since it is common."],"go":"bad1","s":{"info":-2,"ix":-3}},
+       {"t":["أسأله فقط: قديش بدك علبة؟","Only ask: how many packs?"],"go":"n1b","s":{"comm":-1,"info":-1}}]},
+    "n1b":{"say":["علبة وحدة بتكفي. بس تكون قوية.","One pack is fine. Just make it strong."],
+      "ch":[{"t":["أتوقف وأسأل عن أدويته وأمراضه قبل الاختيار.","Pause and ask about his medicines and conditions first."],"go":"n2","s":{"info":2}},
+            {"t":["أعطيه ديكلوفيناك 50.","Give diclofenac 50."],"go":"bad1","s":{"ix":-3}}]},
+    "n2":{"say":["إلي 3 أيام من لما شلت غراض تقيلة. باخد دوا للقلب… وارفارين، وبيسوبرولول.","Three days since I lifted heavy stuff. I take heart medicine… warfarin and bisoprolol."],
+      "ch":[
+       {"t":["أسأل عن علامات الخطر: خدر أو ضعف بالرجلين؟ مشاكل بالتبول أو البراز؟ حرارة؟","Ask about red flags: leg numbness/weakness, bladder or bowel problems, fever?"],"go":"n3","s":{"red":3,"info":1}},
+       {"t":["الوارفارين ما إله علاقة بالمسكنات، أصرف إيبوبروفين.","Warfarin is unrelated to painkillers; supply ibuprofen."],"go":"bad1","s":{"ix":-3}}]},
+    "n3":{"say":["لا، ما في خدر ولا ضعف، والحمام طبيعي، وما عندي حرارة.","No numbness or weakness, toilet is normal, no fever."],
+      "ch":[
+       {"t":["أشرح بلغة بسيطة إن مسكنات الالتهاب بتزيد خطر النزيف مع الوارفارين، وأقترح باراسيتامول بالجرعة المكتوبة مع حركة خفيفة وكمادات دافئة، وأحكيله متى يراجع الطبيب.","Explain simply that anti-inflammatories raise bleeding risk with warfarin; suggest paracetamol as labelled with gentle activity and heat, and when to see a doctor."],"go":"good","s":{"ix":3,"adv":3,"comm":2,"ref":2}},
+       {"t":["أقترح جل إيبوبروفين موضعي بدل الحبوب بدون شرح.","Suggest ibuprofen gel instead of tablets without explanation."],"go":"mid","s":{"ix":1,"comm":-1}},
+       {"t":["أقترح أسبرين لأنه مسكن قديم وآمن.","Suggest aspirin as an old, safe painkiller."],"go":"bad2","s":{"ix":-3}}]},
+    "good":{"end":true,"say":["تمام، بفهم هيك أحسن. شكراً إلك.","Great, that makes sense. Thank you."],"fb":["ممتاز: جمعت المعلومات، استبعدت علامات الخطر، اكتشفت التداخل، واخترت بديلاً مناسباً مع إرشاد واضح.","Excellent: you gathered information, excluded red flags, caught the interaction and chose a suitable option with clear advice."]},
+    "mid":{"end":true,"fb":["مقبول جزئياً: امتصاص الجل أقل لكنه لا يلغي الحاجة للحذر مع الوارفارين، وكان يلزم شرح السبب وعلامات المراجعة.","Partly acceptable: gels are absorbed less but caution with warfarin still applies, and you needed to explain why and when to seek help."]},
+    "bad1":{"end":true,"fb":["فاتك سؤال أساسي عن الأدوية الأخرى: مسكنات الالتهاب مع الوارفارين تزيد خطر النزيف.","You missed asking about other medicines: NSAIDs with warfarin increase bleeding risk."]},
+    "bad2":{"end":true,"fb":["الأسبرين يزيد خطر النزيف مع الوارفارين أيضاً.","Aspirin also increases bleeding risk with warfarin."]}}},
+  {"id":"s-child-cough","title":["كحة عند طفل عمره 3 سنوات","Cough in a 3-year-old"],"level":2,
+   "start":"n1",
+   "nodes":{
+    "n1":{"say":["ابني عمره 3 سنين عنده كحة، بدي شراب كحة لو سمحتي.","My son is 3 and has a cough; I'd like a cough syrup please."],
+      "ch":[
+       {"t":["أسأل: من متى؟ في حرارة؟ كيف تنفسه وأكله وشربه؟ هل أخذ أي دواء؟","Ask: since when? fever? how are his breathing, eating and drinking? any medicines given?"],"go":"n2","s":{"info":3,"comm":2}},
+       {"t":["أعطيها شراب كحة مركّب للأطفال.","Give a combination children's cough syrup."],"go":"bad1","s":{"adv":-3,"info":-2}}]},
+    "n2":{"say":["من يومين، حرارته خفيفة، بياكل وبيشرب عادي، ونشيط.","Two days, mild temperature, eating and drinking normally, active."],
+      "ch":[
+       {"t":["أسأل إذا في صعوبة تنفس أو صفير أو تعب شديد أو قلة بالبول.","Ask about breathing difficulty, wheeze, unusual drowsiness or fewer wet nappies."],"go":"n3","s":{"red":3}},
+       {"t":["أطمّنها إنه رشح عادي وأنهي المحادثة.","Reassure it's a cold and end the conversation."],"go":"mid","s":{"red":-2,"ref":-1}}]},
+    "n3":{"say":["لا، تنفسه طبيعي وما في صفير.","No, his breathing is normal and no wheeze."],
+      "ch":[
+       {"t":["أوضح أن أدوية الكحة والرشح بدون وصفة لا يُنصح بها تحت 6 سنوات؛ أنصح بالسوائل والراحة، وملعقة عسل (مسموح فوق السنة)، وخافض حرارة للأطفال حسب العمر والوزن، ومراجعة الطبيب عند علامات الخطر أو إذا استمرت الحرارة أكثر من 5 أيام.","Explain that OTC cough/cold medicines are not advised under 6; recommend fluids, rest, a spoon of honey (fine over 1 year), a children's fever reducer per age/weight, and a doctor if red flags appear or fever lasts over 5 days."],"go":"good","s":{"adv":3,"ref":3,"comm":2}},
+       {"t":["أصرف مضاداً حيوياً احتياطياً.","Supply an antibiotic just in case."],"go":"bad2","s":{"adv":-3,"ref":-2}}]},
+    "good":{"end":true,"fb":["ممتاز: استبعدت علامات الخطر، وأعطيت إرشاداً آمناً يناسب العمر، ووضحت متى تراجع الطبيب.","Excellent: you excluded red flags, gave safe age-appropriate advice and explained when to see a doctor."]},
+    "mid":{"end":true,"fb":["كان يجب السؤال عن علامات الخطر (صعوبة التنفس، الجفاف، الخمول) وتوضيح متى تراجع الطبيب.","You should have asked about red flags (breathing difficulty, dehydration, drowsiness) and explained when to see a doctor."]},
+    "bad1":{"end":true,"fb":["أدوية الكحة والرشح بدون وصفة لا يُنصح بها للأطفال دون 6 سنوات، وكان يلزم جمع المعلومات أولاً.","OTC cough and cold medicines are not advised for children under 6, and information should be gathered first."]},
+    "bad2":{"end":true,"fb":["معظم الكحة عند الأطفال سببها فيروسي، والمضاد الحيوي يحتاج تقييماً طبياً.","Most children's coughs are viral; antibiotics need medical assessment."]}}}
+ ]
+}
