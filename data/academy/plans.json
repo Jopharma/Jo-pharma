@@ -1,0 +1,1180 @@
+{
+  "schema": 1,
+  "universities": {
+    "hu": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://hu.edu.jo/en/unitcenter/indexreg.aspx?t=0&cid=58000000&did=580000000&prgm=5001&unitid=40000000",
+      "links": [
+        [
+          "كلية العلوم الصيدلانية",
+          "Faculty of Pharmaceutical Sciences",
+          "https://hu.edu.jo/facnew/default.aspx?t=0&unitid=58000000"
+        ]
+      ],
+      "credits": 165,
+      "checked": "2026-12-16"
+    },
+    "ju": {
+      "year": null,
+      "kind": "document",
+      "url": "https://pharmacy.ju.edu.jo/ar/Arabic/Documents/02%20B.Sc%20in%20Arabic.pdf",
+      "links": [
+        [
+          "دكتور صيدلة — تعديل 2023",
+          "PharmD — 2023 amendment",
+          "https://pharmacy.ju.edu.jo/Documents/03%20PharmD%20in%20English%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%202023.pdf"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "just": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://www.just.edu.jo/FacultiesandDepartments/FacultyofPharmacy/Pages/studyplans.aspx",
+      "links": [
+        [
+          "البرامج الجامعية — تتضمن خطة 2026",
+          "Undergraduate programs — includes 2026 plan",
+          "https://www.just.edu.jo/FacultiesandDepartments/FacultyofPharmacy/Pages/Programs.aspx?degree=1"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "yu": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://pharmacy.yu.edu.jo/index.php/quality-assurance/regulations-of-quality-assurance",
+      "links": [
+        [
+          "كلية الصيدلة",
+          "Faculty of Pharmacy",
+          "https://pharmacy.yu.edu.jo/index.php/ar/"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "mutah": {
+      "year": "2023",
+      "kind": "archive",
+      "url": "https://pharmacy.mutah.edu.jo/StudyPlans/Forms/AllItems.aspx",
+      "links": [
+        [
+          "خطة الصيدلة 2023",
+          "Pharmacy plan 2023",
+          "https://pharmacy.mutah.edu.jo/StudyPlans/Forms/DispForm.aspx?ID=41"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "bau": {
+      "year": "2025/2026",
+      "kind": "document",
+      "url": "https://www.bau.edu.jo/Projects/Plans/Plans.aspx?colno=30&degno=2&planno=418&specno=86",
+      "links": [
+        [
+          "بوابة الخطط — اختر الكلية والبرنامج",
+          "Plans portal — select faculty and program",
+          "https://www.bau.edu.jo/Projects/Plans/Plans.aspx?colno=21&degno=2&planno=130&specno=86"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "gju": {
+      "year": null,
+      "kind": "unconfirmed",
+      "url": "https://www.gju.edu.jo/gju-programs/undergraduated",
+      "links": [],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "asu": {
+      "year": "2025/2026",
+      "kind": "document",
+      "url": "https://www.asu.edu.jo/en/college_program/pharmacy/study-plan/",
+      "links": [],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "aau": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://www.ammanu.edu.jo/admission/undergraduate-programs/pharmacy/",
+      "links": [
+        [
+          "بوابة الخطط",
+          "Study plans portal",
+          "https://edugate.ammanu.edu.jo/studyPlans"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "aau-arab": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://www.aau.edu.jo/en/admission/undergraduate-programs",
+      "links": [
+        [
+          "قسم الصيدلة",
+          "Pharmacy department",
+          "https://www.aau.edu.jo/en/academics/faculty-pharmacy/pharmacy-department"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "zuj": {
+      "year": "2026/2027",
+      "kind": "tree",
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_2_639304176474738443.pdf",
+      "links": [
+        [
+          "بوابة الخطط حسب الدفعة",
+          "Plan portal by cohort",
+          "https://portal.zuj.edu.jo/faces/ui/pages/guest/plan/index.xhtml"
+        ]
+      ],
+      "credits": 160,
+      "checked": "2026-12-16",
+      "years": [
+        {
+          "year": 1,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0420820",
+                  "credits": 3,
+                  "title": "General Chemistry for pharmacy students",
+                  "prereq": "—"
+                },
+                {
+                  "code": "0420824",
+                  "credits": 1,
+                  "title": "General Chemistry Lab for pharmacy students",
+                  "prereq": "*0420820"
+                },
+                {
+                  "code": "0420818",
+                  "credits": 3,
+                  "title": "Biology for pharmacy students",
+                  "prereq": "—"
+                },
+                {
+                  "code": "0420151",
+                  "credits": 3,
+                  "title": "National education",
+                  "prereq": "—"
+                },
+                {
+                  "code": "0420261",
+                  "credits": 3,
+                  "title": "Entrepreneurship and Innovation",
+                  "prereq": "—"
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0201111",
+                  "credits": 2,
+                  "title": "Physical Pharmacy",
+                  "prereq": "0420820"
+                },
+                {
+                  "code": "0201112",
+                  "credits": 3,
+                  "title": "Pharmaceutical Organic Chemistry (1)",
+                  "prereq": "0420820"
+                },
+                {
+                  "code": "0201133",
+                  "credits": 3,
+                  "title": "Anatomy and Physiology (1)",
+                  "prereq": "0420818"
+                },
+                {
+                  "code": "0420115",
+                  "credits": 3,
+                  "title": "Communication Skills in Arabic",
+                  "prereq": "Remedial Arabic Language"
+                },
+                {
+                  "code": "0420123",
+                  "credits": 3,
+                  "title": "Communication Skills in English",
+                  "prereq": "Remedial English Language"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0201210",
+                  "credits": 2,
+                  "title": "Analytical Chemistry",
+                  "prereq": "0201111"
+                },
+                {
+                  "code": "0201216",
+                  "credits": 3,
+                  "title": "Pharmaceutical Organic Chemistry (2)",
+                  "prereq": "0201212 (as printed; confirm with registrar)"
+                },
+                {
+                  "code": "0201237",
+                  "credits": 3,
+                  "title": "Pharmaceutical Microbiology",
+                  "prereq": "0201133"
+                },
+                {
+                  "code": "0201238",
+                  "credits": 1,
+                  "title": "Pharmaceutical Microbiology Lab",
+                  "prereq": "0201133 + 0201237*"
+                },
+                {
+                  "code": "0201280",
+                  "credits": 3,
+                  "title": "Anatomy and Physiology (2)",
+                  "prereq": "0201133"
+                },
+                {
+                  "code": "0201281",
+                  "credits": 1,
+                  "title": "Anatomy and Physiology Lab",
+                  "prereq": "0201133 + 0201280*"
+                },
+                {
+                  "code": "0420241",
+                  "credits": 3,
+                  "title": "Leadership and Social Responsibility",
+                  "prereq": "—"
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0201220",
+                  "credits": 3,
+                  "title": "Pharmaceutics",
+                  "prereq": "0201210"
+                },
+                {
+                  "code": "0201239",
+                  "credits": 3,
+                  "title": "Pathophysiology",
+                  "prereq": "0201280"
+                },
+                {
+                  "code": "0201313",
+                  "credits": 3,
+                  "title": "Pharmaceutical Biochemistry",
+                  "prereq": "0201216 + 0201280"
+                },
+                {
+                  "code": "0420171",
+                  "credits": 3,
+                  "title": "Life Skills",
+                  "prereq": "—"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Elective Requirement",
+                  "prereq": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0201224",
+                  "credits": 2,
+                  "title": "Pharmaceutical Dosage Forms (1)",
+                  "prereq": "0201220"
+                },
+                {
+                  "code": "0201310",
+                  "credits": 2,
+                  "title": "Medicinal Chemistry (1)",
+                  "prereq": "0201216 + 0201335*"
+                },
+                {
+                  "code": "0201335",
+                  "credits": 3,
+                  "title": "Pharmacology (1)",
+                  "prereq": "0201239"
+                },
+                {
+                  "code": "0201336",
+                  "credits": 2,
+                  "title": "Immunology",
+                  "prereq": "0201239 + 0201237"
+                },
+                {
+                  "code": "0201339",
+                  "credits": 1,
+                  "title": "Drug Information and Health Informatics",
+                  "prereq": "0201335* + 0201239"
+                },
+                {
+                  "code": "0201360",
+                  "credits": 3,
+                  "title": "Instrumental Analysis",
+                  "prereq": "0201216 + 0201210"
+                },
+                {
+                  "code": "0201361",
+                  "credits": 1,
+                  "title": "Pharmaceutical Analysis Lab",
+                  "prereq": "0420824 + 0201360*"
+                },
+                {
+                  "code": "0201380",
+                  "credits": 3,
+                  "title": "Clinical Biochemistry and Clinical Nutrition",
+                  "prereq": "0201239 + 0201313"
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0201362",
+                  "credits": 3,
+                  "title": "Medicinal Chemistry (2)",
+                  "prereq": "0201310 + 0201381*"
+                },
+                {
+                  "code": "0201363",
+                  "credits": 1,
+                  "title": "Medicinal Chemistry Lab",
+                  "prereq": "0201310 + 0201362*"
+                },
+                {
+                  "code": "0201364",
+                  "credits": 3,
+                  "title": "Chemistry of Natural Products",
+                  "prereq": "0201360"
+                },
+                {
+                  "code": "0201370",
+                  "credits": 2,
+                  "title": "Pharmaceutical Dosage Forms (2)",
+                  "prereq": "0201224"
+                },
+                {
+                  "code": "0201371",
+                  "credits": 1,
+                  "title": "Dispensing Lab",
+                  "prereq": "0201224 + 0201370*"
+                },
+                {
+                  "code": "0201381",
+                  "credits": 3,
+                  "title": "Pharmacology (2)",
+                  "prereq": "0201335"
+                },
+                {
+                  "code": "0201382",
+                  "credits": 1,
+                  "title": "Pharmacology Lab",
+                  "prereq": "0201335 + 0201381*"
+                },
+                {
+                  "code": "0201383",
+                  "credits": 1,
+                  "title": "Over the Counter Medicines",
+                  "prereq": "0201335"
+                },
+                {
+                  "code": "0201384",
+                  "credits": 1,
+                  "title": "Pharmacy Practice Lab (1)",
+                  "prereq": "0201335 + 0201383*"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0201372",
+                  "credits": 3,
+                  "title": "Biopharmaceutics & Pharmacokinetics",
+                  "prereq": "0201335 + 0201370"
+                },
+                {
+                  "code": "0201373",
+                  "credits": 1,
+                  "title": "Biopharmaceutics & Pharmacokinetics Lab",
+                  "prereq": "0201335 + 0201370 + 0201372*"
+                },
+                {
+                  "code": "0201416",
+                  "credits": 3,
+                  "title": "Medicinal Chemistry (3)",
+                  "prereq": "0201362 + 0201433*"
+                },
+                {
+                  "code": "0201433",
+                  "credits": 3,
+                  "title": "Pharmacology (3)",
+                  "prereq": "0201237 + 0201381 + 0201380*"
+                },
+                {
+                  "code": "0201434",
+                  "credits": 2,
+                  "title": "Toxicology",
+                  "prereq": "0201335"
+                },
+                {
+                  "code": "0201436",
+                  "credits": 3,
+                  "title": "Community Pharmacy Training (1)",
+                  "prereq": "0201384 + 0201381"
+                },
+                {
+                  "code": "0201442",
+                  "credits": 2,
+                  "title": "Phytotherapy",
+                  "prereq": "0201335 + 0201364"
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0201426",
+                  "credits": 2,
+                  "title": "Cosmetic Products",
+                  "prereq": "0201370"
+                },
+                {
+                  "code": "0201437",
+                  "credits": 3,
+                  "title": "Therapeutics & Clinical Pharmacy (1)",
+                  "prereq": "0201372 + 0201433"
+                },
+                {
+                  "code": "0201438",
+                  "credits": 3,
+                  "title": "Evidence-Based Practice",
+                  "prereq": "0201372 + 0201433 + 0201437*"
+                },
+                {
+                  "code": "0201439",
+                  "credits": 3,
+                  "title": "Community Pharmacy Training (2)",
+                  "prereq": "0201433 + 0201436"
+                },
+                {
+                  "code": "0201443",
+                  "credits": 3,
+                  "title": "Pharmaceutical Biotechnology",
+                  "prereq": "0201336"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "Program Elective Requirement",
+                  "prereq": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 5,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0201520",
+                  "credits": 1,
+                  "title": "Pharmaceutical Regulatory Affairs",
+                  "prereq": "0201439"
+                },
+                {
+                  "code": "0201525",
+                  "credits": 3,
+                  "title": "Pharmaceutical Technology",
+                  "prereq": "0201370"
+                },
+                {
+                  "code": "0201526",
+                  "credits": 1,
+                  "title": "Pharmaceutical Technology Lab",
+                  "prereq": "0201371 + 0201525*"
+                },
+                {
+                  "code": "0201530",
+                  "credits": 1,
+                  "title": "Clinical Cases Lab",
+                  "prereq": "0201437"
+                },
+                {
+                  "code": "0201535",
+                  "credits": 3,
+                  "title": "Therapeutics & Clinical Pharmacy (2)",
+                  "prereq": "0201437"
+                },
+                {
+                  "code": "0201560",
+                  "credits": 3,
+                  "title": "Pharmaceutical Marketing and Management",
+                  "prereq": "0201436"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "Program Elective Requirement",
+                  "prereq": null
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Elective Requirement",
+                  "prereq": null
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0201523",
+                  "credits": 2,
+                  "title": "Pharmacoeconomics",
+                  "prereq": "0201437"
+                },
+                {
+                  "code": "0201537",
+                  "credits": 3,
+                  "title": "Therapeutics & Clinical Pharmacy (3)",
+                  "prereq": "0201535"
+                },
+                {
+                  "code": "0201549",
+                  "credits": 1,
+                  "title": "Pharmacy Practice Lab (2) (Hospital)",
+                  "prereq": "0201535 + 0201537*"
+                },
+                {
+                  "code": "0201539",
+                  "credits": 1,
+                  "title": "Global and Public Health in Pharmacy",
+                  "prereq": "0201535 + 0201537*"
+                },
+                {
+                  "code": "0201544",
+                  "credits": 1,
+                  "title": "Pharmaceutical Ethics and Law",
+                  "prereq": "Regulatory Affairs"
+                },
+                {
+                  "code": "0201548",
+                  "credits": 3,
+                  "title": "Drug Delivery",
+                  "prereq": "0201525"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "Major Elective",
+                  "prereq": null
+                },
+                {
+                  "code": "0420191",
+                  "credits": 3,
+                  "title": "Military sciences",
+                  "prereq": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "uop": {
+      "year": "2022/2023",
+      "kind": "archive",
+      "url": "https://pharma.uop.edu.jo/En/Pharmacy/Documents/%D8%A7%D9%84%D8%AE%D8%B7%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%D8%A9%20%28%D8%B9%D8%B1%D8%A8%D9%8A%29%20%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D8%A9%2020232022.pdf",
+      "links": [
+        [
+          "خطة استرشادية أخرى منشورة",
+          "Another published guidance plan",
+          "https://pharma.uop.edu.jo/En/Pharmacy/Documents/GuidancePlan.pdf"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "iu": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://www.iu.edu.jo/index.php/en/applied-pharmaceutical-sciences/guiding-study-plan",
+      "links": [],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "pu": {
+      "year": "2026/2027",
+      "kind": "tree",
+      "url": "https://www.philadelphia.edu.jo/uploads/advisement-plan-2026-2027-en.pdf",
+      "links": [
+        [
+          "الخطط الاسترشادية حسب الدفعة",
+          "Advisement plans by cohort",
+          "https://www.philadelphia.edu.jo/advisement-plan-pharmacy"
+        ],
+        [
+          "الخطط الدراسية",
+          "Study plans",
+          "https://www.philadelphia.edu.jo/study-plan-pharmacy"
+        ]
+      ],
+      "credits": 160,
+      "checked": "2026-12-16",
+      "years": [
+        {
+          "year": 1,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0216122",
+                  "credits": 3,
+                  "title": "Mathematics and biostatistics",
+                  "prereq": "—"
+                },
+                {
+                  "code": "0216145",
+                  "credits": 3,
+                  "title": "General Chemistry for Health Sciences",
+                  "prereq": "—"
+                },
+                {
+                  "code": "0216155",
+                  "credits": 3,
+                  "title": "General Biology for Health Sciences",
+                  "prereq": "—"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0510120",
+                  "credits": 3,
+                  "title": "Pharmaceutical Organic Chemistry (1)",
+                  "prereq": "0216145"
+                },
+                {
+                  "code": "0521122",
+                  "credits": 3,
+                  "title": "Anatomy and Physiology (1)",
+                  "prereq": "0216155"
+                },
+                {
+                  "code": "0521124",
+                  "credits": 3,
+                  "title": "Pharmaceutical Analytical Chemistry",
+                  "prereq": "0216145"
+                },
+                {
+                  "code": "0510123",
+                  "credits": 1,
+                  "title": "Pharmaceutical Analytical Chemistry - practical",
+                  "prereq": "0521124*"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0521211",
+                  "credits": 2,
+                  "title": "Pharmaceutical Organic Chemistry (2)",
+                  "prereq": "0510120"
+                },
+                {
+                  "code": "0510205",
+                  "credits": 1,
+                  "title": "Pharmaceutical Organic Chemistry - practical",
+                  "prereq": "0521211*"
+                },
+                {
+                  "code": "0510206",
+                  "credits": 3,
+                  "title": "Pharmaceutical Instrumental Analysis",
+                  "prereq": "0521124"
+                },
+                {
+                  "code": "0510207",
+                  "credits": 1,
+                  "title": "Pharmaceutical Instrumental Analysis - practical",
+                  "prereq": "0510206*"
+                },
+                {
+                  "code": "0521216",
+                  "credits": 3,
+                  "title": "Anatomy and Physiology (2)",
+                  "prereq": "0521122"
+                },
+                {
+                  "code": "0520224",
+                  "credits": 3,
+                  "title": "Physical Pharmacy",
+                  "prereq": "0216122 + 0216099 (confirm with registrar)"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0510220",
+                  "credits": 3,
+                  "title": "Pharmaceutical Biochemistry",
+                  "prereq": "0521211"
+                },
+                {
+                  "code": "0510223",
+                  "credits": 3,
+                  "title": "Medical Pharmacognosy",
+                  "prereq": "0521211"
+                },
+                {
+                  "code": "0510222",
+                  "credits": 1,
+                  "title": "Pharmacognosy and Phytochemistry - practical",
+                  "prereq": "0510223*"
+                },
+                {
+                  "code": "0520303",
+                  "credits": 3,
+                  "title": "Pharmaceutics (1)",
+                  "prereq": "0520224"
+                },
+                {
+                  "code": "0520300",
+                  "credits": 3,
+                  "title": "Pathophysiology",
+                  "prereq": "0521216"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0510310",
+                  "credits": 3,
+                  "title": "Pharmaceutical Medicinal Chemistry (1)",
+                  "prereq": "0521211"
+                },
+                {
+                  "code": "0520322",
+                  "credits": 3,
+                  "title": "Pharmaceutics (2)",
+                  "prereq": "0520303"
+                },
+                {
+                  "code": "0520324",
+                  "credits": 1,
+                  "title": "Pharmaceutics - practical",
+                  "prereq": "0520322*"
+                },
+                {
+                  "code": "0521314",
+                  "credits": 3,
+                  "title": "Pharmacology (1)",
+                  "prereq": "0520300"
+                },
+                {
+                  "code": "0520301",
+                  "credits": 3,
+                  "title": "Microbiology and Immunology",
+                  "prereq": "0510220"
+                },
+                {
+                  "code": "0520302",
+                  "credits": 1,
+                  "title": "Microbiology and Immunology - practical",
+                  "prereq": "0520301*"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0510325",
+                  "credits": 3,
+                  "title": "Pharmaceutical Medicinal Chemistry (2)",
+                  "prereq": "0510310"
+                },
+                {
+                  "code": "0520430",
+                  "credits": 2,
+                  "title": "Cosmetics",
+                  "prereq": "0520322"
+                },
+                {
+                  "code": "0521323",
+                  "credits": 3,
+                  "title": "Pharmacology (2)",
+                  "prereq": "0521314"
+                },
+                {
+                  "code": "0520325",
+                  "credits": 2,
+                  "title": "Pharmaceutical Microbiology",
+                  "prereq": "0520301"
+                },
+                {
+                  "code": "0510415",
+                  "credits": 3,
+                  "title": "Clinical Biochemistry",
+                  "prereq": "0510220"
+                },
+                {
+                  "code": "0510416",
+                  "credits": 1,
+                  "title": "Clinical Biochemistry - practical",
+                  "prereq": "0510415*"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0521414",
+                  "credits": 3,
+                  "title": "Pharmaceutical Medicinal Chemistry (3)",
+                  "prereq": "0510325"
+                },
+                {
+                  "code": "0521412",
+                  "credits": 1,
+                  "title": "Pharmaceutical Medicinal Chemistry - practical",
+                  "prereq": "0521414*"
+                },
+                {
+                  "code": "0521324",
+                  "credits": 3,
+                  "title": "Pharmacology (3)",
+                  "prereq": "0521323"
+                },
+                {
+                  "code": "0520420",
+                  "credits": 3,
+                  "title": "Industrial Pharmacy",
+                  "prereq": "0520322"
+                },
+                {
+                  "code": "0521417",
+                  "credits": 3,
+                  "title": "Pharmacy Training I",
+                  "prereq": "0521314 + passing 90 credit hours"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "University Requirement Compulsory or Elective",
+                  "prereq": null
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0520431",
+                  "credits": 3,
+                  "title": "Biopharmaceutics and Pharmacokinetics",
+                  "prereq": "0521323"
+                },
+                {
+                  "code": "0521423",
+                  "credits": 3,
+                  "title": "Clinical Pharmacy and Therapeutics (1)",
+                  "prereq": "0521323"
+                },
+                {
+                  "code": "0521427",
+                  "credits": 3,
+                  "title": "Advanced Pharmaceutical Technology",
+                  "prereq": "0520420"
+                },
+                {
+                  "code": "0520425",
+                  "credits": 1,
+                  "title": "Pharmaceutical Technology - practical",
+                  "prereq": "0521427*"
+                },
+                {
+                  "code": "0521518",
+                  "credits": 3,
+                  "title": "Pharmacy Practice & Pharmaceutical Communication Skills",
+                  "prereq": "0521314"
+                },
+                {
+                  "code": "0521415",
+                  "credits": 3,
+                  "title": "Clinical Toxicology",
+                  "prereq": "0521314"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "year": 5,
+          "semesters": [
+            {
+              "term": 1,
+              "courses": [
+                {
+                  "code": "0521512",
+                  "credits": 3,
+                  "title": "Clinical Pharmacy and Therapeutics (2)",
+                  "prereq": "0521423"
+                },
+                {
+                  "code": "0510513",
+                  "credits": 3,
+                  "title": "Pharmaceutical Biotechnology",
+                  "prereq": "0510415"
+                },
+                {
+                  "code": "0520516",
+                  "credits": 2,
+                  "title": "Clinical Pharmacokinetics",
+                  "prereq": "0520431"
+                },
+                {
+                  "code": "0520517",
+                  "credits": 1,
+                  "title": "Clinical Applications in Pharmacokinetics - practical",
+                  "prereq": "0520516*"
+                },
+                {
+                  "code": "0521528",
+                  "credits": 2,
+                  "title": "Regulatory Affairs & Pharmaceutical Legislations",
+                  "prereq": "passing 90 credit hours"
+                },
+                {
+                  "code": "0521517",
+                  "credits": 3,
+                  "title": "Pharmacy Training II",
+                  "prereq": "0521417"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "Elective Core Requirement",
+                  "prereq": null
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "courses": [
+                {
+                  "code": "0521521",
+                  "credits": 3,
+                  "title": "Clinical Pharmacy and Therapeutics (3)",
+                  "prereq": "0521423 + 0521324"
+                },
+                {
+                  "code": "0521525",
+                  "credits": 3,
+                  "title": "Pharmacoeconomics & Pharmaceutical Marketing",
+                  "prereq": "passing 90 credit hours"
+                },
+                {
+                  "code": "0521519",
+                  "credits": 3,
+                  "title": "Artificial intelligence in Pharmacy",
+                  "prereq": "0216122 + passing 90 credit hours"
+                },
+                {
+                  "code": "0521418",
+                  "credits": 2,
+                  "title": "Over-the-counter (OTC) medications",
+                  "prereq": "0521323"
+                },
+                {
+                  "code": "—",
+                  "credits": 3,
+                  "title": "Elective Core Requirement",
+                  "prereq": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "zu": {
+      "year": null,
+      "kind": "document",
+      "url": "https://zu.edu.jo/ar/collage/pharmacology/Dept_Pharmacology/files/planshow.pdf",
+      "links": [],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "meu": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://newsite.meu.edu.jo/ar/study-plans/MEU_StudyPlan_Pharmacy_BA",
+      "links": [
+        [
+          "English study plan",
+          "English study plan",
+          "https://newsite.meu.edu.jo/study-plans/MEU_StudyPlan_Pharmacy_BA"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "jpu": {
+      "year": "2019",
+      "kind": "archive",
+      "url": "https://www.jpu.edu.jo/jpu/dept-plans.php?id=61",
+      "links": [
+        [
+          "الخطة الاسترشادية في بوابة الجامعة",
+          "University guidance plan portal",
+          "https://www.jpu.edu.jo/jpu/dept-curriculums-guide.php?id=28"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "jadara": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://www.jadara.edu.jo/eng/departments.php?dptid=226&flag=plans&type=mod_department",
+      "links": [
+        [
+          "دكتور صيدلة",
+          "Doctor of Pharmacy",
+          "https://www.jadara.edu.jo/eng/departments.php?dptid=255&flag=plans&type=mod_department"
+        ]
+      ],
+      "credits": null,
+      "checked": "2026-12-16"
+    },
+    "aum": {
+      "year": null,
+      "kind": "portal",
+      "url": "https://aum.edu.jo/academic/faculty-of-health-sciences/pharmacy",
+      "links": [],
+      "credits": null,
+      "checked": "2026-12-16"
+    }
+  }
+}
