@@ -1,7 +1,7 @@
 /* Only the new authenticated Connect operations use this base; Tiryak API stays untouched. */
 (function(root){'use strict';
 const BASE='https://jopharma-api-b2gzhehtaghnf0bm.eastasia-01.azurewebsites.net/api';
-const names=new Set(['jpSendPrescription','jpReadPrescription','jpDeleteMessage','jpScheduleDose','jpSetAdmin']);
+const names=new Set(['jpSendPrescription','jpReadPrescription','jpDeleteMessage','jpScheduleDose','jpSetAdmin','jpPublishUniversityNews']);
 function endpoint(name){if(!names.has(name))throw Error('Unknown operation');return BASE+'/connect/'+name}
 async function credentials(fb){const u=fb.auth.currentUser;if(!u)throw Error('Sign in first');const token=await u.getIdToken();if(fb.auth.currentUser?.uid!==u.uid)throw Error('Account changed');return {u,token}}
 function result(status,j){if(status>=200&&status<300&&j&&Object.prototype.hasOwnProperty.call(j,'result'))return j.result;throw Error(j?.error?.status||'Azure operation failed')}

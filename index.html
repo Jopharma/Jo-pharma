@@ -1364,14 +1364,15 @@ body:has(#chats:not(.hidden)) #agFab{display:none!important}
 <script src="/phase3-health.js"></script>
 <link rel="stylesheet" href="/phase4.css">
 <link rel="stylesheet" href="/phase5.css">
-<script src="/azure-connect.js"></script>
+<script src="/azure-connect.js?v=news1"></script>
 <script src="/phase4-chat.js"></script>
-<script src="/phase5-academy.js?v=academy574"></script>
+<script src="/university-admin.js?v=news1"></script>
+<script src="/phase5-academy.js?v=news1"></script>
 <script src="/phase6-catalogue.js"></script>
 <script src="/unified-sync.js?v=academy574"></script>
 <script src="/unified-academy.js?v=academy574"></script>
 <style>.jp6-error{border:1px solid var(--bd);padding:16px;border-radius:12px;color:var(--tx);background:var(--card);display:grid;gap:10px}.jp6-error button{justify-self:start}</style>
-<link rel="stylesheet" href="/unified.css?v=academy574">
+<link rel="stylesheet" href="/unified.css?v=news1">
 <style id="jp-lite-motion-css">
 /* Independent decorative layer; no app or backend changes. */
 body{isolation:isolate}
@@ -1437,6 +1438,7 @@ html.jp-motion-paused #cats *,html.jp-motion-paused #diseases *,html.jp-motion-p
   <section id="herbs" class="card tab hidden"><h1 data-i="nH"></h1><div class="note i" data-i="hn"></div><input id="hf" type="search" data-ph="filt" style="margin-top:8px"><div class="grid" id="hList"></div></section>
   <section id="favs" class="card tab hidden"><h1 data-i="nF"></h1><div id="fList"></div></section>
   <section id="students" class="card tab hidden"></section>
+<section id="academy-aut" class="card tab hidden jp5-uni"><h1>جامعة العقبة للتكنولوجيا</h1></section>
 <section id="academy-hu" class="card tab hidden jp5-uni"><h1>الجامعة الهاشمية</h1><span class="jp5-soon">قريباً</span><p class="jp5-soon-copy">محتوى الجامعة قيد التجهيز.</p><a class="btn sec" href="#students">العودة إلى الجامعات</a></section>
 <section id="academy-ju" class="card tab hidden jp5-uni"><h1>الجامعة الأردنية</h1><span class="jp5-soon">قريباً</span><p class="jp5-soon-copy">محتوى الجامعة قيد التجهيز.</p><a class="btn sec" href="#students">العودة إلى الجامعات</a></section>
 <section id="academy-just" class="card tab hidden jp5-uni"><h1>جامعة العلوم والتكنولوجيا الأردنية</h1><span class="jp5-soon">قريباً</span><p class="jp5-soon-copy">محتوى الجامعة قيد التجهيز.</p><a class="btn sec" href="#students">العودة إلى الجامعات</a></section>
@@ -1882,9 +1884,9 @@ function packListFromReference(m) {
   const items = m.relatedRecords.map(i => {
     const r = referenceRecords[i], pack = medicineById.get('jfda-' + r.recordId);
     if (!pack) return '';
-    const title = [r.tradeName,r.strength,r.pack].filter(Boolean).join(' · ');
+    const title = (pack.jpEdited?[pack.name,pack.strength,pack.pack]:[r.tradeName,r.strength,r.pack]).filter(Boolean).join(' · ');
     return '<a class="pm-pack" href="#med=' + esc(pack.id) + '" data-med="' + esc(pack.id) + '">' +
-      '<span dir="auto">' + esc(title) + '</span><b dir="ltr">' + esc(dinars(r.retailWithTax) || '—') + '</b></a>';
+      '<span dir="auto">' + esc(title) + '</span><b dir="ltr">' + esc((pack.jpEdited?pack.price:dinars(r.retailWithTax)) || '—') + '</b></a>';
   }).join('');
   return items ? '<section class="pm-blk"><h2>' + LL('عبوات مرتبطة في ملف الأدوية','Related packs in the registry') +
     '</h2><div class="pm-packs">' + items + '</div></section>' : '';
@@ -1928,7 +1930,7 @@ const FIXD=[
  [/glucose|glucometer|sun ?(cream|block|gel|protection)|^sodium chloride|^panthophil wash|denture|nebulizer/i,{category:'',indication:''}]
 ];
 const JP6_CATALOG = Object.freeze({"schema":1,"file":"/data/medicines-38bcd38a46798d56.json","sha256":"38bcd38a46798d5660815b34925f0edbd3b1bf33d169e0135f3bfc8795e07a46","bytes":4236217,"legacyRecords":6353,"registryRows":7954,"expectedMergedRecords":11969});
-let cataloguePending=null, catalogueError=false;
+let cataloguePending=null, catalogueError=false, jpOriginalMeds=null;
 const catalogueNotice=()=>`<div class="jp6-error" role="alert"><p>${LL('تعذّر تحميل دليل الأدوية. تحقق من اتصالك ثم أعد المحاولة.','The medicine catalogue could not be loaded. Check your connection and retry.')}</p><button type="button" class="btn sec" data-jp6-retry>${LL('إعادة المحاولة','Retry')}</button></div>`;
 async function loadMeds(){
   const data=await JP6Catalogue.load(JP6_CATALOG);
@@ -1946,18 +1948,22 @@ function index(){
   meds.forEach(m=>{const k=m.category||'__none';cnt.set(k,(cnt.get(k)||0)+1);(jp6Categories.get(k)||jp6Categories.set(k,[]).get(k)).push(m);
     const a=norm(m.active);if(a)(byAct.get(a)||byAct.set(a,[]).get(a)).push(m)});
 }
+// Rebuild the public catalogue overlay without altering original records or IDs.
+window.jpCatalogueAdminList=()=>isAdmin()&&jpOriginalMeds?jpOriginalMeds.map(m=>({id:m.id,name:m.name,active:m.active,category:m.category,price:m.price,company:m.company,manufacturer:m.manufacturer,strength:m.strength,pack:m.pack,barcode:m.barcode,indication:m.indication})):[];
+window.jpApplyCatalogueChanges=function(changes){if(!ready||!jpOriginalMeds)return false;const edits=new Map(changes.map(x=>[x.id,x]));const result=[];const fields=['name','active','category','price','company','manufacturer','strength','pack','barcode','indication'];function patch(base,d){const m={...base};if(!d)return m;for(const k of fields)if(typeof d[k]==='string')m[k]=d[k];m.jpEdited=true;m.jpSource=d.source;m.jpEditedAt=d.updatedAt;const identity=!base.name||['name','active','strength','pack','barcode'].some(k=>m[k]!==base[k]);if(identity){for(const k of ['registryRecord','relatedRecords','referenceKey','recordId','atc','img','bk','brand','oldPrice','oldPrice2020','priceFromFile','categoryFromRegistry','referenceMatch','warehouseKey','warehouseId','warehouseEn','warehouseAr','country','ownerAr','ownerEn','mfr'])delete m[k];m.registryOnly=true;m.key='';m.type=ptype(m.name.toLowerCase());m.sp=spec(m.name.toLowerCase());m.up=null;m.ul='';}m.priceFromFile=false;m.pv=pv(m.price);m.up=null;m.ul='';if(m.pv!=null&&m.sp){if(m.sp.n&&/tab|cap|sach|sup/.test(m.sp.form)){m.up=m.pv/m.sp.n;m.ul='unit'}else if(m.sp.vol&&m.sp.form==='liq'){m.up=m.pv/m.sp.vol*100;m.ul='100ml'}}m.h=SF.map(k=>norm(m[k]));m.hay=m.h.join(' ');return m}
+for(const b of jpOriginalMeds){const d=edits.get(b.id);edits.delete(b.id);if(d?.deleted)continue;result.push(patch(b,d))}for(const [id,d] of edits)if(id.startsWith('jpnew-')&&!d.deleted&&d.name)result.push(patch({id,slug:id},d));meds=result.sort((a,b)=>a.name.localeCompare(b.name,'en'));GROUPS=new Map();registryPeers.clear();for(const m of meds){if(m.key)(GROUPS.get(m.key)||GROUPS.set(m.key,[]).get(m.key)).push(m);if(m.referenceKey)(registryPeers.get(m.referenceKey)||registryPeers.set(m.referenceKey,[]).get(m.referenceKey)).push(m)}BR=null;index();$('#cM').textContent=meds.length;renderCats();renderLists();doSearch();renderFavs();if(location.hash.startsWith('#med='))showMed(location.hash.slice(5));return true};
 function reload(){
   if(ready)return Promise.resolve(true);
   if(cataloguePending)return cataloguePending;
   catalogueError=false;doSearch();
   cataloguePending=(async()=>{
-    try{meds=await loadMeds();const C=new Intl.Collator('en');meds.sort((a,b)=>C.compare(a.name||'',b.name||''));index();}
+    try{meds=await loadMeds();jpOriginalMeds=meds.map(m=>({...m}));const C=new Intl.Collator('en');meds.sort((a,b)=>C.compare(a.name||'',b.name||''));index();}
     catch(e){console.warn('Catalogue unavailable',e.message);meds=[];ready=false;catalogueError=true;MEDS_DATA=null;registry=null;columnPositions=null;referenceRecords=[];$('#cM').textContent='—';doSearch();if(location.hash.startsWith('#med='))showMed(location.hash.slice(5));return false}
     ready=true;window.jpUnifiedMeds=()=>meds.map(({name,active,category,indication,atc,id})=>({name,active,category,indication,atc,id}));$('#cM').textContent=meds.length;const p=new URLSearchParams(location.search);renderCats();
     if(p.get('w')&&[...$('#fw').options].some(o=>o.value===p.get('w')))$('#fw').value=p.get('w');
     if(p.get('q')&&!$('#q').value)$('#q').value=p.get('q');
     if(p.get('c')&&[...$('#fc').options].some(o=>o.value===p.get('c')))$('#fc').value=p.get('c');
-    doSearch();renderLists();renderFavs();route();dispatchEvent(new Event('jp6-catalogue-ready'));return true;
+    doSearch();renderLists();renderFavs();route();dispatchEvent(new Event('jp6-catalogue-ready'));window.JPNews?.startCatalogue();return true;
   })().finally(()=>{cataloguePending=null});return cataloguePending;
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-jp6-retry]'))reload()});
@@ -2617,7 +2623,7 @@ function showMed(id){
     [LL('التصنيف','Category'),m.category?ci.n:''],
     [LL('الصرف','Dispensing'),m.type?'':(rx?t('rxB'):t('rxN'))]
   ].filter(x=>x[1]);
-  const fx=`<dl class="pm-facts">${facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd dir="auto">${esc(b)}</dd></div>`).join('')}</dl>`;
+  const fx=(m.jpEdited?`<div class="note i">${LL('بيانات عدّلتها إدارة Jo Pharma؛ ليست تحديثاً رسمياً لسجل الغذاء والدواء. المصدر: ' ,'Edited by Jo Pharma; not an official registry update. Source: ')}${esc(m.jpSource||'')}</div>`:'')+`<dl class="pm-facts">${facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd dir="auto">${esc(b)}</dd></div>`).join('')}</dl>`;
   /* أقسام قابلة للطي */
   const sec=(ic,hd,body,open)=>body?`<details class="pm-sec" ${open?'open':''}><summary><span class="pm-si" aria-hidden="true">${ic}</span><span>${hd}</span></summary><div class="pm-sb">${body}</div></details>`:'';
   const para=x=>`<p>${esc(x)}</p>`;
@@ -2863,7 +2869,7 @@ const AUTH={
       window.jpConnectFB=FB;
       this.cloud=true;
       Au.onIdTokenChanged(FB.auth,async u=>{window.jpAdminClaimUid='';try{const claim=u&&await u.getIdTokenResult();if(u&&FB?.auth?.currentUser?.uid===u.uid&&claim?.claims?.admin===true)window.jpAdminClaimUid=u.uid}catch{}renderAuthUI();const ph=document.getElementById('jcPharm');if(ph)window.jcPharm?.(ph)});
-      Au.onAuthStateChanged(FB.auth,u=>{window.jpAuthStatus='ready';dispatchEvent(new Event('jp-auth-state'));window.jpConnectAuthChanged?.();return setUser(u?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0],email:u.email||''}:null)});
+      Au.onAuthStateChanged(FB.auth,u=>{window.jpAuthStatus='ready';dispatchEvent(new Event('jp-auth-state'));window.JPNews?.startCatalogue();window.jpConnectAuthChanged?.();return setUser(u?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0],email:u.email||''}:null)});
     }catch(e){console.error('Firebase init failed',e);FB=null;this.cloud=false;window.jpAuthStatus='unavailable';dispatchEvent(new Event('jp-auth-state'))}
   },
   need(){if(!this.cloud)throw fail('تسجيل الدخول غير متاح حالياً. تحقق من الاتصال وأعد المحاولة.','Sign-in is unavailable right now. Check your connection and try again.')},
@@ -4610,7 +4616,7 @@ function drawPharm(el){const u=cur();if(!u)return drawGuest(el);const st=pharmSt
   else if(st==='rejected')html=rejectedCard();
   else html=wizardHTML();
   if(st!=='approved')html+=teamJoinCard(u);
-  if(admin(u))html+=`<div class="pf-list"><button type="button" class="pf-row" data-jc-approvals><span class="pf-ri" aria-hidden="true">🛡️</span><span class="pf-rt">${L('طلبات الصيدليات (أدمن)','Pharmacy applications (admin)')}</span><span class="pf-chev" aria-hidden="true">‹</span></button></div>`;
+  if(admin(u))html+=`<div class="pf-list"><button type="button" class="pf-row" data-jp-open-admin><span class="pf-rt">${L('إدارة الأدوية وأخبار الجامعات','Manage medicines and university news')}</span><span class="pf-chev">‹</span></button></div><div class="pf-list"><button type="button" class="pf-row" data-jc-approvals><span class="pf-ri" aria-hidden="true">🛡️</span><span class="pf-rt">${L('طلبات الصيدليات (أدمن)','Pharmacy applications (admin)')}</span><span class="pf-chev" aria-hidden="true">‹</span></button></div>`;
   el.innerHTML=html;
   if(st==='none')bindWizard(el);
   if(st==='approved')bindDash(el,u);
@@ -4924,7 +4930,7 @@ async function register(ask){
   return token}
 
 /* إشعار والصفحة مفتوحة: شريط داخل الموقع */
-function foreground(d){if(!uid()||!lsG(KEY())||d.recipientUid!==uid())return;if(d.type==='dose'){if(document.visibilityState!=='visible')navigator.serviceWorker.getRegistration(SCOPE).then(r=>r?.showNotification(L('حان موعد جرعتك','Time for your dose'),{body:L('راجع منبّهاتك','Review reminders'),tag:'jp-dose-'+d.at,icon:'/icon-192.png',data:{jpDose:true,uid:uid()}})).catch(()=>{});return;}const id=window.JP4.validId(d.chatId)?d.chatId:'';if(!id)return;
+function foreground(d){if(!uid()||!lsG(KEY())||d.recipientUid!==uid())return;if(d.type==='universityNews'){window.JPNews?.foreground(d);return;}if(d.type==='dose'){if(document.visibilityState!=='visible')navigator.serviceWorker.getRegistration(SCOPE).then(r=>r?.showNotification(L('حان موعد جرعتك','Time for your dose'),{body:L('راجع منبّهاتك','Review reminders'),tag:'jp-dose-'+d.at,icon:'/icon-192.png',data:{jpDose:true,uid:uid()}})).catch(()=>{});return;}const id=window.JP4.validId(d.chatId)?d.chatId:'';if(!id)return;
   if(id&&location.hash==='#chats/'+encodeURIComponent(id)&&document.visibilityState==='visible')return;
   document.querySelector('.jp-pbar')?.remove();
   const b=document.createElement('button');b.type='button';b.className='jp-pbar';
