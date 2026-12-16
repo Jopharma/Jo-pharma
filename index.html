@@ -261,7 +261,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .bn .bdg2{top:0;inset-inline-end:10px;border-color:var(--hd)}
 
 .hmb{display:none}
-@media(max-width:700px){.hmb{display:inline-flex}.tl #bellBtn{display:none}}
+@media(max-width:700px){.hmb{display:inline-flex}.tl #bellBtn{display:inline-flex}}
 /* ===== شريط علوي مرتّب: [☰ شعار حساب] ... [مظهر | لغة] ===== */
 header{align-items:center}
 .hl{flex:1 1 auto;min-width:0}
@@ -1366,7 +1366,7 @@ body:has(#chats:not(.hidden)) #agFab{display:none!important}
 <link rel="stylesheet" href="/phase5.css">
 <script src="/azure-connect.js?v=news1"></script>
 <script src="/phase4-chat.js"></script>
-<script src="/university-admin.js?v=news2"></script>
+<script src="/university-admin.js?v=news3"></script>
 <script src="/phase5-academy.js?v=news1"></script>
 <script src="/phase6-catalogue.js"></script>
 <script src="/unified-sync.js?v=academy574"></script>
@@ -1407,15 +1407,15 @@ body{isolation:isolate}
 @keyframes jpHerbIn{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:none}}
 html.jp-motion-paused #cats *,html.jp-motion-paused #diseases *,html.jp-motion-paused #dpage *,html.jp-motion-paused #herbs *,html.jp-motion-paused #cats *:after,html.jp-motion-paused #diseases *:after,html.jp-motion-paused #herbs *:after{animation-play-state:paused!important}
 </style>
-</head>
+<style>#bellBtn{display:inline-flex!important;position:relative;align-items:center;justify-content:center;flex-shrink:0}#bellBtn #bellN{display:none!important}#bellBtn #jpInboxN:not(.hidden){display:block} @media(max-width:700px){header .hl{gap:4px;min-width:0}header .hl #bellBtn{min-width:34px;width:36px;height:36px;padding:0}header .tl{gap:3px}header .tl .hb{min-width:35px;min-height:36px;height:36px;padding:0 5px}header .logo{font-size:1rem}header .logo img{width:27px;height:27px}} @media(max-width:370px){header .logo{font-size:.9rem}header .logo img{width:25px;height:25px}header .tl .hb{min-width:32px}header .hl #bellBtn{width:32px;min-width:32px}}</style></head>
 <body><dialog id="jp2dialog" class="jp2-dialog" aria-label="Jo Pharma search"></dialog>
 <a class="skip" href="#main" data-i="skip"></a>
 <header>
-  <div class="hl"><button class="hb ic hmb" id="menuBtn" type="button" data-menu aria-haspopup="dialog" aria-controls="moreM" aria-expanded="false" aria-label="Menu">☰</button><a class="logo" href="#home" data-go="home" aria-label="Jo Pharma"><img src="/logo.png" width="38" height="38" alt="" decoding="async"><b><i>JO</i> Pharma</b></a></div>
+  <div class="hl"><button class="hb ic hmb" id="menuBtn" type="button" data-menu aria-haspopup="dialog" aria-controls="moreM" aria-expanded="false" aria-label="Menu">☰</button><a class="logo" href="#home" data-go="home" aria-label="Jo Pharma"><img src="/logo.png" width="38" height="38" alt="" decoding="async"><b><i>JO</i> Pharma</b></a><button id="bellBtn" class="hb ic" type="button" aria-label="Notifications"></button></div>
   <nav aria-label="main">
     <button type="button" data-go="home" data-i="nHome">الرئيسية</button><button type="button" data-go="search" data-i="nS"></button><button type="button" data-go="tools" data-i="nT"></button><button type="button" data-go="students" data-i="nSt"></button><button type="button" data-go="herbs" data-i="nH"></button><button type="button" data-go="reminders" data-i="remN"></button>
   </nav>
-  <div class="tl"><button class="hb ic" type="button" data-go="favs" data-al="nF" aria-label="Favorites" style="position:relative">★<span class="bdg hidden fbd" id="fN"></span></button><button id="admBtn" class="hb ic hidden" type="button" title="Admin" aria-label="Admin">📊</button><button id="bellBtn" class="hb ic" type="button"></button><button id="authBtn" class="hb" type="button" aria-haspopup="dialog"></button><button id="thBtn" class="hb ic" type="button" data-al="thN" aria-label="Theme" aria-pressed="false">🌙</button><button id="langBtn" class="hb" type="button" data-al="lngN" aria-label="Language"></button></div>
+  <div class="tl"><button class="hb ic" type="button" data-go="favs" data-al="nF" aria-label="Favorites" style="position:relative">★<span class="bdg hidden fbd" id="fN"></span></button><button id="admBtn" class="hb ic hidden" type="button" title="Admin" aria-label="Admin">📊</button><button id="authBtn" class="hb" type="button" aria-haspopup="dialog"></button><button id="thBtn" class="hb ic" type="button" data-al="thN" aria-label="Theme" aria-pressed="false">🌙</button><button id="langBtn" class="hb" type="button" data-al="lngN" aria-label="Language"></button></div>
 </header>
 
 <main id="main">
@@ -1949,7 +1949,7 @@ function index(){
     const a=norm(m.active);if(a)(byAct.get(a)||byAct.set(a,[]).get(a)).push(m)});
 }
 // Rebuild the public catalogue overlay without altering original records or IDs.
-window.jpCatalogueAdminList=()=>isAdmin()&&jpOriginalMeds?jpOriginalMeds.map(m=>({id:m.id,name:m.name,active:m.active,category:m.category,price:m.price,company:m.company,manufacturer:m.manufacturer,strength:m.strength,pack:m.pack,barcode:m.barcode,indication:m.indication})):[];
+window.jpCatalogueAdminList=()=>window.JPNews?.isAdmin?.()&&jpOriginalMeds?jpOriginalMeds.map(m=>({id:m.id,name:m.name,active:m.active,category:m.category,price:m.price,company:m.company,manufacturer:m.manufacturer,strength:m.strength,pack:m.pack,barcode:m.barcode,indication:m.indication})):[];
 window.jpApplyCatalogueChanges=function(changes){if(!ready||!jpOriginalMeds)return false;const edits=new Map(changes.map(x=>[x.id,x]));const result=[];const fields=['name','active','category','price','company','manufacturer','strength','pack','barcode','indication'];function patch(base,d){const m={...base};if(!d)return m;for(const k of fields)if(typeof d[k]==='string')m[k]=d[k];m.jpEdited=true;m.jpSource=d.source;m.jpEditedAt=d.updatedAt;const identity=!base.name||['name','active','strength','pack','barcode'].some(k=>m[k]!==base[k]);if(identity){for(const k of ['registryRecord','relatedRecords','referenceKey','recordId','atc','img','bk','brand','oldPrice','oldPrice2020','priceFromFile','categoryFromRegistry','referenceMatch','warehouseKey','warehouseId','warehouseEn','warehouseAr','country','ownerAr','ownerEn','mfr'])delete m[k];m.registryOnly=true;m.key='';m.type=ptype(m.name.toLowerCase());m.sp=spec(m.name.toLowerCase());m.up=null;m.ul='';}m.priceFromFile=false;m.pv=pv(m.price);m.up=null;m.ul='';if(m.pv!=null&&m.sp){if(m.sp.n&&/tab|cap|sach|sup/.test(m.sp.form)){m.up=m.pv/m.sp.n;m.ul='unit'}else if(m.sp.vol&&m.sp.form==='liq'){m.up=m.pv/m.sp.vol*100;m.ul='100ml'}}m.h=SF.map(k=>norm(m[k]));m.hay=m.h.join(' ');return m}
 for(const b of jpOriginalMeds){const d=edits.get(b.id);edits.delete(b.id);if(d?.deleted)continue;result.push(patch(b,d))}for(const [id,d] of edits)if(id.startsWith('jpnew-')&&!d.deleted&&d.name)result.push(patch({id,slug:id},d));meds=result.sort((a,b)=>a.name.localeCompare(b.name,'en'));GROUPS=new Map();registryPeers.clear();for(const m of meds){if(m.key)(GROUPS.get(m.key)||GROUPS.set(m.key,[]).get(m.key)).push(m);if(m.referenceKey)(registryPeers.get(m.referenceKey)||registryPeers.set(m.referenceKey,[]).get(m.referenceKey)).push(m)}BR=null;index();$('#cM').textContent=meds.length;renderCats();renderLists();doSearch();renderFavs();if(location.hash.startsWith('#med='))showMed(location.hash.slice(5));return true};
 function reload(){
@@ -2842,7 +2842,11 @@ const FBE={
  'auth/invalid-credential':BADC,'auth/wrong-password':BADC,'auth/user-not-found':BADC,
  'auth/too-many-requests':['محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.','Too many attempts. Please wait and try again.'],
  'auth/network-request-failed':['تحقق من اتصالك بالإنترنت.','Check your internet connection.'],
- 'auth/popup-closed-by-user':['أُغلقت نافذة Google قبل إكمال الدخول.','The Google window was closed before signing in.'],
+ 'auth/popup-closed-by-user':['أُغلقت نافذة Google قبل إكمال الدخول. إذا بقيت بيضاء، افتح jopharma.net مباشرة في Safari وحاول مرة أخرى.','The Google window was closed before signing in. If it stayed blank, open jopharma.net directly in Safari and retry.'],
+ 'auth/popup-blocked':['المتصفح منع نافذة Google. افتح الموقع مباشرة في Safari أو Chrome واسمح بالنوافذ المنبثقة.','The browser blocked the Google window. Open the site directly in Safari or Chrome and allow pop-ups.'],
+ 'auth/cancelled-popup-request':['هناك محاولة دخول أخرى. أغلق نافذة Google السابقة وحاول من جديد.','Another sign-in attempt is active. Close the earlier Google window and retry.'],
+ 'auth/web-storage-unsupported':['تعذر استخدام تخزين المتصفح لتسجيل الدخول. افتح الموقع مباشرة في متصفح عادي.','Browser storage is unavailable for sign-in. Open the website in a regular browser.'],
+ 'auth/operation-not-allowed':['طريقة الدخول غير مفعّلة في Firebase Authentication.','This sign-in method is not enabled in Firebase Authentication.'],
  'auth/unauthorized-domain':['هذا النطاق غير مضاف في إعدادات Firebase.','This domain is not authorized in Firebase.']
 };
 const errMsg=e=>{if(e&&e.own)return e.message;const m=FBE[e&&e.code];return m?ut(m[0],m[1]):ut('حدث خطأ، حاول مرة أخرى.','Something went wrong. Please try again.')};
@@ -2859,7 +2863,7 @@ const saveLog=L=>{const cut=iso(addD(new Date(),-3));['fired','taken','skip','pr
 const AUTH={
   cloud:false,
   async init(){
-    await setUser(null);
+    try{await setUser(null)}catch(e){console.warn('Guest UI initialization failed',e)}
     if(!FIREBASE_CONFIG){window.jpAuthStatus='unavailable';dispatchEvent(new Event('jp-auth-state'));return}
     try{
       const b='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -2869,7 +2873,15 @@ const AUTH={
       window.jpConnectFB=FB;
       this.cloud=true;
       Au.onIdTokenChanged(FB.auth,async u=>{window.jpAdminClaimUid='';try{const claim=u&&await u.getIdTokenResult();if(u&&FB?.auth?.currentUser?.uid===u.uid&&claim?.claims?.admin===true)window.jpAdminClaimUid=u.uid}catch{}renderAuthUI();const ph=document.getElementById('jcPharm');if(ph)window.jcPharm?.(ph)});
-      Au.onAuthStateChanged(FB.auth,u=>{window.jpAuthStatus='ready';dispatchEvent(new Event('jp-auth-state'));window.JPNews?.startCatalogue();window.jpConnectAuthChanged?.();return setUser(u?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0],email:u.email||''}:null)});
+      Au.onAuthStateChanged(FB.auth,u=>{
+        window.jpAuthStatus='ready';
+        // Authentication must not depend on catalogue, news or chat initialization.
+        const profile=u?{uid:u.uid,name:u.displayName||(u.email||'').split('@')[0],email:u.email||''}:null;
+        Promise.resolve().then(()=>setUser(profile)).catch(e=>console.error('Account UI update failed',e));
+        for(const task of [()=>dispatchEvent(new Event('jp-auth-state')),()=>window.JPNews?.startCatalogue?.(),()=>window.jpConnectAuthChanged?.()]){
+          Promise.resolve().then(task).catch(e=>console.warn('Optional post-login service failed',e));
+        }
+      },e=>{console.error('Firebase auth observer failed',e)});
     }catch(e){console.error('Firebase init failed',e);FB=null;this.cloud=false;window.jpAuthStatus='unavailable';dispatchEvent(new Event('jp-auth-state'))}
   },
   need(){if(!this.cloud)throw fail('تسجيل الدخول غير متاح حالياً. تحقق من الاتصال وأعد المحاولة.','Sign-in is unavailable right now. Check your connection and try again.')},
@@ -2882,7 +2894,14 @@ const AUTH={
     await setUser({uid:c.user.uid,name,email});
   },
   async signIn(email,pw){this.need();email=clean(email);if(!okMail(email))throw fail('البريد الإلكتروني غير صحيح.','Invalid email address.');await FB.Au.signInWithEmailAndPassword(FB.auth,email,pw)},
-  async google(){this.need();await FB.Au.signInWithPopup(FB.auth,new FB.Au.GoogleAuthProvider())},
+  async google(){
+    this.need();
+    const provider=new FB.Au.GoogleAuthProvider();
+    // Require account selection on iOS rather than silent account reuse in the popup.
+    if(isIOS())provider.setCustomParameters({prompt:'select_account'});
+    // Keep the popup on the original user gesture. Do not switch to redirect on GitHub Pages.
+    return FB.Au.signInWithPopup(FB.auth,provider);
+  },
   async reset(email){this.need();email=clean(email);if(!okMail(email))throw fail('اكتب بريدك الإلكتروني أولاً.','Enter your email first.');await FB.Au.sendPasswordResetEmail(FB.auth,email)},
   async signOut(){
     const id=U.u&&U.u.uid;
@@ -2897,6 +2916,8 @@ async function setUser(u){
   const epoch=++jp2AuthEpoch;LOADED=false;U.u=u;ALQ=[];clearTimeout(svT);try{navigator.serviceWorker?.getRegistration('/').then(r=>r?.active?.postMessage({type:'account',uid:u?.uid||'guest'}))}catch{}
   if(!$('#alM').classList.contains('hidden'))closeM('alM');
   REM=[];
+  // Reflect the authenticated identity immediately, even if Firestore is slow or denied.
+  try{renderAuthUI()}catch(e){console.warn('Account header update failed',e)}
   if(u&&AUTH.cloud)saveProfile();
   await loadRem();
   if(epoch!==jp2AuthEpoch)return;
@@ -3159,9 +3180,9 @@ function renderAuthUI(){
     b.setAttribute('aria-label',ut('تسجيل الدخول','Sign in'));b.title=ut('تسجيل الدخول','Sign in');
   }
   const bl=$('#bellBtn');
-  bl.innerHTML='<span aria-hidden="true">🔔</span><span id="bellN" class="bdg2 hidden"></span>';
+  bl.innerHTML='<span aria-hidden="true">🔔</span><span id="bellN" class="bdg2 hidden"></span><span id="jpInboxN" class="bdg2 hidden"></span>';
   bl.setAttribute('aria-label',ut('إشعاراتي','My notifications'));bl.title=ut('إشعاراتي','My notifications');
-  updateBadge();
+  updateBadge();try{window.JPNews?.updateBell?.()}catch(e){console.warn('Notification badge update failed',e)}
 }
 function authHTML(mode){
   const up=mode==='up',cl=AUTH.cloud;
@@ -3176,7 +3197,7 @@ function authHTML(mode){
    <div id="afErr" class="er hidden" role="alert"></div>
    <button class="btn" id="afGo" type="submit" style="width:100%;margin-top:14px">${up?ut('إنشاء الحساب','Create account'):ut('دخول','Sign in')}</button>
   </form>
-  ${cl?`${!up?`<p style="text-align:center"><button class="lnk" id="afR" type="button">${ut('نسيت كلمة المرور؟','Forgot password?')}</button></p>`:''}<div class="or">${ut('أو','or')}</div><button class="btn sec" id="afG" type="button" style="width:100%">${ut('المتابعة عبر Google','Continue with Google')}</button>`:''}`;
+  ${cl?`${!up?`<p style="text-align:center"><button class="lnk" id="afR" type="button">${ut('نسيت كلمة المرور؟','Forgot password?')}</button></p>`:''}<div class="or">${ut('أو','or')}</div><button class="btn sec" id="afG" type="button" style="width:100%">${ut('المتابعة عبر Google','Continue with Google')}</button>${isIOS()?`<p class="mut" style="font-size:.83rem;margin:8px 0 0">${ut('إذا بقيت نافذة Google بيضاء، افتح jopharma.net مباشرة في Safari وجرب الدخول هناك.','If Google stays blank, open jopharma.net directly in Safari and try signing in there.')}</p>`:''}`:''}`;
 }
 function openAuth(mode){
   if(U.u)return openAcct();
@@ -3435,7 +3456,14 @@ document.addEventListener('click',async e=>{
   if(x=c('[data-auth]')){openAuth(x.dataset.auth);return}
   if(c('[data-logout]')){await AUTH.signOut();closeM('authM');toast(ut('تم تسجيل الخروج','Signed out'));return}
   if(c('[data-gor]')){closeM('authM');goTab('reminders');return}
-  if(c('#afG')){try{await AUTH.google();closeM('authM')}catch(x2){const er=$('#afErr');er.textContent=errMsg(x2);er.classList.remove('ok','hidden')}return}
+  if(x=c('#afG')){
+    if(x.disabled)return;const original=x.textContent,er=$('#afErr');x.disabled=true;x.textContent=ut('جارٍ فتح Google…','Opening Google…');
+    if(er)er.classList.add('hidden');
+    try{await AUTH.google();closeM('authM');toast(ut('أهلاً بك ✅','Welcome ✅'))}
+    catch(e){console.warn('Google sign-in failed:',e?.code||'unknown');const box=$('#afErr');if(box){box.textContent=errMsg(e);box.classList.remove('ok','hidden')}}
+    finally{if(x.isConnected){x.disabled=false;x.textContent=original}}
+    return;
+  }
   if(c('#afR')){const er=$('#afErr');try{await AUTH.reset($('#afE').value);er.textContent=ut('أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك.','We sent a password reset link to your email.');er.classList.add('ok')}catch(x2){er.textContent=errMsg(x2);er.classList.remove('ok')}er.classList.remove('hidden');return}
   if(NATIVE&&c('[data-nreq]')){await nativeInit();await nativePerm(true);if(NPERM==='granted'&&NEXACT===false){try{await LN.changeExactNotificationSetting()}catch(e){}await nativePerm(false)}nativeSync(true);renderRemAll();if(LASTDONE&&!$('#remM').classList.contains('hidden'))$('#remB').innerHTML=doneHTML(LASTDONE);return}
   if(NATIVE&&c('[data-ntest]')){nativeTest();return}
@@ -4459,6 +4487,8 @@ const CITIES=[['عمّان','Amman'],['إربد','Irbid'],['الزرقاء','Zar
 let sheet=null,sheetStop=()=>{};
 function closeSheet(){sheetStop();sheetStop=()=>{};sheet?.remove();sheet=null}
 function openSheet(title,html,sub=''){closeSheet();sheet=document.createElement('div');sheet.className='ph-ov jc2-ov';sheet.innerHTML=`<div class="ph-box jc2-sheet" role="dialog" aria-modal="true" aria-label="${E(title)}"><div class="jc2-grab" aria-hidden="true"></div><div class="jc2-sh"><div><h3>${E(title)}</h3>${sub?`<p>${E(sub)}</p>`:''}</div><button type="button" class="jc2-x" aria-label="${L('إغلاق','Close')}">✕</button></div><div class="jc2-sb">${html}</div><p class="jc2-err" role="alert"></p></div>`;document.body.append(sheet);sheet.querySelector('.jc2-x').onclick=closeSheet;sheet.onclick=e=>{if(e.target===sheet)closeSheet()};return sheet.querySelector('.jc2-sb')}
+window.jpOpenNotificationSheet=(title,html,sub)=>openSheet(title,html,sub);
+window.jpCloseNotificationSheet=()=>closeSheet();
 const sheetErr=e=>{const x=sheet?.querySelector('.jc2-err');if(x)x.textContent=e?.message||e;else toast(e?.message||e)};
 const run=(f,onErr=sheetErr)=>async e=>{try{await f(e)}catch(x){console.warn(x);onErr(x)}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
@@ -4931,6 +4961,7 @@ async function register(ask){
 
 /* إشعار والصفحة مفتوحة: شريط داخل الموقع */
 function foreground(d){if(!uid()||!lsG(KEY())||d.recipientUid!==uid())return;if(d.type==='universityNews'){window.JPNews?.foreground(d);return;}if(d.type==='dose'){if(document.visibilityState!=='visible')navigator.serviceWorker.getRegistration(SCOPE).then(r=>r?.showNotification(L('حان موعد جرعتك','Time for your dose'),{body:L('راجع منبّهاتك','Review reminders'),tag:'jp-dose-'+d.at,icon:'/icon-192.png',data:{jpDose:true,uid:uid()}})).catch(()=>{});return;}const id=window.JP4.validId(d.chatId)?d.chatId:'';if(!id)return;
+  window.JPNews?.updateBell();
   if(id&&location.hash==='#chats/'+encodeURIComponent(id)&&document.visibilityState==='visible')return;
   document.querySelector('.jp-pbar')?.remove();
   const b=document.createElement('button');b.type='button';b.className='jp-pbar';
