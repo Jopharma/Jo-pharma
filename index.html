@@ -36,7 +36,7 @@ addEventListener('load',function(){setTimeout(function(){
  JS  : 1 الترجمة ← 2 البيانات ← 3 أدوات ← 4 فهرسة الأدوية ← 5 البحث ← 6 الأمراض والأعشاب والمفضلة
        ← 7 التنقل واللغة والمظهر ← طلاب الصيدلة (اختبار الحالات + مراجع + حاسبات + الأكاديمية)
        ← 8 الأحداث ← التداخلات الدوائية ← المنبّهات والحسابات ← التنقل الموحّد
- اختبار الحالات: بيانات CXD (41 حالة) + CXA (التصرف الصحيح o/d/e) + cxView()
+ الحالات السريرية: CXD (48 حالة) + CXA + 26 حالة خارجية في القائمة الموحدة
 */
 :root{--pri:#1e3a8a;--hd:#1e3a8a;--acc:#ea580c;--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--bd:#e2e8f0;--soft:#f1f5f9;--b2:#1e3a8a;--sh:0 8px 22px rgba(15,23,42,.10);--nb:#fff7ed;--nbd:#fed7aa;--nt:#9a3412;--ib:#eff6ff;--ibd:#bfdbfe;--it:#1e40af;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#8bb4ff;--hd:#0a1330;--acc:#ff9a4d;--bg:#070d1c;--card:#0f1830;--tx:#e8edf7;--mut:#9aa8c4;--bd:#1f2c4d;--soft:#142041;--b2:#2f5bd6;--sh:0 10px 28px rgba(0,0,0,.55);--nb:#2a1a0e;--nbd:#6b3a14;--nt:#fdba74;--ib:#0e1c3a;--ibd:#23407a;--it:#a5c4ff;color-scheme:dark}}
@@ -1366,12 +1366,12 @@ body:has(#chats:not(.hidden)) #agFab{display:none!important}
 <link rel="stylesheet" href="/phase5.css">
 <script src="/azure-connect.js"></script>
 <script src="/phase4-chat.js"></script>
-<script src="/phase5-academy.js"></script>
+<script src="/phase5-academy.js?v=clinical74"></script>
 <script src="/phase6-catalogue.js"></script>
-<script src="/unified-sync.js"></script>
-<script src="/unified-academy.js"></script>
+<script src="/unified-sync.js?v=clinical74"></script>
+<script src="/unified-academy.js?v=clinical74"></script>
 <style>.jp6-error{border:1px solid var(--bd);padding:16px;border-radius:12px;color:var(--tx);background:var(--card);display:grid;gap:10px}.jp6-error button{justify-self:start}</style>
-<link rel="stylesheet" href="/unified.css">
+<link rel="stylesheet" href="/unified.css?v=clinical74">
 <style id="jp-lite-motion-css">
 /* Independent decorative layer; no app or backend changes. */
 body{isolation:isolate}
@@ -1379,6 +1379,32 @@ body{isolation:isolate}
 #jp-lite-bg[hidden]{display:none!important}
 #jp-lite-bg canvas{display:block;width:100%;height:100%;pointer-events:none}
 @media(prefers-reduced-motion:reduce),print{#jp-lite-bg{display:none!important}}
+</style>
+
+<style id="jp-restored-section-motion">
+/* Only the visible classification/disease/herb pages animate. */
+@media(prefers-reduced-motion:no-preference){
+#cats:not(.hidden) #catGrid>.cat{animation:jpCatIn .36s cubic-bezier(.2,.8,.2,1) backwards!important;animation-delay:calc(var(--jp-idx,0)*35ms)!important}
+#diseases:not(.hidden) #dList>.item{animation:jpDiseaseIn .42s ease-out backwards!important;animation-delay:calc(var(--jp-idx,0)*35ms)!important}
+#herbs:not(.hidden) #hList>.item{animation:jpHerbIn .42s ease-out backwards!important;animation-delay:calc(var(--jp-idx,0)*35ms)!important}
+#diseases:not(.hidden) #dList .dg i{animation:breathe 2.5s ease-in-out 2!important}
+#diseases:not(.hidden) #dList .dg[data-g=heart] i{animation:beat 1.3s ease-in-out 3!important}
+#diseases:not(.hidden) #dList .dg[data-g=gut] i{animation:wob 2.6s ease-in-out 2!important}
+#diseases:not(.hidden) #dList .dg[data-g=brain] i{animation:glow 2.5s ease-in-out 2!important}
+#herbs:not(.hidden) #hList .dg i{animation:sway 3s ease-in-out 2!important}
+#diseases:not(.hidden) #dList .dg:after,#herbs:not(.hidden) #hList .dg:after{animation:dgRing 2.8s ease-out 2!important}
+#diseases:not(.hidden) .ecg,#dpage:not(.hidden) .ecg{display:block!important;max-height:40px}
+#diseases:not(.hidden) .ecg path:not(.g),#dpage:not(.hidden) .ecg path:not(.g){animation:ecg 3.4s linear infinite;filter:none}
+#herbs:not(.hidden) .vine{display:flex!important}
+#herbs:not(.hidden) .vine svg{animation:sway 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s)}
+#cats:not(.hidden) .cbar:after{animation:cgrow .7s ease-out backwards}
+#diseases:not(.hidden) .item[open] .d>* ,#herbs:not(.hidden) .item[open] .d>*{animation:paneIn .22s ease-out!important}
+@media(hover:hover) and (pointer:fine){#cats:not(.hidden) .cat:hover,#diseases:not(.hidden) .item:hover,#herbs:not(.hidden) .item:hover{transform:translateY(-2px)!important;box-shadow:var(--sh)!important}}
+}
+@keyframes jpCatIn{from{opacity:.3;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes jpDiseaseIn{from{opacity:.3;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes jpHerbIn{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.jp-motion-paused #cats *,html.jp-motion-paused #diseases *,html.jp-motion-paused #dpage *,html.jp-motion-paused #herbs *,html.jp-motion-paused #cats *:after,html.jp-motion-paused #diseases *:after,html.jp-motion-paused #herbs *:after{animation-play-state:paused!important}
 </style>
 </head>
 <body><dialog id="jp2dialog" class="jp2-dialog" aria-label="Jo Pharma search"></dialog>
@@ -2061,13 +2087,13 @@ const CALC=[
 {t:['📅 مدة العلبة وتاريخ الانتهاء','Days supply'],f:[['q','عدد الوحدات (أقراص/مل)','Total units'],['u','الوحدات لكل جرعة','Units per dose','1'],['f','الجرعات يوميًا','Doses per day','1']],
  run:v=>{const q=n_(v.q),u=n_(v.u),f=n_(v.f);if(!(bad(q)&&bad(u)&&bad(f)))return'';const d=Math.floor(q/(u*f)),e=new Date(Date.now()+d*864e5);return OUT(`تكفي ${B(d+' يوم')} · تنتهي تقريبًا ${e.toLocaleDateString(lang==='ar'?'ar-JO':'en-GB')}`)}},
 {t:['🔁 محوّل الوحدات','Unit converter'],f:[['k','التحويل','Convert','g',[['g','Glucose mg/dL → mmol/L'],['G','Glucose mmol/L → mg/dL'],['c','Creatinine mg/dL → µmol/L'],['C','Creatinine µmol/L → mg/dL'],['h','HbA1c % → avg glucose mg/dL'],['t','°C → °F'],['T','°F → °C'],['l','kg → lb'],['L','lb → kg'],['m','mg → mcg'],['M','mcg → mg'],['p','% w/v → mg/mL'],['ch','Cholesterol mg/dL → mmol/L']]],['x','القيمة','Value']],
- run:v=>{const x=n_(v.x);if(!isFinite(x))return'';const m={g:[x/18,'mmol/L'],G:[x*18,'mg/dL'],c:[x*88.4,'µmol/L'],C:[x/88.4,'mg/dL'],h:[28.7*x-46.7,'mg/dL'],t:[x*9/5+32,'°F'],T:[(x-32)*5/9,'°C'],l:[x*2.2046,'lb'],L:[x/2.2046,'kg'],m:[x*1000,'mcg'],M:[x/1000,'mg'],p:[x*10,'mg/mL'],ch:[x/38.67,'mmol/L']}[v.k];return OUT(`${B(r_(m[0],2)+' '+m[1])}`)}}];
-const qshuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ run:v=>{const x=n_(v.x);if(!isFinite(x))return'';const m={g:[x/18,'mmol/L'],G:[x*18,'mg/dL'],c:[x*88.4,'µmol/L'],C:[x/88.4,'mg/dL'],h:[28.7*x-46.7,'mg/dL'],t:[x*9/5+32,'°F'],T:[(x-32)*5/9,'°C'],l:[x*2.2046,'lb'],L:[x/2.2046,'kg'],m:[x*1000,'mcg'],M:[x/1000,'mg'],p:[x*10,'mg/mL'],ch:[x/38.67,'mmol/L']}[v.k];return OUT(`${B(r_(m[0],2)+' '+m[1])}`)}}
+,{t:['🧪 التركيز mg/mL','Concentration mg/mL'],f:[['m','كمية المادة mg','Amount mg'],['v','الحجم النهائي mL','Final volume mL']],run:v=>{const m=n_(v.m),q=n_(v.v);if(!(bad(m)&&bad(q)))return'';return OUT(B(r_(m/q,3)+' mg/mL')+'<br>'+B(r_(m/q/10,3)+' % w/v'))}},
+{t:['💧 حجم الجرعة من التركيز','Dose volume from concentration'],f:[['d','الكمية المطلوبة mg (من الوصفة)','Prescribed amount mg'],['c','التركيز mg/mL','Concentration mg/mL']],run:v=>{const d=n_(v.d),c=n_(v.c);if(!(bad(d)&&bad(c)))return'';return OUT(B(r_(d/c,3)+' mL'))}},
+{t:['⚗️ كمية المادة في المحلول','Solute amount (% w/v)'],f:[['p','التركيز % w/v','Concentration % w/v'],['v','الحجم النهائي mL','Final volume mL']],run:v=>{const p=n_(v.p),q=n_(v.v);if(!(bad(p)&&bad(q)))return'';return OUT(B(r_(p*q/100,3)+' g')+' = '+B(r_(p*q*10,3)+' mg'))}},
+{t:['🧮 نسبة التخفيف','Dilution factor'],f:[['v1','حجم العينة mL','Sample volume mL'],['v2','الحجم النهائي mL','Final volume mL']],run:v=>{const a=n_(v.v1),b=n_(v.v2);if(!(bad(a)&&bad(b)))return'';if(b<a)return WARN(LL('الحجم النهائي لا يقل عن حجم العينة.','Final volume cannot be below sample volume.'));return OUT(B('DF = '+r_(b/a,3))+'<br>'+B(r_(b-a,3)+' mL')+' '+LL('مذيب نظري','theoretical diluent'))}}
+];
 let QZ={tab:'home',v:'menu'};
-let QN=Object.assign({cx:5},ls.get('jp_qn',{})||{});if(!(QN.cx>0&&QN.cx<=20))QN.cx=5;
-const QLEN={cx:[5,10,15,20]};
-function qpick(a,key,n,id){n=Math.min(n,a.length);let seen=ls.get(key,[]);if(!Array.isArray(seen))seen=[];let pool=a.filter(x=>!seen.includes(id(x)));if(pool.length<n){pool=pool.concat(qshuf(a.filter(x=>!pool.includes(x))).slice(0,n-pool.length));seen=[]}const pick=qshuf(pool).slice(0,n);ls.set(key,seen.concat(pick.map(id)).slice(-300));return pick}
-function qlen(k){return `<div style="text-align:center;margin:10px 0"><small class="mut">${LL('عدد الحالات في المحاولة','Per run')}:</small><br>${QLEN[k].map(n=>`<button type="button" class="btn sm${QN[k]===n?'':' sec'}" data-qlen="${k}:${n}" aria-pressed="${QN[k]===n}" style="margin:3px">${n}</button>`).join('')}</div>`}
 /* ===== اختبار الحالات السريرية / Clinical cases quiz ===== */
 /* [id, [مريض ar, en], [أعراض [ar,en]...], تشخيص [ar,en], مشتتات [[ar,en]x3], شرح [ar,en], نصيحة الصيدلاني [ar,en], علامات الخطر [ar,en]] */
 const CXD=[
@@ -2125,43 +2151,20 @@ CXD.forEach(c=>{if(CXS[c[0]]&&!c[8])c[8]=CXS[c[0]]});
 /* التصرف الصحيح بالصيدلية: o=علاج وإرشاد بالصيدلية، d=تحويل للطبيب، e=طوارئ */
 const CXA={stroke:'e',anaph:'e',append:'e',dka:'e',pyelo:'d',zoster:'d',sprain:'o',gerd:'o',dm2:'d',hypothyroid:'d',uti:'d',migraine:'o',asthma:'d',pneumonia:'d',ida:'d',b12:'d',gout:'d',rhinitis:'o',strep:'d',otitis:'d',candida:'o',hf:'d',mi:'e',hypo:'o',aceicough:'d',statin:'d',scabies:'o',conj:'d',cold:'o',flu:'o',gastro:'o',constip:'o',tension:'o',dysmen:'o',hemo:'o',aphth:'o',herpes:'o',dandruff:'o',lice:'o',tinea:'o',acne:'o',nappy:'o',hives:'o',back:'o',gastritis:'o',htn:'d',vitd:'d',sinus:'o'};
 const CXAL={o:['أعالجه بالصيدلية وأنصحه (بدون وصفة)','Treat at the pharmacy and counsel (OTC)'],d:['أحوّله للطبيب','Refer to a doctor'],e:['إسعاف / طوارئ فورًا','Emergency / ambulance now']};
-let CX={v:'menu'};
-let JP5CaseFilter='all';
-window.addEventListener('jp-auth-state',()=>{CX={v:'menu'};if(QZ.tab==='cx'&&!document.getElementById('students')?.classList.contains('hidden'))qRender()});
-function cxStart(){const pool=CXD.filter(c=>JP5CaseFilter==='all'||(CXA[c[0]]||'d')===JP5CaseFilter);const list=qpick(pool,'jp_cxseen',QN.cx,c=>c[0]);if(!list.length)return;CX={v:'quiz',list,i:0,sel:null,sel2:null,score:0,wrong:[],opts:null};cxOpts()}
-function cxOpts(){const c=CX.list[CX.i];CX.opts=qshuf([{a:c[3],ok:1},...c[4].map(a=>({a}))])}
-function cxView(){
-  const T=a=>LL(a[0],a[1]);
-  if(CX.v==='menu'){const b=ls.get('jp_cxbest',null);return `<p class="mut">${LL('حالات افتراضية موروثة من النسخة السابقة؛ تحتاج مراجعة علمية مستقلة.','Existing fictional cases; independent clinical review required.')}</p><div class="jp5-casefilters"><label for="jp5CaseFilter">${LL('مسار التدريب','Practice track')}</label><select id="jp5CaseFilter">${[['all',LL('كل الحالات','All cases')],['o',LL('الرعاية الصيدلانية','Pharmacy care')],['d',LL('الإحالة للطبيب','Medical referral')],['e',LL('الحالات الطارئة','Emergency cases')]].map(([v,t])=>`<option value="${v}" ${v===JP5CaseFilter?'selected':''}>${t}</option>`).join('')}</select></div><p>${LL('الحالات التي تدربت عليها: ','Cases practised: ')}${window.JP5?.caseProgress()||0}</p><div class="note i">${LL('حالات تمر عليك بالصيدلية كل يوم: بيدخل عليك زبون وبيحكيلك شكواه، وبتسأله، وبتحدد الحالة الأقرب، وبعدين بتقرر: تعالجه بالصيدلية، تحوّله للطبيب، أو إسعاف فورًا. '+Math.min(QN.cx,CXD.filter(c=>JP5CaseFilter==='all'||(CXA[c[0]]||'d')===JP5CaseFilter).length)+' حالات عشوائية في كل محاولة، مع شرح ونصيحة الصيدلاني وعلامات الخطر بعد كل إجابة. للتعلّم فقط ولا يغني عن الطبيب.','Everyday pharmacy-counter cases: a customer walks in and tells you their complaint, you ask questions, identify the most likely condition, then decide: treat at the pharmacy, refer to a doctor, or call an ambulance. '+Math.min(QN.cx,CXD.filter(c=>JP5CaseFilter==='all'||(CXA[c[0]]||'d')===JP5CaseFilter).length)+' random cases per run, with an explanation, pharmacist advice and red flags after each answer. For learning only; not a substitute for a doctor.')}</div><p style="text-align:center"><button class="btn" type="button" data-cxs>${LL('ابدأ الاختبار','Start')}</button>${qlen('cx')}${b!=null?`<br><small class="mut">${LL('أفضل نتيجة','Best')}: ${b}%</small>`:''}</p>`}
-  if(CX.v==='quiz'){const c=CX.list[CX.i],ans=CX.sel!==null,ok=ans&&CX.opts[CX.sel].ok,ans2=CX.sel2!==null,k=CXA[c[0]]||'d',ok2=ans2&&CX.sel2===k;
-    return `<div class="qp"><span>${LL('حالة','Case')} ${CX.i+1}/${CX.list.length}</span><span>${LL('الدرجة','Score')}: ${CX.score}</span></div><div class="cxp" dir="auto"><b>🏪 ${LL('دخل عليك زبون','A customer walks in')}: ${esc(T(c[1]))}</b>${c[8]?`<div class="cxs">💬 ${LL('بيقلك','He/she says')}: “${esc(T(c[8]))}”</div>`:''}<div class="mut" style="margin-bottom:4px">${LL('وبتسأله فبيجاوبك:','You ask questions and learn:')}</div><ul>${c[2].map(s=>`<li>${esc(T(s))}</li>`).join('')}</ul></div><h2 class="qq" dir="auto">1) ${LL('ما الحالة الأكثر احتمالًا؟','What is the most likely condition?')}</h2><div class="qo-w">${CX.opts.map((o,i)=>`<button type="button" class="qo${ans?(o.ok?' ok':(i===CX.sel?' bad':'')):''}" data-cxo="${i}" ${ans?'disabled':''} dir="auto">${esc(T(o.a))}</button>`).join('')}</div>${ans?`<h2 class="qq" dir="auto">2) ${LL('شو بتعمل كصيدلاني؟','What do you do as the pharmacist?')}</h2><div class="qo-w">${['o','d','e'].map(x=>`<button type="button" class="qo${ans2?(x===k?' ok':(x===CX.sel2?' bad':'')):''}" data-cxa="${x}" ${ans2?'disabled':''} dir="auto">${esc(T(CXAL[x]))}</button>`).join('')}</div>`:''}${ans2?`<div class="note ${ok&&ok2?'i':''}" style="text-align:start" dir="auto"><b>${ok?'✅':'❌'} ${LL('التشخيص','Diagnosis')}: ${esc(T(c[3]))}</b><br><b>${ok2?'✅':'❌'} ${LL('التصرف الصحيح','Correct action')}: ${esc(T(CXAL[k]))}</b><br><br>${esc(T(c[5]))}<br><br><b>💊 ${LL('نصيحة الصيدلاني','Pharmacist advice')}:</b> ${esc(T(c[6]))}<div class="cxrf">⚠️ <b>${LL('علامات الخطر','Red flags')}:</b> ${esc(T(c[7]))}</div></div><p style="text-align:center"><button class="btn" type="button" data-cxn>${CX.i+1<CX.list.length?LL('التالي','Next'):LL('النتيجة','Result')}</button></p>`:''}<p style="text-align:center"><button class="btn sm sec" type="button" data-cxm>${LL('إنهاء','Quit')}</button></p>`}
-  const n=CX.list.length*2,pct=Math.round(CX.score/n*100);
-  return `<div class="note i"><b style="font-size:22px">${CX.score} / ${n} (${pct}%)</b><br>${pct>=80?LL('ممتاز! تشخيصك للحالات قوي.','Excellent! Strong case recognition.'):LL('راجع الأعراض المميزة لكل مرض وعلامات الخطر.','Review the key symptoms of each condition and the red flags.')}</div>${CX.wrong.length?`<h2>${LL('للمراجعة','Review')}</h2>`+CX.wrong.map(c=>`<div class="note" style="text-align:start" dir="auto"><b>${esc(T(c[3]))}</b><br><small>${esc(T(c[1]))}</small></div>`).join(''):''}<p style="text-align:center"><button class="btn" type="button" data-cxs>${LL('محاولة جديدة','Try again')}</button></p>`
-}
-document.addEventListener('change',e=>{if(e.target.id==='jp5CaseFilter')JP5CaseFilter=e.target.value});
-document.addEventListener('click',e=>{
-  const st=document.getElementById('students');if(!st||!st.contains(e.target))return;
-  const ql=e.target.closest('[data-qlen]');if(ql){const [k,n]=ql.dataset.qlen.split(':');QN[k]=+n;ls.set('jp_qn',QN);qRender();return}
-  const o=e.target.closest('[data-cxo]');
-  if(e.target.closest('[data-cxs]')){cxStart();qRender();scrollTo({top:0});return}
-  if(o&&CX.v==='quiz'&&CX.sel===null){const i=+o.dataset.cxo;CX.sel=i;if(CX.opts[i].ok)CX.score++;else CX.wrong.push(CX.list[CX.i]);qRender();return}
-  const oa=e.target.closest('[data-cxa]');
-  if(oa&&CX.v==='quiz'&&CX.sel!==null&&CX.sel2===null){const x=oa.dataset.cxa,c=CX.list[CX.i];CX.sel2=x;if(x===(CXA[c[0]]||'d'))CX.score++;else if(!CX.wrong.includes(c))CX.wrong.push(c);window.JP5?.recordCase(c[0],Number(!!CX.opts[CX.sel].ok)+Number(x===(CXA[c[0]]||'d')));qRender();return}
-  if(e.target.closest('[data-cxn]')){CX.sel=null;CX.sel2=null;if(CX.i+1<CX.list.length){CX.i++;cxOpts()}else{CX.v='result';const pct=Math.round(CX.score/(CX.list.length*2)*100),b=ls.get('jp_cxbest',null);if(b==null||pct>b)ls.set('jp_cxbest',pct)}qRender();scrollTo({top:0});return}
-  if(e.target.closest('[data-cxm]')){CX={v:'menu'};qRender();scrollTo({top:0})}
-});
+// The original clinical cases are consumed by the single Academy case browser.
+window.JPClinicalLegacy={cases:CXD,actions:CXA,labels:CXAL};
 
 function qRender(){
   const box=document.getElementById('students');if(!box)return;
-  const tabs=[['home',LL('نظرة عامة','Overview')],['universities',LL('الجامعات','Universities')],['cx',LL('الحالات السريرية','Clinical cases')],['sim',LL('محاكاة الصيدلية','Simulation')],['flash',LL('بطاقات الأدوية','Flashcards')],['expanded',LL('تدريب موسّع','Extended training')],['ref',LL('المراجع','References')],['calc',LL('الحاسبات','Calculators')]];
+  const tabs=[['home',LL('نظرة عامة','Overview')],['universities',LL('الجامعات','Universities')],['cx',LL('الحالات السريرية','Clinical cases')],['ref',LL('المراجع','References')],['calc',LL('الحاسبات','Calculators')]];
   if(!tabs.some(x=>x[0]===QZ.tab))QZ.tab='home';
   let h=`<h1>Jo Pharma Academy</h1><p class="sub">${LL('مساحتك للتعلم والتدريب الصيدلاني','Your pharmacy learning and practice space')}</p><div class="jp5-tabs" aria-label="Academy">${tabs.map(x=>`<button type="button" class="stb${QZ.tab===x[0]?' on':''}" data-stab="${x[0]}" aria-pressed="${QZ.tab===x[0]}"><b>${x[1]}</b></button>`).join('')}</div>`;
   if(QZ.tab==='ref'){h+=`<div class="note i">${LL('قيم استرشادية عامة؛ تختلف حسب المختبر والإرشادات والحالة.','General guide values; they vary by lab, guideline and patient.')}</div>`+REF.map(g=>`<details class="item"><summary>${g[0]}</summary><div class="d" style="overflow-x:auto"><table class="rt">${g[1].map(r=>`<tr><td><b>${r[0]}</b></td><td dir="auto">${r[1]}</td><td><small class="mut" dir="auto">${r[2]}</small></td></tr>`).join('')}</table></div></details>`).join('')}
   else if(QZ.tab==='calc'){h+=`<div class="note i">${LL('حاسبات مساعدة؛ تأكد دائمًا من الجرعة بالنشرة أو المرجع قبل الصرف.','Helper calculators; always verify doses against the leaflet or a reference.')}</div>`+CALC.map((c,ci)=>`<details class="item"><summary>${LL(c.t[0],c.t[1])}</summary><div class="d" data-calc="${ci}">${c.f.map(f=>`<label class="mut"><small>${LL(f[1],f[2])}</small></label>`+(f[4]?`<select name="${f[0]}" aria-label="${esc(LL(f[1],f[2]))}">${f[4].map(o=>`<option value="${o[0]}"${o[0]===f[3]?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input name="${f[0]}" aria-label="${esc(LL(f[1],f[2]))}" type="number" inputmode="decimal" step="any" min="0" value="${f[3]||''}">`)).join('')}<div class="out"></div></div></details>`).join('')}
-  else if(QZ.tab==='cx'){h+=cxView()}
   else h+='<div id="jp5-host"></div>';
   box.innerHTML=h;box.querySelectorAll('[data-calc]').forEach(d=>calcRun(d));
-  if(box.querySelector('#jp5-host')){if(QZ.tab==='expanded')window.JPUnifiedAcademy?.mount(box.querySelector('#jp5-host'));else window.JP5?.mount(box.querySelector('#jp5-host'),QZ.tab);}
+  if(QZ.tab==='ref'){const ref=document.createElement('section');ref.className='jp5-progress';const title=document.createElement('h2');title.textContent=LL('مراجع دوائية وتعليمية','Medicines & learning references');ref.append(title);for(const [label,url] of [['NHS Medicines A–Z','https://www.nhs.uk/medicines/'],['NHS Specialist Pharmacy Service','https://www.sps.nhs.uk/'],['DailyMed — drug labels','https://dailymed.nlm.nih.gov/dailymed/'],['JFDA — Jordan','https://www.jfda.jo/']]){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;a.style.display='block';a.style.marginBlock='8px';ref.append(a)}box.append(ref);}
+  if(box.querySelector('#jp5-host')){if(QZ.tab==='cx')window.JPUnifiedAcademy?.mount(box.querySelector('#jp5-host'));else window.JP5?.mount(box.querySelector('#jp5-host'),QZ.tab);}
 }
 
 function calcRun(d,e){const c=CALC[+d.dataset.calc],v={};d.querySelectorAll('[name]').forEach(i=>v[i.name]=i.value);
@@ -3773,9 +3776,9 @@ function renderProfile(){
     ${(()=>{const fam=new Set(ALG.flatMap(a=>a.n.map(N)));const cu=HP.al.map((x,i)=>[x,i]).filter(([x])=>!fam.has(N(x)));return cu.length?`<p class="pf-gh">${LL('حساسيات ثانية أضفتها:','Other allergies you added:')}</p><div class="hp-items">${cu.map(([x,i])=>`<span class="hp-it al"><span dir="auto">${esc(x)}</span><button type="button" data-hpdel="al:${i}" aria-label="${LL('حذف','Delete')}">×</button></span>`).join('')}</div>`:''})()}
     <p class="pf-gh">${LL('حساسية من شي مش موجود فوق؟','Allergic to something not listed?')}</p>
     <div class="hp-add"><input id="hpAlI" type="text" maxlength="60" placeholder="${LL('اكتب اسم الدواء أو المادة','Type the medicine or substance')}"><button class="pf-b" type="button" data-hpadd="al">+ ${LL('إضافة','Add')}</button></div></section>
-  <section class="pf-sec" id="pfCond"><h2>🩺 ${LL('أمراضي وحالتي','My conditions')}${HP.cond.length?` <small>${HP.cond.length}</small>`:''}</h2>
+  <section class="pf-sec" id="pfCond"><h2>${LL('أمراضي وحالتي','My conditions')}${HP.cond.length?` <small>${HP.cond.length}</small>`:''}</h2>
     <p class="pf-empty">${LL('اضغط على اللي عندك، بيصير عليه ✓ وبننبّهك على أي دواء ما بناسبه.','Tap what you have — it gets a ✓ and we warn you about medicines that do not suit it.')}</p>
-    ${CG.map(([g,gn])=>{const cs=COND.filter(c=>c.g===g);return cs.length?`<p class="pf-gh">${LL(gn[0],gn[1])}</p><div class="pf-chips">${cs.map(c=>`<button type="button" class="hp-ch" data-hpcond="${c.k}" aria-pressed="${HP.cond.includes(c.k)}"><span aria-hidden="true">${c.ic}</span> ${esc(LL(c.n[0],c.n[1]))}</button>`).join('')}</div>`:''}).join('')}</section>
+    ${CG.map(([g,gn])=>{const cs=COND.filter(c=>c.g===g);return cs.length?`<p class="pf-gh">${LL(gn[0],gn[1])}</p><div class="pf-chips">${cs.map(c=>`<button type="button" class="hp-ch" data-hpcond="${c.k}" aria-pressed="${HP.cond.includes(c.k)}">${esc(LL(c.n[0],c.n[1]))}</button>`).join('')}</div>`:''}).join('')}</section>
   ${HP.meds.length?`<section class="pf-sec" id="pfRev"><h2>🛡️ ${LL('فحص أدويتي','Medicines check')}</h2>${rv.length?rv.map(wHTML).join(''):`<p class="pf-ok">✅ ${LL('ما طلع أي تنبيه.','No alerts found.')}</p>`}${fine()}</section>`:''}
   ${HP.al.length+HP.meds.length+HP.cond.length?`<div class="hp-foot"><button class="pf-link danger" type="button" data-hpclr>${LL('مسح الأدوية والحساسيات والحالات (القياسات منفصلة)','Clear medicines, allergies and conditions (readings separate)')}</button></div>`:''}`;
   JP3.mount($('#jp3health'));
@@ -4965,6 +4968,9 @@ function point(e){if(!enabled)return;pointer.x=e.clientX;pointer.y=e.clientY;poi
 window.addEventListener('pointermove',point,{passive:true});window.addEventListener('pointerdown',e=>{if(!enabled)return;point(e);if(waves.length>=2)waves.shift();waves.push({x:e.clientX,y:e.clientY,r:0});},{passive:true});
 window.addEventListener('resize',()=>{if(enabled)resize();},{passive:true});document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',()=>{pageActive=false;sync();});window.addEventListener('pageshow',()=>{pageActive=true;sync();});if(reduced.addEventListener)reduced.addEventListener('change',sync);else reduced.addListener(sync);const obs=new MutationObserver(sync);for(const screen of screens)obs.observe(screen,{attributes:true,attributeFilter:['class']});sync();
 })();
+</script>
+<script id="jp-restored-section-motion-js">
+(()=>{const q=s=>document.querySelector(s);const ecg='<svg class="ecg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 20H400"/><path d="M0 20H110l8-6 8 6h14l8-16 12 34 12-30 8 12h220"/></svg>';const leaf='<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35V14M12 22C5 22 3 14 3 9c6 0 9 4 9 9M12 17c6 0 9-4 9-10-6 0-9 4-9 10z"/></svg>';function init(){if(!q('#diseases .ecg'))q('#df')?.insertAdjacentHTML('beforebegin',ecg);if(!q('#herbs .vine'))q('#hf')?.insertAdjacentHTML('beforebegin','<div class="vine" aria-hidden="true">'+Array.from({length:7},(_,i)=>leaf.replace('<svg','<svg style="--i:'+i+'"')).join('')+'</div>');for(const id of ['catGrid','dList','hList']){const list=document.getElementById(id);if(!list)continue;const index=()=>Array.from(list.children).forEach((e,i)=>e.style.setProperty('--jp-idx',Math.min(i,9)));index();new MutationObserver(index).observe(list,{childList:true});}}init();document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('jp-motion-paused',document.hidden));})();
 </script>
 </body>
 </html>
