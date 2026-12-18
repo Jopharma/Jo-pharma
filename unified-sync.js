@@ -9,8 +9,34 @@ async function pushPrefs(data){const x=refs();if(!x)return;try{await x.F.setDoc(
 async function pullPrefs(){const x=refs();if(!x)return;try{const s=await x.F.getDoc(doc(x,'settings','preferences'));if(still(x)&&s.exists())root.jpUnifiedPrefsApply?.(s.data(),x.uid)}catch{}}
 async function pushAcademy(name,value){const x=refs();if(!x||!x.F.runTransaction)return;const d=doc(x,'academy',name);try{await x.F.runTransaction(x.db,async tx=>{if(!still(x))throw Error('account changed');const s=await tx.get(d);const merged=merge(s.exists()?s.data():{},value);tx.set(d,merged)})}catch(e){console.warn('Academy sync unavailable',e.code||'')}}
 async function pullAcademy(name,key,draw){const x=refs();if(!x||!key.endsWith(':'+x.uid)||pulled.has(x.uid+':'+name))return;const k=x.uid+':'+name;pulled.add(k);try{const s=await x.F.getDoc(doc(x,'academy',name));if(!still(x))return;if(s.exists()){save(key,merge(s.data(),local(key)));draw?.()}else if(Object.keys(local(key)).length)await pushAcademy(name,local(key))}catch{pulled.delete(k)}}
-let doseOwner='',doseStatus=null,doseBusy=false;async function readDose(){const x=refs();if(!x)return;try{const s=await x.F.getDoc(doc(x));if(still(x)){doseOwner=x.uid;doseStatus=s.exists()&&s.data().doseEnabled===true;refreshDose()}}catch{}}
-function refreshDose(){const b=document.querySelector('#jp-dose-cloud');if(!b)return;const who=u()?.uid||'';b.querySelector('span').textContent=!who?L('سجّل دخولك لتفعيل تنبيهات الخلفية.','Sign in to enable background alerts.'):doseOwner!==who||doseStatus===null?L('حالة المزامنة غير مؤكدة.','Sync status not confirmed.'):doseStatus?L('الجدولة مفعلة للحساب؛ يلزم تفعيل الإشعارات لكل جهاز.','Account scheduling enabled; enable notifications on each device.'):L('الجدولة السحابية غير مفعلة.','Cloud scheduling is off.');b.querySelector('button').disabled=!who||doseBusy;b.querySelector('button').textContent=doseOwner===who&&doseStatus?L('إيقاف الجدولة','Disable scheduling'):L('تفعيل تنبيهات الخلفية','Enable background alerts')}
-function doseUI(box){if(box.querySelector('#jp-dose-cloud')){refreshDose();return;}const b=document.createElement('div');b.id='jp-dose-cloud';b.className='nbx';const span=document.createElement('span'),btn=document.createElement('button'),msg=document.createElement('small');btn.className='btn sm sec';btn.type='button';msg.setAttribute('role','status');b.append(span,btn,msg);(box.querySelector('#remNote')||box.firstElementChild).after(b);refreshDose();btn.onclick=async()=>{const x=refs();if(!x||doseBusy)return;doseBusy=true;refreshDose();try{const on=!(doseOwner===x.uid&&doseStatus);if(on){if(typeof root.jpEnablePush!=='function')throw Error('notifications unavailable');await root.jpEnablePush();if(!still(x))throw Error('account changed')}await x.F.setDoc(doc(x),{doseEnabled:on,remScheduleDirty:true,remTz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Amman'},{merge:true});if(still(x)){doseOwner=x.uid;doseStatus=on;msg.textContent=L('تم حفظ الإعداد؛ يتطلب وصول التنبيه تشغيل خدمة Azure.','Setting saved; Azure background service must be running.')}}catch{msg.textContent=L('تعذّر تفعيل الإعداد. تحقق من الاتصال والأذونات.','Could not update. Check connection and permissions.')}finally{doseBusy=false;refreshDose()}};}
+let doseOwner='',doseStatus=null,doseBusy=false;
+const native=()=>!!window.Capacitor?.isNativePlatform?.();
+const deviceOn=()=>root.jpPushState?.()==='on';
+async function readDose(){const x=refs();if(!x)return;try{const s=await x.F.getDoc(doc(x));if(still(x)){doseOwner=x.uid;doseStatus=s.exists()&&s.data().doseEnabled===true;refreshDose()}}catch{}}
+async function enableDose(){
+ if(native())throw Error('Use native reminders');
+ const x=refs();if(!x||typeof root.jpEnablePush!=='function')throw Error('Sign in and enable push');
+ if(!await root.jpEnablePush()||!still(x))throw Error('Device registration failed');
+ await x.F.setDoc(doc(x),{doseEnabled:true,remScheduleDirty:true,remTz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Amman'},{merge:true});
+ if(!still(x))throw Error('Account changed');
+ doseOwner=x.uid;doseStatus=true;refreshDose();return true;
+}
+function refreshDose(){
+ const b=document.querySelector('#jp-dose-cloud');if(!b)return;
+ const who=u()?.uid||'',active=doseOwner===who&&doseStatus===true,registered=deviceOn();
+ b.querySelector('span').textContent=native()?L('منبّهات التطبيق تستخدم جدولة الجهاز مباشرة.','Native reminders use the device scheduler.'):!who?L('سجّل دخولك لتفعيل تنبيهات الخلفية.','Sign in to enable background alerts.'):doseOwner!==who||doseStatus===null?L('حالة الجدولة غير مؤكدة.','Scheduling status not confirmed.'):active&&registered?L('الجدولة مسجلة للحساب والجهاز؛ وصول التنبيه يعتمد على خدمة Azure واتصال الجهاز.','Scheduling is registered for this account and device; delivery depends on Azure and connectivity.'):active?L('الجدولة مفعلة للحساب، لكن هذا الجهاز غير مسجل للإشعارات.','Account scheduling is on, but this device is not registered for push.'):L('تنبيهات الخلفية غير مفعلة.','Background scheduling is off.');
+ const button=b.querySelector('button');button.hidden=native();button.disabled=native()||!who||doseBusy;button.textContent=active&&registered?L('إيقاف الجدولة السحابية','Disable cloud scheduling'):L('تفعيل تنبيهات الخلفية','Enable background alerts');
+}
+function doseUI(box){
+ if(box.querySelector('#jp-dose-cloud')){refreshDose();return}
+ const b=document.createElement('div');b.id='jp-dose-cloud';b.className='nbx';
+ const span=document.createElement('span'),btn=document.createElement('button'),msg=document.createElement('small');btn.className='btn sm sec';btn.type='button';msg.setAttribute('role','status');b.append(span,btn,msg);(box.querySelector('#remNote')||box.firstElementChild).after(b);refreshDose();
+ btn.onclick=async()=>{const x=refs();if(!x||doseBusy||native())return;doseBusy=true;refreshDose();try{
+  const off=doseOwner===x.uid&&doseStatus===true&&deviceOn();
+  if(off){await x.F.setDoc(doc(x),{doseEnabled:false,remScheduleDirty:true},{merge:true});if(still(x)){doseOwner=x.uid;doseStatus=false}}
+  else await enableDose();
+  if(still(x))msg.textContent=off?L('تم إيقاف الجدولة السحابية للحساب.','Cloud scheduling disabled for the account.'):L('تم تسجيل الجهاز وحفظ الجدولة. جرّب منبّهاً فعلياً للتأكد من خدمة Azure.','Device registered and schedule saved. Test an actual reminder to verify Azure.');
+ }catch{msg.textContent=L('تعذّر تحديث الإعداد. تحقق من الاتصال والأذونات.','Could not update. Check connection and permissions.')}finally{doseBusy=false;refreshDose()}};
+}
 function auth(){const id=u()?.uid||'';if(id===lastUid)return;lastUid=id;pulled.clear();doseOwner='';doseStatus=null;refreshDose();if(id){pullPrefs();readDose()}}
-new MutationObserver(refreshDose).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});root.addEventListener('jp-auth-state',auth);root.addEventListener('online',()=>{pulled.clear();auth();pullPrefs();readDose()});setTimeout(auth,1000);root.JPUnifiedSync={pushPrefs,pullPrefs,pushAcademy,pullAcademy,doseUI,merge};})();
+new MutationObserver(refreshDose).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});root.addEventListener('jp-auth-state',auth);root.addEventListener('online',()=>{pulled.clear();auth();pullPrefs();readDose()});setTimeout(auth,1000);root.JPUnifiedSync={pushPrefs,pullPrefs,pushAcademy,pullAcademy,doseUI,enableDose,merge};})();

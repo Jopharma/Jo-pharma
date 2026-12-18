@@ -1364,13 +1364,14 @@ body:has(#chats:not(.hidden)) #agFab{display:none!important}
 <script src="/phase3-health.js"></script>
 <link rel="stylesheet" href="/phase4.css">
 <link rel="stylesheet" href="/phase5.css">
-<script src="/azure-connect.js?v=news1"></script>
+<script src="/azure-connect.js?v=admin86"></script>
 <script src="/phase4-chat.js"></script>
-<script src="/university-admin.js?v=news3"></script>
-<script src="/phase5-academy.js?v=news1"></script>
+<script src="/jp-notifications.js?v=notify87"></script>
+<script src="/university-admin.js?v=notify87"></script>
+<script src="/phase5-academy.js?v=admin86"></script>
 <script src="/phase6-catalogue.js"></script>
-<script src="/unified-sync.js?v=academy574"></script>
-<script src="/unified-academy.js?v=academy574"></script>
+<script src="/unified-sync.js?v=notify87"></script>
+<script src="/unified-academy.js?v=cases574"></script>
 <style>.jp6-error{border:1px solid var(--bd);padding:16px;border-radius:12px;color:var(--tx);background:var(--card);display:grid;gap:10px}.jp6-error button{justify-self:start}</style>
 <link rel="stylesheet" href="/unified.css?v=news1">
 <style id="jp-lite-motion-css">
@@ -1951,7 +1952,7 @@ function index(){
 // Rebuild the public catalogue overlay without altering original records or IDs.
 window.jpCatalogueAdminList=()=>window.JPNews?.isAdmin?.()&&jpOriginalMeds?jpOriginalMeds.map(m=>({id:m.id,name:m.name,active:m.active,category:m.category,price:m.price,company:m.company,manufacturer:m.manufacturer,strength:m.strength,pack:m.pack,barcode:m.barcode,indication:m.indication})):[];
 window.jpApplyCatalogueChanges=function(changes){if(!ready||!jpOriginalMeds)return false;const edits=new Map(changes.map(x=>[x.id,x]));const result=[];const fields=['name','active','category','price','company','manufacturer','strength','pack','barcode','indication'];function patch(base,d){const m={...base};if(!d)return m;for(const k of fields)if(typeof d[k]==='string')m[k]=d[k];m.jpEdited=true;m.jpSource=d.source;m.jpEditedAt=d.updatedAt;const identity=!base.name||['name','active','strength','pack','barcode'].some(k=>m[k]!==base[k]);if(identity){for(const k of ['registryRecord','relatedRecords','referenceKey','recordId','atc','img','bk','brand','oldPrice','oldPrice2020','priceFromFile','categoryFromRegistry','referenceMatch','warehouseKey','warehouseId','warehouseEn','warehouseAr','country','ownerAr','ownerEn','mfr'])delete m[k];m.registryOnly=true;m.key='';m.type=ptype(m.name.toLowerCase());m.sp=spec(m.name.toLowerCase());m.up=null;m.ul='';}m.priceFromFile=false;m.pv=pv(m.price);m.up=null;m.ul='';if(m.pv!=null&&m.sp){if(m.sp.n&&/tab|cap|sach|sup/.test(m.sp.form)){m.up=m.pv/m.sp.n;m.ul='unit'}else if(m.sp.vol&&m.sp.form==='liq'){m.up=m.pv/m.sp.vol*100;m.ul='100ml'}}m.h=SF.map(k=>norm(m[k]));m.hay=m.h.join(' ');return m}
-for(const b of jpOriginalMeds){const d=edits.get(b.id);edits.delete(b.id);if(d?.deleted)continue;result.push(patch(b,d))}for(const [id,d] of edits)if(id.startsWith('jpnew-')&&!d.deleted&&d.name)result.push(patch({id,slug:id},d));meds=result.sort((a,b)=>a.name.localeCompare(b.name,'en'));GROUPS=new Map();registryPeers.clear();for(const m of meds){if(m.key)(GROUPS.get(m.key)||GROUPS.set(m.key,[]).get(m.key)).push(m);if(m.referenceKey)(registryPeers.get(m.referenceKey)||registryPeers.set(m.referenceKey,[]).get(m.referenceKey)).push(m)}BR=null;index();$('#cM').textContent=meds.length;renderCats();renderLists();doSearch();renderFavs();if(location.hash.startsWith('#med='))showMed(location.hash.slice(5));return true};
+for(const b of jpOriginalMeds){const d=edits.get(b.id);edits.delete(b.id);if(d?.deleted)continue;result.push(patch(b,d))}for(const [id,d] of edits)if(!d.deleted&&d.name)result.push(patch({id,slug:id},d));meds=result.sort((a,b)=>a.name.localeCompare(b.name,'en'));GROUPS=new Map();registryPeers.clear();for(const m of meds){if(m.key)(GROUPS.get(m.key)||GROUPS.set(m.key,[]).get(m.key)).push(m);if(m.referenceKey)(registryPeers.get(m.referenceKey)||registryPeers.set(m.referenceKey,[]).get(m.referenceKey)).push(m)}BR=null;index();$('#cM').textContent=meds.length;renderCats();renderLists();doSearch();renderFavs();if(location.hash.startsWith('#med='))showMed(location.hash.slice(5));return true};
 function reload(){
   if(ready)return Promise.resolve(true);
   if(cataloguePending)return cataloguePending;
@@ -2940,11 +2941,13 @@ async function saveProfile(){
       createdAt:Date.parse(cu.metadata.creationTime)||Date.now(),lastLogin:Date.now()},{merge:true});
   }catch(e){console.error('profile save failed',e)}
 }
-function isAdmin(){const u=FB?.auth?.currentUser;return !!(AUTH.cloud&&u&&u.uid===U.u?.uid&&(window.jpAdminClaimUid===u.uid||(u.emailVerified&&ADMIN_EMAIL&&(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase())))}
+function isSuperAdmin(){const u=FB?.auth?.currentUser;return !!(AUTH.cloud&&u&&u.uid===U.u?.uid&&(window.jpAdminClaimUid===u.uid||(u.emailVerified&&ADMIN_EMAIL&&(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase())))}
+function isAdmin(){return isSuperAdmin()||!!(Array.isArray(window.jpUniversityEditorRoles)&&window.jpUniversityEditorRoles.length)}
 let ADM=[];
 async function renderAdmin(){
   const el=$('#admin');if(!el)return;
-  if(!isAdmin()){el.innerHTML='<h1>🔒</h1><p class="sub">'+ut('هذه الصفحة للأدمن فقط. سجّل الدخول بحساب الأدمن.','Admins only. Sign in with the admin account.')+'</p>';return}
+  if(!isAdmin()){el.innerHTML='<h1>🔒</h1><p class="sub">'+ut('هذه الصفحة للأدمن أو محرر الجامعة المعيّن فقط.','This page is for administrators and assigned university editors only.')+'</p>';return}
+  if(!isSuperAdmin()){el.innerHTML='<h1>🎓 '+ut('إدارة أخبار الجامعة','University news management')+'</h1><p class="sub">'+ut('يمكنك إدارة أخبار الجامعة المعيّنة لحسابك فقط.','You can manage only the university assigned to your account.')+'</p>';window.JPNews?.attachAdmin?.();return}
   el.innerHTML='<h1>📊 '+ut('لوحة الأدمن','Admin dashboard')+'</h1><p class="sub">'+ut('جارٍ التحميل…','Loading…')+'</p>';
   try{
     const sn=await FB.Fs.getDocs(FB.Fs.query(FB.Fs.collection(FB.db,'users'),FB.Fs.limit(2000)));
@@ -3031,7 +3034,7 @@ async function nativeSync(force){
       if(NPERM!=='granted')return;
     }
     const now=Date.now(),L=getLog(),P=alP(),items=[],dead=new Set();
-    const add=(s,kind,at,title)=>{if(at>now+3000)items.push({id:nnid(s.k+'|'+kind),title,body:s.r.name+(s.r.dose?' — '+s.r.dose:'')+' · '+fmtT(s.tm),schedule:{at:new Date(at),allowWhileIdle:true},channelId:'doses',actionTypeId:'DOSE',extra:{k:s.k,kind}})};
+    const add=(s,kind,at,title)=>{if(at>now+3000)items.push({id:nnid(s.k+'|'+kind),title,body:s.r.name+(s.r.dose?' — '+s.r.dose:'')+' · '+fmtT(s.tm),schedule:{at:new Date(at),allowWhileIdle:true},channelId:'doses',actionTypeId:'DOSE',extra:{k:s.k,kind,owner:U.u?.uid||'guest'}})};
     for(let i=-1;i<8;i++)slotsOn(addD(new Date(now),i)).forEach(s=>{
       if(L.taken[s.k]||L.skip[s.k]){if(i<=0)NKINDS.forEach(kd=>dead.add(nnid(s.k+'|'+kd)));return}
       const t=+s.t;
@@ -3046,7 +3049,7 @@ async function nativeSync(force){
     const sig=list.map(x=>x.id+'@'+(+x.schedule.at)).join(',')+'|'+lang;
     if(!force&&sig===NSIG)return;
     const pend=await LN.getPending();
-    const old=(pend.notifications||[]).filter(n=>n.id!==1).map(n=>({id:n.id}));
+    const old=(pend.notifications||[]).filter(n=>n.id!==1&&(n.channelId==='doses'||n.actionTypeId==='DOSE'||n.extra?.k)).map(n=>({id:n.id}));
     if(old.length)await LN.cancel({notifications:old});
     if(list.length)await LN.schedule({notifications:list});
     NSIG=sig;
@@ -3056,6 +3059,7 @@ function nativeAction(ev){
   const x=ev&&ev.notification&&ev.notification.extra,k=x&&x.k;if(!k)return;
   const go=()=>{
     if(!LOADED){setTimeout(go,400);return}
+    if(x.owner&&x.owner!==(U.u?.uid||'guest'))return;
     if(ev.actionId==='taken')mark(k,true);
     else if(ev.actionId==='snooze')snooze(k);
     else{const s=slotByKey(k),L=getLog();if(s&&!L.taken[k]&&!L.skip[k]){if(!ALQ.includes(k))ALQ.push(k);renderAlarm();openM('alM')}}
@@ -3115,10 +3119,12 @@ function tick(){
   if(Date.now()-LASTPS>60000){LASTPS=Date.now();pushSync()}
   if(location.hash==='#reminders'&&!document.hidden&&$('#remM').classList.contains('hidden'))renderRemAll();
 }
+window.jpDoseInbox=()=>{if(!LOADED)return [];const log=getLog(),now=Date.now();return slotsOn(new Date(now)).filter(x=>+x.t<=now&&!log.taken[x.k]&&!log.skip[x.k]).map(x=>({kind:'dose',id:x.k,time:+x.t,title:ut('موعد دواء: ','Medicine reminder: ')+x.r.name,body:x.r.dose||'',go:'#reminders'}))};
+window.jpShowCloudDose=at=>{if(!LOADED||!Number.isFinite(at))return false;const log=getLog();const slots=slotsOn(new Date(at)).filter(x=>+x.t===at);if(!slots.length)return false;const all=slots.filter(x=>!log.taken[x.k]&&!log.skip[x.k]);if(!all.length)return true;const fresh=all.filter(x=>!log.fired[x.k]);if(!fresh.length)return true;for(const x of fresh)log.fired[x.k]=Date.now();saveLog(log);ring(fresh);updateBadge();return true};
 function updateBadge(){
   const n=$('#bellN');if(!n)return;
   const L=getLog(),now=new Date(),c=slotsOn(now).filter(s=>s.t<=now&&!L.taken[s.k]&&!L.skip[s.k]).length;
-  n.textContent=c>99?'99+':c;try{c?navigator.setAppBadge&&navigator.setAppBadge(c):navigator.clearAppBadge&&navigator.clearAppBadge()}catch{}n.classList.toggle('hidden',!c);
+  n.textContent=c>99?'99+':c;try{c?navigator.setAppBadge&&navigator.setAppBadge(c):navigator.clearAppBadge&&navigator.clearAppBadge()}catch{}n.classList.toggle('hidden',!c);window.JPNews?.paintBell?.();
 }
 
 /* ---------- التنبيه: صوت + اهتزاز + نافذة + إشعار النظام ---------- */
@@ -3140,15 +3146,15 @@ async function sysNotify(title,body,tag,force){
   if(NATIVE)return false;
   if(!('Notification' in window)||Notification.permission!=='granted')return false;
   if(!force&&!document.hidden&&document.hasFocus())return false;
-  const o={body,tag,icon:'/apple-touch-icon.png',badge:'/favicon-48.png',lang:lang,dir:lang==='ar'?'rtl':'ltr',requireInteraction:true,renotify:true,vibrate:[300,150,300],data:{url:location.origin+'/#reminders'}};
-  try{const reg=('serviceWorker' in navigator)?await swReg():null;if(reg&&reg.showNotification){await reg.showNotification(title,o);return true}}catch{}
+  const o={body,tag,icon:'/apple-touch-icon.png',badge:'/favicon-48.png',lang:lang,dir:lang==='ar'?'rtl':'ltr',requireInteraction:true,renotify:true,vibrate:[300,150,300],data:{url:location.origin+'/#reminders',uid:U.u?.uid||'guest'}};
+  try{let reg=null;if(tag.startsWith('jp-dose-')&&window.jpPushState?.()==='on'&&U.u?.uid){reg=await navigator.serviceWorker.getRegistration('/fcm-push/');if(reg?.active){o.data={jpNotification:true,kind:'dose',uid:U.u.uid};o.renotify=false;if((await reg.getNotifications({tag})).some(n=>n.data?.uid===U.u.uid))return true}else reg=null}reg=reg||(('serviceWorker' in navigator)?await swReg():null);if(reg?.showNotification){await reg.showNotification(title,o);return true}}catch{}
   try{new Notification(title,{body:o.body,tag:o.tag,icon:o.icon,lang:o.lang,dir:o.dir});return true}catch{return false}
 }
 function ring(items,nagN){
   items.forEach(s=>{if(!ALQ.includes(s.k))ALQ.push(s.k)});
   renderAlarm();openM('alM');startRing();
   const f=items[0],ttl=nagN?'⚠️ '+ut('لسا ما أخذت جرعتك ('+nagN+'/3)','Dose still not taken ('+nagN+'/3)'):'💊 '+ut('حان موعد جرعتك','Time for your dose');
-  sysNotify(ttl,f.r.name+(f.r.dose?' — '+f.r.dose:'')+(items.length>1?ut(' (+'+(items.length-1)+' أخرى)',' (+'+(items.length-1)+' more)'):''),'jp-'+f.k);
+  sysNotify(ttl,f.r.name+(f.r.dose?' — '+f.r.dose:'')+(items.length>1?ut(' (+'+(items.length-1)+' أخرى)',' (+'+(items.length-1)+' more)'):''),nagN?'jp-nag-'+f.k:'jp-dose-'+(+f.t));
 }
 function renderAlarm(){
   const L=ALQ.map(slotByKey).filter(Boolean);
@@ -3158,7 +3164,7 @@ function renderAlarm(){
    +`<p style="text-align:center;margin-top:6px"><button class="lnk" data-alquiet type="button">🔇 ${ut('إيقاف الصوت','Mute sound')}</button> <button class="lnk" data-mclose="alM" type="button">${ut('إغلاق','Close')}</button></p>`;
 }
 function mark(k,v){const L=getLog();if(v)L.taken[k]=Date.now();else delete L.taken[k];delete L.snooze[k];saveLog(L);ALQ=ALQ.filter(x=>x!==k);afterAl();pushSync()}
-function snooze(k){const L=getLog();L.snooze[k]=Date.now()+SNOOZE;saveLog(L);ALQ=ALQ.filter(x=>x!==k);toast(ut('سنذكّرك بعد 10 دقائق','We will remind you in 10 minutes'));afterAl()}
+function snooze(k){const L=getLog();L.snooze[k]=Date.now()+SNOOZE;saveLog(L);ALQ=ALQ.filter(x=>x!==k);toast(ut('سنذكّرك بعد 10 دقائق','We will remind you in 10 minutes'));afterAl();pushSync(true)}
 function afterAl(){if(ALQ.length&&!$('#alM').classList.contains('hidden'))renderAlarm();else if($('#alM').classList.contains('hidden')===false)closeM('alM');updateBadge();renderRemAll()}
 
 /* ---------- النوافذ ---------- */
@@ -3184,6 +3190,7 @@ function renderAuthUI(){
   bl.setAttribute('aria-label',ut('إشعاراتي','My notifications'));bl.title=ut('إشعاراتي','My notifications');
   updateBadge();try{window.JPNews?.updateBell?.()}catch(e){console.warn('Notification badge update failed',e)}
 }
+window.jpRefreshAdminUI=()=>{renderAuthUI();if(location.hash==='#admin')renderAdmin()};
 function authHTML(mode){
   const up=mode==='up',cl=AUTH.cloud;
   return `<h2 id="authH">${up?ut('إنشاء حساب جديد','Create account'):ut('تسجيل الدخول','Sign in')}</h2>
@@ -3249,7 +3256,7 @@ function notifHTML0(){
     const ib=`<button class="btn sm" data-inst type="button">📲 ${ut('كيف أثبّت؟','How to install?')}</button>`;
     if(!('Notification' in window))return `<div class="nbx w"><span>${isIOS()&&!isStandalone()?'📲 '+ut('على آيفون تعمل التنبيهات فقط بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه من أيقونته.','On iPhone, alerts only work after adding the site to your Home Screen and opening it from its icon.'):'⚠️ '+ut('متصفحك لا يدعم الإشعارات. جرّب Chrome أو ثبّت التطبيق.','Your browser does not support notifications. Try Chrome or install the app.')}</span>${ib}</div>`;
     const P=Notification.permission;
-    if(P==='granted')return `<div class="nbx"><span>✅ ${ut('التنبيهات مفعّلة.','Alerts are on.')} ${isStandalone()?'':ut('لتصلك في موعدها حتى والمتصفح مغلق، ثبّت التطبيق.','To get them on time even with the browser closed, install the app.')}</span><button class="btn sm sec" data-ntest type="button">${ut('تجربة','Test')}</button>${isStandalone()?'':ib}</div>`;
+    if(P==='granted')return `<div class="nbx"><span>✅ ${ut('إذن الإشعارات مفعّل.','Notification permission granted.')} ${isStandalone()?'':ut('لتنبيهات الخلفية فعّل الجدولة السحابية أدناه.','For background alerts, turn on cloud scheduling below.')}</span><button class="btn sm sec" data-ntest type="button">${ut('تجربة','Test')}</button>${isStandalone()?'':ib}</div>`;
     if(P==='denied')return `<div class="nbx w">⚠️ ${ut('التنبيهات محظورة. اضغط على أيقونة القفل بجانب عنوان الموقع ← الإشعارات ← السماح.','Alerts are blocked. Tap the lock icon next to the address → Notifications → Allow.')}</div>`;
     return `<div class="nbx w"><span>🔔 ${ut('فعّل التنبيهات ليصلك إشعار عند كل جرعة، ويُفضّل تثبيت التطبيق أولاً.','Enable alerts to get a notification at each dose. Installing the app first is recommended.')}</span><button class="btn sm" data-nreq type="button">${ut('تفعيل','Enable')}</button>${isStandalone()?'':ib}</div>`;
   }
@@ -3467,7 +3474,7 @@ document.addEventListener('click',async e=>{
   if(c('#afR')){const er=$('#afErr');try{await AUTH.reset($('#afE').value);er.textContent=ut('أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك.','We sent a password reset link to your email.');er.classList.add('ok')}catch(x2){er.textContent=errMsg(x2);er.classList.remove('ok')}er.classList.remove('hidden');return}
   if(NATIVE&&c('[data-nreq]')){await nativeInit();await nativePerm(true);if(NPERM==='granted'&&NEXACT===false){try{await LN.changeExactNotificationSetting()}catch(e){}await nativePerm(false)}nativeSync(true);renderRemAll();if(LASTDONE&&!$('#remM').classList.contains('hidden'))$('#remB').innerHTML=doneHTML(LASTDONE);return}
   if(NATIVE&&c('[data-ntest]')){nativeTest();return}
-  if(c('[data-nreq]')){try{const p=await Notification.requestPermission();renderRemAll();if(LASTDONE&&!$('#remM').classList.contains('hidden'))$('#remB').innerHTML=doneHTML(LASTDONE);if(p==='granted'){pushSync(true);sysNotify('🔔 Jo Pharma',ut('تم تفعيل التنبيهات بنجاح.','Alerts enabled successfully.'),'jp-test',true)}}catch{}return}
+  if(c('[data-nreq]')){try{const p=await Notification.requestPermission();renderRemAll();if(LASTDONE&&!$('#remM').classList.contains('hidden'))$('#remB').innerHTML=doneHTML(LASTDONE);if(p==='granted'){pushSync(true);if(U.u&&window.JPUnifiedSync?.enableDose){try{await window.JPUnifiedSync.enableDose();toast(ut('تم تفعيل جدولة المنبّهات لهذا الحساب والجهاز.','Reminder scheduling enabled for this account and device.'))}catch{toast(ut('إذن الجهاز مفعّل، لكن الجدولة لم تتفعّل. حاول من صفحة المنبّهات.','Permission granted, but scheduling failed. Retry from Reminders.'))}}else toast(ut('إذن الجهاز مفعّل؛ سجّل الدخول لتنبيهات الخلفية.','Permission granted; sign in for background alerts.'))}}catch{}return}
   if(c('[data-ntest]')){const ok=await sysNotify('💊 '+ut('تنبيه تجريبي','Test alert'),ut('هكذا سيصلك تنبيه موعد الجرعة.','This is how your dose alert will look.'),'jp-test',true);if(!ok)toast(ut('تعذّر إرسال التنبيه','Could not send the alert'));return}
   if(x=c('[data-tk]')){mark(x.dataset.tk,true);return}
   if(x=c('[data-tkun]')){mark(x.dataset.tkun,false);return}
@@ -4529,6 +4536,7 @@ async function start(p,drug){
 const NAMES=new Map();
 const C={on:false,list:new Map(),stats:new Map(),watch:new Map(),listStop:null,convId:null,convStop:null,filter:'all',uid:null};
 const teamKey=()=> 'jc_team:'+(cur()?.uid||'guest');const phId=()=>ls.get(teamKey(),null)||cur()?.uid;
+window.jpNotificationPharmacyId=phId;
 const isPhSide=c=>!!c&&c.pharmacyId===phId()&&c.customerId!==cur()?.uid;
 const page=()=>document.getElementById('chats');
 const hashConv=()=>{try{const h=location.hash.slice(1),id=h.startsWith('chats/')?decodeURIComponent(h.slice(6)):null;return window.JP4.validId(id)?id:null}catch{return null}};
@@ -4764,8 +4772,8 @@ function helpSheet(code){const h=HELP[code]||HELP.unsupported;openSheet(h[0],h[1
 async function pushClick(b){
   if(!cur()){toast(L('سجّل دخول أول','Sign in first'));return signIn('in')}
   const st=pst();
-  if(st==='on'){const el=openSheet(L('الإشعارات شغّالة ✅','Notifications are on ✅'),`<p class="pf-empty">${L('رح يوصلك إشعار على هالجهاز مع كل رسالة جديدة، حتى لو الموقع مسكّر.','This device gets a notification for every new message, even when the site is closed.')}</p><button type="button" class="jc2-btn wide" data-a="test">${L('جرّب إشعار','Send a test')}</button><button type="button" class="pf-link danger" data-a="off">${L('أطفي الإشعارات على هالجهاز','Turn off on this device')}</button>`);
-    el.querySelector('[data-a=test]').onclick=run(async()=>{await window.jpPushTest();toast(L('بعتنالك إشعار تجربة','Test sent'))});
+  if(st==='on'){const el=openSheet(L('الإشعارات شغّالة ✅','Notifications are on ✅'),`<p class="pf-empty">${L('إشعارات الرسائل وأخبار الجامعات مشتركة على هذا الجهاز. لتفعيل المنبّهات في الخلفية فعّل الجدولة من صفحة المنبّهات.','This device receives chat and subscribed university alerts. Enable background scheduling in Reminders for doses.')}</p><p class="mut">${L('اختبار شكل الإشعار على هذا الجهاز (ليس اختبار إرسال الخادم).','Test the notification display on this device (not server delivery).')}</p><button type="button" class="jc2-btn wide" data-test-kind="chat">${L('اختبار رسالة','Test message')}</button><button type="button" class="jc2-btn wide" data-test-kind="news">${L('اختبار خبر','Test news')}</button><button type="button" class="jc2-btn wide" data-test-kind="dose">${L('اختبار منبّه','Test reminder')}</button><button type="button" class="pf-link danger" data-a="off">${L('أطفي الإشعارات على هالجهاز','Turn off on this device')}</button>`);
+    el.querySelectorAll('[data-test-kind]').forEach(button=>button.onclick=run(async()=>{await window.jpPushTest(button.dataset.testKind);toast(L('تم عرض اختبار محلي','Local display test sent'))}));
     el.querySelector('[data-a=off]').onclick=run(async()=>{await window.jpPushOff();closeSheet();toast(L('انطفت الإشعارات','Notifications off'))});return}
   if(st!=='off')return helpSheet(st);
   closeSheet();const old=b.disabled;b.disabled=true;
@@ -4925,17 +4933,27 @@ const KEY=()=>'jp_push_'+uid();
 const DEVICE=()=>{let x=lsG('jp4_device');if(!/^[a-f0-9]{32}$/.test(x||'')){x=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');lsS('jp4_device',x)}return x};
 const lsG=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
 let fgBound=false,busy=null;
-window.jpPushBind=async()=>{try{const r=await navigator.serviceWorker.getRegistration(SCOPE);if(r&&new URL(r.scope).pathname===SCOPE){r.active?.postMessage({type:'jp-fcm-bind',uid:uid()&&lsG(KEY())?uid():''});for(const n of await r.getNotifications())n.close()}}catch{}};
+const native=()=>!!window.Capacitor?.isNativePlatform?.();
+function bindWorker(reg,who){return new Promise((resolve,reject)=>{
+ const worker=reg?.active;if(!worker)return reject(Error('Notification worker inactive'));
+ const channel=new MessageChannel(),timeout=setTimeout(()=>{channel.port1.close();reject(Error('Notification setup timed out'))},5000);
+ channel.port1.onmessage=e=>{clearTimeout(timeout);channel.port1.close();e.data?.ok?resolve():reject(Error('Notification binding failed'))};
+ worker.postMessage({type:'jp-fcm-bind',uid:who,lang:document.documentElement.lang==='en'?'en':'ar'},[channel.port2]);
+})}
 
+window.jpPushBind=async()=>{try{const r=await navigator.serviceWorker.getRegistration(SCOPE);if(r&&new URL(r.scope).pathname===SCOPE){const who=uid()&&lsG(KEY())?uid():'';await bindWorker(r,who);}}catch{}};
+new MutationObserver(()=>window.jpPushBind()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 /* الحالة: on | off | denied | ios (لازم تثبيت) | unsupported */
 window.jpPushState=()=>{
+  if(native())return 'unsupported';
   if(isIOS&&!standalone())return 'ios';
   if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return 'unsupported';
   if(Notification.permission==='denied')return 'denied';
   return Notification.permission==='granted'&&lsG(KEY())?'on':'off'};
 
-async function swReady(){const reg=await navigator.serviceWorker.register(SW,{scope:SCOPE});
-  if(!reg.active){const w=reg.installing||reg.waiting;if(w)await new Promise(r=>{const t=setTimeout(r,10000);w.addEventListener('statechange',()=>{if(w.state==='activated'){clearTimeout(t);r()}})})}
+async function swReady(){const reg=await navigator.serviceWorker.register(SW,{scope:SCOPE,updateViaCache:'none'});
+  if(reg.installing||reg.waiting||!reg.active){const w=reg.installing||reg.waiting;if(w&&w.state!=='activated')await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Notification worker update timed out')),15000);const change=()=>{if(w.state==='activated'||w.state==='redundant'){clearTimeout(t);w.removeEventListener('statechange',change);w.state==='activated'?resolve():reject(Error('Notification worker failed'))}};w.addEventListener('statechange',change);change()})}
+  if(!reg.active)throw Error('Notification worker is not active');
   return reg}
 
 async function register(ask){
@@ -4951,36 +4969,50 @@ async function register(ask){
   const reg=await swReady(),msg=m.getMessaging(fb.app);
   const token=await m.getToken(msg,{vapidKey:VAPID,serviceWorkerRegistration:reg});
   if(uid()!==u.uid)throw Error('Account changed');
-  reg.active?.postMessage({type:'jp-fcm-bind',uid:u.uid});
   if(!token)throw Error(L('ما قدرنا نفعّل الإشعارات، جرّب كمان مرة','Could not enable notifications, try again'));
   {const {Fs:f,db:d}=fb;await f.setDoc(f.doc(d,'users',u.uid,'pushDevices',DEVICE()),{token,updatedAt:f.serverTimestamp()});const legacy=f.doc(d,'users',u.uid,'private','push');try{const old=await f.getDoc(legacy);if(old.exists()&&old.data().token===token)await f.deleteDoc(legacy)}catch{}}
-  if(uid()!==u.uid)throw Error('Account changed');lsS(KEY(),token);
+  if(uid()!==u.uid)throw Error('Account changed');await bindWorker(reg,u.uid);if(uid()!==u.uid){await bindWorker(reg,'');throw Error('Account changed')}lsS(KEY(),token);
   if(!fgBound){fgBound=true;m.onMessage(msg,p=>foreground(p.data||{}))}
   window.jpPushUI?.();
   return token}
 
 /* إشعار والصفحة مفتوحة: شريط داخل الموقع */
-function foreground(d){if(!uid()||!lsG(KEY())||d.recipientUid!==uid())return;if(d.type==='universityNews'){window.JPNews?.foreground(d);return;}if(d.type==='dose'){if(document.visibilityState!=='visible')navigator.serviceWorker.getRegistration(SCOPE).then(r=>r?.showNotification(L('حان موعد جرعتك','Time for your dose'),{body:L('راجع منبّهاتك','Review reminders'),tag:'jp-dose-'+d.at,icon:'/icon-192.png',data:{jpDose:true,uid:uid()}})).catch(()=>{});return;}const id=window.JP4.validId(d.chatId)?d.chatId:'';if(!id)return;
-  window.JPNews?.updateBell();
-  if(id&&location.hash==='#chats/'+encodeURIComponent(id)&&document.visibilityState==='visible')return;
-  document.querySelector('.jp-pbar')?.remove();
-  const b=document.createElement('button');b.type='button';b.className='jp-pbar';
-  b.innerHTML=`<span aria-hidden="true">💬</span><span><b></b><small></small></span>`;
-  b.querySelector('b').textContent=L('رسالة جديدة','New message');b.querySelector('small').textContent=L('افتح المحادثة لقراءة الرسالة','Open conversation to read it');
-  b.onclick=()=>{b.remove();location.hash=id?'chats/'+encodeURIComponent(id):'chats'};
-  document.body.append(b);try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}
-  setTimeout(()=>b.remove(),7000);
-  if(document.visibilityState!=='visible')navigator.serviceWorker.getRegistration(SCOPE).then(r=>r&&r.showNotification(b.querySelector('b').textContent,{body:L('افتح Jo Pharma لقراءة الرسالة','Open Jo Pharma to read the message'),icon:'/apple-touch-icon.png',badge:'/favicon-48.png',tag:'chat-'+id,data:{url:'/#chats/'+id}})).catch(()=>{})}
-
+function foreground(d){
+ if(!uid()||!lsG(KEY()))return;
+ const n=window.JPNotificationFormat?.format(d,uid(),document.documentElement.lang);
+ if(!n)return;
+ window.JPNews?.updateBell();
+ if(document.visibilityState!=='visible'){
+   navigator.serviceWorker.getRegistration(SCOPE).then(r=>r?.active?.postMessage({type:'jp-fcm-display',payload:d})).catch(()=>{});return
+ }
+ if(n.kind==='news'){window.JPNews?.foreground(d);return;}
+ if(n.kind==='dose'&&window.jpShowCloudDose?.(n.data.at))return;
+ if(n.kind==='chat'&&location.hash==='#chats/'+encodeURIComponent(n.data.chatId))return;
+ window.jpNotificationBanner?.(n);
+}
+window.jpNotificationBanner=n=>{
+ if(!n||!n.title)return;
+ const existing=[...document.querySelectorAll('.jp-pbar')].find(b=>b.dataset.tag===n.tag);
+ if(existing)return;
+ // One banner at a time; the bell preserves the rest.
+ document.querySelector('.jp-pbar')?.remove();
+ const b=document.createElement('button');b.type='button';b.className='jp-pbar';b.dataset.tag=n.tag;b.setAttribute('role','status');
+ b.innerHTML='<span aria-hidden="true"></span><span><b></b><small></small></span>';
+ b.firstElementChild.textContent=n.kind==='news'?'▤':n.kind==='dose'?'⏰':'💬';
+ b.querySelector('b').textContent=n.title;b.querySelector('small').textContent=n.body;
+ b.onclick=()=>{b.remove();if(n.kind==='news')window.JPNews?.openPost(n.data.uni,n.data.newsId);else location.hash=n.url.split('#')[1]||'home'};
+ document.body.append(b);try{navigator.vibrate?.(120)}catch{}setTimeout(()=>b.remove(),9000);
+};
 /* لما المستخدم يضغط على الإشعار والموقع مفتوح */
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const x=e.data;if(x&&x.type==='jp-open'&&typeof x.hash==='string')location.hash=x.hash})}catch(_){}
 
 /* تجربة إشعار على نفس الجهاز */
-window.jpPushTest=async()=>{const r=await swReady();await r.showNotification(L('تجربة ✅','Test ✅'),{body:L('هيك رح يوصلك الإشعار لما تجيك رسالة.','This is how new messages will appear.'),icon:'/apple-touch-icon.png',badge:'/favicon-48.png',tag:'jp-test',data:{url:'/#chats'}})};
-window.jpPushOff=async()=>{const key=KEY();try{const fb=window.jpConnectFB,u=fb?.auth?.currentUser;if(u){const {Fs:f,db:d}=fb;await f.deleteDoc(f.doc(d,'users',u.uid,'pushDevices',DEVICE()));const ref=f.doc(d,'users',u.uid,'private','push');const snap=await f.getDoc(ref);if(snap.exists()&&snap.data().token===lsG(KEY()))await f.deleteDoc(ref)}}catch(_){}lsS(key,null);try{const r=await navigator.serviceWorker.getRegistration(SCOPE);if(r&&new URL(r.scope).pathname===SCOPE){r.active?.postMessage({type:'jp-fcm-bind',uid:''});for(const n of await r.getNotifications())n.close();const m=await import(SDK);if(await m.isSupported())await m.deleteToken(m.getMessaging(window.jpConnectFB.app));const s=await r.pushManager.getSubscription();await s?.unsubscribe()}}catch(_){}window.jpPushUI?.()};
+window.jpPushTest=async(kind='chat')=>{if(!uid()||window.jpPushState()!=='on')throw Error(L('فعّل إشعارات الجهاز أولاً','Enable notifications first'));const r=await swReady();await bindWorker(r,uid());const sample=kind==='news'?{type:'universityNews',uni:'hu',newsId:'test',title:L('تجربة: إعلان جديد لطلبة كلية الصيدلة','Test: Faculty of Pharmacy announcement')}:kind==='dose'?{type:'dose',at:String(Date.now())}:{type:'chat',chatId:'test'};const n=window.JPNotificationFormat.format({...sample,recipientUid:uid()},uid(),document.documentElement.lang);await r.showNotification(L('اختبار: ','Test: ')+n.title,{...n.options,tag:'jp-test-'+kind,data:{jpNotification:true,uid:uid(),kind:'test'}})};
+window.jpPushOff=async()=>{const key=KEY();try{const fb=window.jpConnectFB,u=fb?.auth?.currentUser;if(u){const {Fs:f,db:d}=fb;await f.deleteDoc(f.doc(d,'users',u.uid,'pushDevices',DEVICE()));const ref=f.doc(d,'users',u.uid,'private','push');const snap=await f.getDoc(ref);if(snap.exists()&&snap.data().token===lsG(KEY()))await f.deleteDoc(ref)}}catch(_){}lsS(key,null);try{const r=await navigator.serviceWorker.getRegistration(SCOPE);if(r&&new URL(r.scope).pathname===SCOPE){await bindWorker(r,'').catch(()=>{});for(const n of await r.getNotifications())n.close();const m=await import(SDK);if(await m.isSupported())await m.deleteToken(m.getMessaging(window.jpConnectFB.app));const s=await r.pushManager.getSubscription();await s?.unsubscribe()}}catch(_){}window.jpPushUI?.()};
 window.jpEnablePush=()=>(busy=busy||register(true).finally(()=>{busy=null}));
 /* تحديث الرمز بصمت عند كل دخول (الرموز بتتغيّر مع الوقت) */
-window.jpPushSilent=()=>{if(!uid()||!lsG(KEY())||!('Notification' in window)||Notification.permission!=='granted')return;register(false).catch(e=>console.warn('push refresh',e))};
+window.jpPushSilent=()=>{if(native()||!uid()||!lsG(KEY())||!('Notification' in window)||Notification.permission!=='granted'||busy)return;busy=register(false).catch(e=>console.warn('push refresh',e)).finally(()=>{busy=null})};
+addEventListener('online',()=>window.jpPushSilent());
 setTimeout(()=>window.jpPushSilent(),5000);
 })();
 
