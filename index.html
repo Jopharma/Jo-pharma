@@ -1414,7 +1414,7 @@ html.jp-motion-paused #cats *,html.jp-motion-paused #diseases *,html.jp-motion-p
   <div class="tl"><button class="hb ic" type="button" data-go="favs" data-al="nF" aria-label="Favorites" style="position:relative">★<span class="bdg hidden fbd" id="fN"></span></button><button id="admBtn" class="hb ic hidden" type="button" title="Admin" aria-label="Admin">📊</button><button id="authBtn" class="hb" type="button" aria-haspopup="dialog"></button><button id="thBtn" class="hb ic" type="button" data-al="thN" aria-label="Theme" aria-pressed="false">🌙</button><button id="langBtn" class="hb" type="button" data-al="lngN" aria-label="Language"></button></div>
 </header>
 
-<main id="main"><div class="jp1-status" id="betaNotice">اختبار الربط · رسائل الصيدليات حقيقية</div>
+<main id="main">
 <noscript><p role="status" style="margin:14px 8px;padding:16px;border:1px solid #e8641c;border-radius:12px;line-height:1.8;text-align:center">يحتاج التطبيق إلى تفعيل JavaScript لتشغيل البحث وتحميل الأدوية.</p></noscript>
 
   <section id="home" class="card tab"></section>
@@ -4908,8 +4908,5 @@ window.addEventListener('resize',()=>{if(enabled)resize();},{passive:true});docu
 <script id="jp-restored-section-motion-js">
 (()=>{const q=s=>document.querySelector(s);const ecg='<svg class="ecg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 20H400"/><path d="M0 20H110l8-6 8 6h14l8-16 12 34 12-30 8 12h220"/></svg>';const leaf='<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35V14M12 22C5 22 3 14 3 9c6 0 9 4 9 9M12 17c6 0 9-4 9-10-6 0-9 4-9 10z"/></svg>';function init(){if(!q('#diseases .ecg'))q('#df')?.insertAdjacentHTML('beforebegin',ecg);if(!q('#herbs .vine'))q('#hf')?.insertAdjacentHTML('beforebegin','<div class="vine" aria-hidden="true">'+Array.from({length:7},(_,i)=>leaf.replace('<svg','<svg style="--i:'+i+'"')).join('')+'</div>');for(const id of ['catGrid','dList','hList']){const list=document.getElementById(id);if(!list)continue;const index=()=>Array.from(list.children).forEach((e,i)=>e.style.setProperty('--jp-idx',Math.min(i,9)));index();new MutationObserver(index).observe(list,{childList:true});}}init();document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('jp-motion-paused',document.hidden));})();
 </script>
-<script src="/jp-beta.js"></script><script>
-function profileName(){document.getElementById('betaNotice').textContent=(document.documentElement.lang==='en'?'3.0 · Live pharmacy messaging · Health trial in this tab · ':'٣.٠ · رسائل الصيدليات حقيقية · تجربة الملف الصحي داخل التبويب · ')+Family.who()}
-profileName();new MutationObserver(profileName).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-</script></body>
+<script src="/jp-beta.js"></script></body>
 </html>
