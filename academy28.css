@@ -1,0 +1,67 @@
+#students{scroll-margin-top:96px}
+#students .jp5-tabs:not(.jp26-hidden){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 0 9px;margin-block:6px 14px}
+#students .jp5-tabs .stb{flex:0 0 auto;min-height:40px;border-radius:14px;padding:7px 13px}
+#students>h1{font-size:1.2rem;margin:0;color:var(--jp-accent)}
+.a28,.a28-stack,.a28-card,.a28-grid,.a28-tool,.a28-flash{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0}
+.a28{color:var(--jp-ink);line-height:1.6;scroll-margin-top:100px}
+.a28 :is(h1,h2,p){margin:0;overflow-wrap:anywhere}
+.a28 h2{font-size:1.16rem;line-height:1.55}
+.a28 button{font-family:inherit;cursor:pointer}
+.a28 :is(.a28-card,.a28-tool,details,.a28-flash,.a28-option){border:1px solid var(--jp-line);border-radius:17px;background:var(--jp-white);color:inherit;padding:16px;overflow-wrap:anywhere}
+.a28 .a28-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:clamp(20px,4vw,40px);border-radius:23px;background:radial-gradient(ellipse at 15% 30%,#0b8979,transparent 48%),linear-gradient(120deg,#095955,#073b39);color:white}
+.a28-hero h1{font-size:clamp(1.7rem,4vw,2.6rem);color:white;line-height:1.4}
+.a28-hero small{color:#9bedd7;font-weight:750;letter-spacing:.16em}
+.a28 .a28-hero p{color:#dcf4ec;margin:5px 0 17px}
+.a28-hero .jp1-action{background:#fff;color:#075d54;border:1px solid #d5eee9;min-height:42px}
+.a28-hero .jp1-action+button{background:transparent;color:#fff}
+.a28-art{width:25%;max-width:210px;flex:none;color:#bafce6;animation:hxFloat 5s ease-in-out infinite}
+.a28-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.a28 .a28-tool{position:relative;text-align:start;background:var(--jp-panel);gap:6px;align-content:start;font-size:1rem;transition:transform .18s,border-color .18s}
+.a28-tool .jp26-icon{width:39px;height:39px;padding:7px;background:var(--jp-white);color:var(--jp-accent);border-radius:12px;stroke:currentColor;stroke-width:1.7;fill:none}
+.a28-tool small,.a28-note,.a28-line small{display:block;color:var(--jp-muted);font-size:.89rem}
+.a28-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.a28-row>*{min-width:0;flex:1 1 auto;text-align:center}
+.a28 .jp1-action{padding:9px 13px;min-height:41px;white-space:normal;overflow-wrap:anywhere}
+.a28 :is(input:not([type=checkbox]),select,textarea){width:100%;max-width:100%;min-width:0;color:var(--jp-ink);font:inherit;font-size:16px;border:1px solid var(--jp-line);background:var(--jp-panel);padding:11px;border-radius:13px}
+.a28 .a28-row :is(input:not([type=checkbox]),select){flex:1 1 115px;width:auto}
+.a28 textarea{resize:vertical}
+.a28 details{padding:12px 15px;margin:0}.a28 details summary{cursor:pointer;font-weight:bold}
+.a28 details[open] summary{color:var(--jp-accent);margin-bottom:10px}
+.a28 [hidden]{display:none!important}
+.a28 .a28-line{display:flex;text-align:start;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--jp-line);cursor:pointer}
+.a28-line input{width:21px;height:21px;flex:none;accent-color:var(--jp-accent)}
+.a28-line input:checked+span{text-decoration:line-through;color:var(--jp-muted)}
+.a28 progress{width:100%;accent-color:#118b76;height:10px}
+.a28 .a28-option{text-align:start;background:var(--jp-panel);font-size:1rem;line-height:1.6}
+.a28 .a28-option:disabled{opacity:1;cursor:default}
+.a28 .a28-option.yes{background:#d7f6e8;color:#08553d;border-color:#229777}
+.a28 .a28-option.no{background:#ffebea;color:#852330;border-color:#e89e9e}
+.a28 .a28-flash{min-height:250px;place-content:center;text-align:center;font-size:1.3rem;background:var(--jp-panel);padding:28px}
+.a28-flash small{color:var(--jp-muted);font-size:.85rem}
+.a28-say,.a28 output{background:var(--jp-panel);padding:14px;border-radius:14px;font-weight:700}
+.a28 :is(.a28-option,.a28-tool,.a28-flash):enabled:hover{border-color:var(--jp-accent);transform:translateY(-2px)}
+@media(max-width:750px){.a28-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.a28 .a28-tool{padding:13px;font-size:.96rem}.a28-tool small{font-size:.8rem}.a28 .a28-hero{position:relative;padding:17px}.a28-art{position:absolute;inset-inline-end:6px;top:8px;width:20%}.a28-hero h1{font-size:1.42rem}.a28-hero small{font-size:.66rem}.a28 .a28-hero p{font-size:.9rem;margin-top:11px}.a28 .jp1-action{padding:8px;font-size:.85rem}.a28 .a28-card{padding:12px}.bn [data-go=students] span{font-size:clamp(.65rem,2.9vw,.8rem)}}
+@media(prefers-reduced-motion:reduce){.a28-art{animation:none}}
+#students .jp5-tabs .stb:not([data-stab=home]),.a28-stack:empty{display:none!important}
+.a28 .a28-hero{padding:14px clamp(16px,4vw,32px)}
+.a28-hero h1{font-size:clamp(1.28rem,4vw,2rem)}
+.a28 .a28-art{position:static;width:23%;max-width:124px}
+.a28-art svg{display:block;width:100%}
+.a28-grid .a28-tool{align-content:start;gap:5px}
+
+.gp-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr) auto;gap:8px;align-items:end}
+.jp-gpa label{display:grid;gap:6px;min-width:0;font-size:.9rem}
+.jp-gpa .a28-row label{flex:1 1 110px}
+.jp-gpa .gp-line :is(select,input){min-width:0;width:100%;padding-inline:5px;font-size:16px}
+.jp-gpa .gp-line button{padding:4px 10px;font-size:1.3rem}
+.gp-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+.gp-result:empty{display:none}.gp-result>p{grid-column:1/-1}
+.jp-gpa .gp-result section{background:var(--jp-panel);gap:3px}
+.gp-result strong{font-size:1.35rem;color:var(--jp-accent)}
+.jp-news-uni .jp-u-link{flex:1;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-width:0}
+.jp-u-star{border:1px solid var(--bd);border-radius:14px;min-width:46px;height:46px;background:var(--soft);color:var(--pri);font-size:27px;cursor:pointer}
+.jp-u-star[aria-pressed=true]{background:#fff3ce;color:#925600}
+.jp-news-admin[hidden]{display:none!important}
+.jp-news-admin,.jp-news-admin *{min-width:0;overflow-wrap:anywhere}
+@media(max-width:450px){.gp-line{gap:4px}.gp-line label{font-size:.78rem}.jp-gpa .gp-line select{font-size:14px}.jp-news-admin{padding:9px!important}}
+.jp-uni-page button[hidden]{display:none!important}

@@ -4,7 +4,7 @@
  async function load(meta){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
   try{
-   const response=await fetch(meta.file,{signal:controller.signal,credentials:'omit',cache:attempt++?'reload':'default',redirect:'error'});
+   const response=await fetch(meta.file,{signal:controller.signal,credentials:'same-origin',cache:attempt++?'reload':'default',redirect:'error'});
    if(!response.ok)throw Error('Catalogue HTTP '+response.status);
    const bytes=await response.arrayBuffer();if(bytes.byteLength!==meta.bytes)throw Error('Catalogue size mismatch');
    if(!globalThis.crypto?.subtle)throw Error('Secure context required');

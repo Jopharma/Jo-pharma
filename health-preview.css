@@ -1,0 +1,42 @@
+#profile [hidden]{display:none!important}
+#profile .health-dash{background:var(--soft);border-radius:18px;padding:16px;border:1px solid var(--jp-line);margin:14px 0}
+.health-top,#pfMeds .hp-it,.visit-list article{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#profile .health-top h2{margin:0;font-size:1.35rem}
+#vitals,#healthNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:12px}
+#profile .vital{display:grid;text-align:start;gap:5px;align-content:start;min-width:0;padding:14px;background:var(--jp-white);border:1px solid var(--jp-line);color:var(--tx);border-radius:14px;font:inherit;cursor:pointer}
+.vital bdi{font-size:1.09rem;font-weight:800;color:var(--jp-accent);direction:ltr;unicode-bidi:isolate}
+.vital small,.health-dash small{color:var(--mut)}
+#healthNav{scroll-margin-top:calc(var(--hh,65px) + 14px)}
+#healthNav button[aria-pressed=true],#jp3health .jp3-tabs [aria-pressed=true]{background:var(--jp-accent)!important;color:var(--jp-white)!important;border-color:transparent}
+#profile .pf-sec{overflow:visible}
+#pfMeds .hp-items{display:grid;gap:10px}
+#pfMeds .hp-it{border-radius:12px;padding:10px;max-width:100%}
+#pfMeds .hp-it>:first-child{color:var(--tx);flex:1;min-width:100px}
+#pfMeds .hp-it .jp1-action{width:auto;height:auto;border-radius:10px;font-size:.85rem;color:var(--tx);background:var(--jp-white);padding:6px}
+#profile .jp3-form{align-items:end}
+#profile .jp3-form label{line-height:1.6}
+#profile .jp3-form input,#profile .jp3-form select{box-sizing:border-box;max-width:100%}
+#profile .jp3-reading{margin-top:10px}
+#profile .jp3-reading strong{direction:ltr;unicode-bidi:isolate;text-align:match-parent}
+.visit-list article p{flex-basis:100%;margin:0}
+.health-report{margin:auto;border-radius:18px;border:1px solid var(--jp-line);padding:20px;background:var(--jp-white);color:var(--tx);width:min(92vw,650px);max-height:86dvh;overflow:auto;box-sizing:border-box}
+.health-report::backdrop{background:#081b20aa}
+.health-report h3{border-bottom:1px solid var(--jp-line);margin:16px 0 5px;padding-bottom:6px;color:var(--jp-accent)}
+.health-report p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
+@media(max-width:560px){#profile .health-dash{padding:12px}#vitals{grid-template-columns:1fr}#profile .vital{grid-template-columns:1fr auto;padding:10px;gap:2px}#profile .vital small{grid-column:1/-1}#healthNav{gap:6px}#healthNav button{padding:6px 3px;font-size:.86rem}#profile .jp3-form{grid-template-columns:1fr}#profile .hp-add{flex-wrap:wrap}#profile .hp-add input{min-width:120px}}
+@media print{body:has(.health-report[open])>*:not(.health-report){display:none!important}body .health-report[open]{display:block!important;position:static!important;max-height:none;overflow:visible;width:100%;background:white;color:black;border:0}body .health-report .jp3-actions{display:none!important}.health-report::backdrop{background:none}.health-report p{break-inside:avoid}}
+.family-bar,.family-alerts,.report-choices label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:8px}
+.family-bar select{flex:1;min-width:95px;max-width:220px}
+.family-alerts button{border-inline-start:4px solid #c27b30;text-align:start}
+.family-panel{scroll-margin-top:calc(var(--hh,65px) + 10px)}
+.family-panel button[aria-pressed=true]{background:var(--jp-accent);color:var(--jp-white)}
+.family-panel .jp3-reading button{margin:6px 0 0 6px}
+.family-panel .jp3-reading img{display:block;max-width:100%;max-height:420px;object-fit:contain;margin-block:8px}
+.family-panel h2{margin-block:12px}
+.family-panel .jp3-reading strong{direction:inherit}
+.family-lock{margin:auto;padding:20px;width:min(92%,420px);box-sizing:border-box;color:var(--tx);background:var(--jp-white);border-radius:16px;border:1px solid var(--bd)}
+.family-lock label{grid-column:1/-1}
+.family-lock.covered::backdrop{background:var(--jp-panel,#102523);opacity:1}
+.health-report [hidden]{display:none!important}
+.report-choices input{width:20px;min-height:20px!important}
+@media print{.report-choices{display:none!important}body:has(.family-lock[open]){display:none!important}}
